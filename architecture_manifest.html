@@ -1,0 +1,2503 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="EA S-1 Manifest" />
+  <meta name="theme-color" id="meta-theme-color" content="#f5f1e8" />
+  <title>EA S-1 SEC PDF Instrument — Architecture, Nodes, Optical Mechanisms &amp; Engineering Practice</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: clip; }
+    body {
+      --paper: #f5f1e8;
+      --paper-2: #fcf9f2;
+      --well: #ebe4d5;
+      --ink: #141c2b;
+      --muted: #4b5565;
+      --soft: #647082;
+      --rule: rgba(20, 28, 43, 0.14);
+      --rule-strong: rgba(20, 28, 43, 0.42);
+      --accent: #bf4520;
+      --accent-tint: rgba(191, 69, 32, 0.10);
+      --ea: #125e94;
+      --ea-tint: rgba(18, 94, 148, 0.11);
+      --ipo: #b83b24;
+      --ipo-tint: rgba(184, 59, 36, 0.10);
+      --dual: #8f5c14;
+      --dual-tint: rgba(143, 92, 20, 0.12);
+      --teal: #0e6b5e;
+      --teal-tint: rgba(14, 107, 94, 0.11);
+      --code-bg: #ebe4d5;
+      --code-ink: #0f4c5c;
+      --stage-canvas: #f8f4eb;
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Avenir Next", "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.dark {
+      --paper: #070b12;
+      --paper-2: #0f172a;
+      --well: #162033;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --soft: #64748b;
+      --rule: rgba(148, 163, 184, 0.18);
+      --rule-strong: rgba(148, 163, 184, 0.42);
+      --accent: #fb7185;
+      --accent-tint: rgba(251, 113, 133, 0.14);
+      --ea: #38bdf8;
+      --ea-tint: rgba(56, 189, 248, 0.14);
+      --ipo: #fb923c;
+      --ipo-tint: rgba(251, 146, 60, 0.14);
+      --dual: #fbbf24;
+      --dual-tint: rgba(251, 191, 36, 0.14);
+      --teal: #34d399;
+      --teal-tint: rgba(52, 211, 153, 0.13);
+      --code-bg: #1e293b;
+      --code-ink: #5eead4;
+      --stage-canvas: #0b1120;
+    }
+    body.blueprint {
+      --paper: #081526;
+      --paper-2: #0e223d;
+      --well: #132c4e;
+      --ink: #e6f1ff;
+      --muted: #9fb8d6;
+      --soft: #6e8cb0;
+      --rule: rgba(100, 255, 218, 0.16);
+      --rule-strong: rgba(100, 255, 218, 0.44);
+      --accent: #64ffda;
+      --accent-tint: rgba(100, 255, 218, 0.12);
+      --ea: #60a5fa;
+      --ea-tint: rgba(96, 165, 250, 0.14);
+      --ipo: #f59e0b;
+      --ipo-tint: rgba(245, 158, 11, 0.14);
+      --dual: #fcd34d;
+      --dual-tint: rgba(252, 211, 77, 0.14);
+      --teal: #64ffda;
+      --teal-tint: rgba(100, 255, 218, 0.12);
+      --code-bg: #132c4e;
+      --code-ink: #64ffda;
+      --stage-canvas: #06101e;
+    }
+
+    .serif { font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+    .mono { font-family: "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace; }
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    /* Top Sticky Instrument Console Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      max-width: 100%;
+      background: var(--paper-2);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+    .topbar-inner {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 8px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .brand-pip {
+      width: 9px;
+      height: 9px;
+      border: 1.5px solid var(--accent);
+      background: var(--accent);
+      display: inline-block;
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      align-items: center;
+    }
+    .nav-link {
+      font-size: 10.5px;
+      padding: 4px 7px;
+      border: 1px solid transparent;
+      color: var(--muted);
+      text-decoration: none;
+      border-radius: 3px;
+      white-space: nowrap;
+      transition: border-color 120ms, color 120ms;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--ink);
+      border-color: var(--rule-strong);
+      background: var(--well);
+    }
+    .theme-group {
+      display: inline-flex;
+      border: 1px solid var(--rule-strong);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .theme-btn {
+      background: var(--paper-2);
+      color: var(--muted);
+      border: 0;
+      border-right: 1px solid var(--rule);
+      padding: 4px 9px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .theme-btn:last-child { border-right: 0; }
+    .theme-btn.active {
+      background: var(--ink);
+      color: var(--paper-2);
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Editorial Masthead Frame */
+    .masthead {
+      background: var(--paper-2);
+      border: 1px solid var(--rule-strong);
+      padding: 26px 28px;
+      position: relative;
+    }
+    .masthead::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid var(--rule);
+      pointer-events: none;
+    }
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 36px);
+      line-height: 1.12;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+    .lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+      max-width: 960px;
+      font-size: 14.5px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+    }
+    .kpi {
+      background: var(--well);
+      border: 1px solid var(--rule);
+      padding: 10px 12px;
+    }
+    .kpi-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--soft);
+    }
+    .kpi-val {
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--ink);
+    }
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Section Plates */
+    .plate {
+      background: var(--paper-2);
+      border: 1px solid var(--rule-strong);
+      padding: 22px 24px;
+    }
+    .plate-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 16px;
+    }
+    .plate-num {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ea);
+      font-weight: 700;
+    }
+    h2 {
+      margin: 3px 0 0;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .plate-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 780px;
+    }
+    .ctrl-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .btn {
+      background: var(--paper-2);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      padding: 5px 10px;
+      font-size: 11.5px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.active {
+      background: var(--ink);
+      color: var(--paper-2);
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+    .btn.focal.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .input-sm {
+      background: var(--well);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      padding: 5px 9px;
+      font-size: 11.5px;
+      border-radius: 3px;
+      min-width: 190px;
+    }
+    code {
+      font-family: "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 1px 5px;
+      border-radius: 2px;
+    }
+
+    /* Two-column layouts */
+    .split-graph {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .split-ribbon {
+      display: grid;
+      grid-template-columns: minmax(270px, 0.95fr) minmax(0, 1.35fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .split-graph, .split-2, .split-ribbon { grid-template-columns: 1fr; }
+    }
+
+    .svg-frame {
+      background: var(--stage-canvas);
+      border: 1px solid var(--rule);
+      padding: 10px;
+      overflow-x: auto;
+    }
+    .svg-frame svg { display: block; width: 100%; height: auto; }
+
+    /* Interactive SVG Node Styling */
+    .svg-node { cursor: pointer; transition: opacity 140ms; }
+    .svg-node rect.node-box { transition: stroke-width 120ms, stroke 120ms, fill 120ms; }
+    .svg-node:hover rect.node-box { stroke: var(--accent); stroke-width: 2; }
+    .svg-node.selected rect.node-box { stroke: var(--accent); stroke-width: 2.2; fill: var(--accent-tint); }
+    .svg-node.dimmed { opacity: 0.24; }
+    .svg-edge.dimmed { opacity: 0.14; }
+    .svg-edge.hot { opacity: 1; }
+
+    /* Evidence Inspector Panel */
+    .inspector {
+      background: var(--well);
+      border: 1px solid var(--rule-strong);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .insp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 8px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-2);
+    }
+    .tag.ea { color: var(--ea); border-color: var(--ea); background: var(--ea-tint); }
+    .tag.ipo { color: var(--ipo); border-color: var(--ipo); background: var(--ipo-tint); }
+    .tag.dual { color: var(--dual); border-color: var(--dual); background: var(--dual-tint); }
+    .tag.teal { color: var(--teal); border-color: var(--teal); background: var(--teal-tint); }
+    .tag.accent { color: var(--accent); border-color: var(--accent); background: var(--accent-tint); }
+
+    .kv-list { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+    .kv-row { display: grid; grid-template-columns: 105px 1fr; gap: 8px; align-items: baseline; }
+    .kv-k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--soft); }
+    .kv-v { color: var(--ink); word-break: break-word; }
+
+    /* Walkthrough bar */
+    .walkbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--well);
+      border: 1px solid var(--rule);
+      padding: 9px 12px;
+      margin-top: 12px;
+      font-size: 12.5px;
+    }
+
+    /* Simulators */
+    .sim-box {
+      background: var(--stage-canvas);
+      border: 1px solid var(--rule);
+      padding: 12px;
+    }
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--well);
+      border: 1px solid var(--rule);
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .sim-controls input[type="range"] { accent-color: var(--accent); }
+    canvas.sim-canvas {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Overview 3-State Strip & Swimlane */
+    .overview-states {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .ov-card {
+      background: var(--paper-2);
+      border: 1px solid var(--rule-strong);
+      padding: 11px 13px;
+      min-width: 0;
+    }
+    .ov-card h4 {
+      margin: 5px 0 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .ov-card p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .swimlane-box {
+      margin-top: 12px;
+      background: var(--stage-canvas);
+      border: 1px solid var(--rule);
+      padding: 10px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .swimlane-box svg {
+      display: block;
+      width: 100%;
+      min-width: 760px;
+      height: auto;
+    }
+
+    /* Diagram Zoom Toolbar & Complete Node Directory */
+    .diagram-zoom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      background: var(--well);
+      border: 1px solid var(--rule);
+      border-bottom: 0;
+      font-size: 11px;
+    }
+    .node-dir-wrap {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+    .node-dir-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .node-dir-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px;
+    }
+    .node-dir-card {
+      text-align: left;
+      background: var(--well);
+      border: 1px solid var(--rule);
+      padding: 9px 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      color: inherit;
+      font: inherit;
+      transition: border-color 120ms, background 120ms;
+    }
+    .node-dir-card:hover { border-color: var(--accent); background: var(--paper-2); }
+    .node-dir-card.selected { border-color: var(--accent); border-width: 1.5px; background: var(--accent-tint); }
+    .node-dir-card p {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Telemetry table & Portable Table Wrapper */
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      border: 1px solid var(--rule);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    /* Portable & Mobile Responsive Guardrails */
+    main {
+      width: 100%;
+      min-width: 0;
+    }
+    .masthead, .plate {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      contain: inline-size;
+    }
+    .plate-head > div, .inspector, .sim-box, .svg-frame, .swimlane-box, .table-wrap,
+    .split-graph > *, .split-2 > *, .split-ribbon > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    code, .kv-val, .kv-v, .plate-desc, .lead {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .remote-card {
+      margin-top: 14px;
+      background: var(--well);
+      border: 1px solid var(--rule-strong);
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .remote-card h4 { margin: 4px 0; font-size: 13px; color: var(--ink); }
+    .remote-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    @media (max-width: 980px) {
+      .overview-states, .remote-card { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .topbar-inner {
+        padding: 8px 12px;
+        padding-top: max(8px, env(safe-area-inset-top));
+        gap: 6px;
+      }
+      .brand {
+        font-size: 10px;
+        letter-spacing: 0.04em;
+        white-space: normal;
+        min-width: 0;
+        flex: 1 1 160px;
+      }
+      .nav-pills {
+        order: 3;
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 2px 0 3px;
+        gap: 4px;
+      }
+      .nav-pills::-webkit-scrollbar { display: none; }
+      main {
+        padding: 14px 10px calc(48px + env(safe-area-inset-bottom));
+        gap: 18px;
+      }
+      .masthead, .plate { padding: 14px 12px; }
+      h1 { font-size: 22px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .kpi-val { font-size: 15px; }
+      .folio-grid, .practice-grid, .node-dir-grid { grid-template-columns: 1fr; }
+      .kv-row { grid-template-columns: 1fr; gap: 2px; }
+      .input-sm { min-width: 0; width: 100%; }
+      details.adr summary { flex-wrap: wrap; }
+    }
+    @media (pointer: coarse) {
+      .btn, .nav-link, .theme-btn { min-height: 36px; display: inline-flex; align-items: center; }
+    }
+    th {
+      background: var(--well);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    tr.row-active td { background: var(--accent-tint); }
+
+    /* Cards & Accordions */
+    .folio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 10px;
+    }
+    .folio-card {
+      background: var(--well);
+      border: 1px solid var(--rule);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .folio-card.highlight { border-color: var(--accent); background: var(--paper); }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .practice-card {
+      background: var(--well);
+      border: 1px solid var(--rule);
+      padding: 11px 12px;
+    }
+    .practice-card h4 {
+      margin: 0 0 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .practice-card p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    details.adr {
+      border: 1px solid var(--rule);
+      background: var(--well);
+      padding: 10px 14px;
+      margin-top: 8px;
+    }
+    details.adr summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    details.adr[open] summary {
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+    .adr-body { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+    .footer-links a {
+      color: var(--ea);
+      text-decoration: none;
+      border: 1px solid var(--rule-strong);
+      padding: 5px 10px;
+      background: var(--well);
+    }
+    .footer-links a:hover { border-color: var(--accent); color: var(--accent); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand mono">
+        <span class="brand-pip"></span>
+        <span>EA S-1 INSTRUMENT &middot; ARCHITECTURE MANIFEST</span>
+      </div>
+      <nav class="nav-pills mono" aria-label="Sections">
+        <a class="nav-link" href="simple_manifest.html" style="border-color:var(--accent);color:var(--accent);font-weight:700;">&larr; Simple Guide</a>
+        <a class="nav-link active" href="#sec-overview">01 Overview</a>
+        <a class="nav-link" href="#sec-graph">02 Node Graph</a>
+        <a class="nav-link" href="#sec-ribbon">03 Ribbon Scroll</a>
+        <a class="nav-link" href="#sec-optics">04 Optics &amp; POPs</a>
+        <a class="nav-link" href="#sec-folio">05 EA Folio</a>
+        <a class="nav-link" href="#sec-practice">06 Practice &amp; ADRs</a>
+        <a class="nav-link" href="#sec-gates">07 Verification</a>
+      </nav>
+      <div class="theme-group mono" role="group" aria-label="Visual skin">
+        <button type="button" class="theme-btn active" data-theme="paper">Paper</button>
+        <button type="button" class="theme-btn" data-theme="dark">Dark</button>
+        <button type="button" class="theme-btn" data-theme="blueprint">Blueprint</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: EDITORIAL MASTHEAD -->
+    <section id="sec-overview" class="masthead">
+      <div class="eyebrow mono">TouchDesigner 2025.33230 &middot; SEC EDGAR Form S-1/A (File No. 333-299633) &middot; Live Mechanism Reference</div>
+      <h1 class="serif">How 439 Authentic SEC Pages Glide at 60 FPS Under a Clean Optical Magnifier</h1>
+      <p class="lead">
+        A technical companion explaining every TouchDesigner stage, custom GLSL kernel, GPU POP particle partition, zero-lag <code>128&times;5</code> lookup texture, dual-sheet continuous vertical scroll seam, and 11-angle Effective Altruism critique inside <code>/project1/ea_s1_original_pdf_instrument</code> — manifesting our software &amp; diagram design practice cleanly in a single self-contained file.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label mono">Render Budget</div>
+          <div class="kpi-val tnum mono">60.0&ndash;61.0 FPS</div>
+          <div class="kpi-sub">3.12&ndash;9.12 ms across all 5 states</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label mono">Seam Handoff Parity</div>
+          <div class="kpi-val tnum mono">0.000 MAE</div>
+          <div class="kpi-sub">Bit-identical Page N&rarr;N+1 switch</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label mono">Ink Alignment Lock</div>
+          <div class="kpi-val tnum mono">&le; 2.0 px</div>
+          <div class="kpi-sub">Centered at x=0.495&ndash;0.500 (-46.3pt fix)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label mono">Curated / Full Corpus</div>
+          <div class="kpi-val tnum mono">11 / 439 pp</div>
+          <div class="kpi-sub">Hotkey F toggles EA Folio &harr; All 439</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label mono">GPU POP Solver</div>
+          <div class="kpi-val tnum mono">2,048 pts</div>
+          <div class="kpi-sub">4 partitions; zeroed off-page/neutral</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label mono">Verified Gates</div>
+          <div class="kpi-val tnum mono">525 + 80/80</div>
+          <div class="kpi-sub">Unit + Live E2E, 6/6 lenses, 0/0 err/warn</div>
+        </div>
+      </div>
+
+      <!-- Visual Project Overview: 3 Reading States + Cold/Hot Pipeline Swimlane -->
+      <div class="overview-states">
+        <article class="ov-card">
+          <span class="tag mono">STATE A &middot; NEUTRAL / OFF-PAGE</span>
+          <h4>Untouched Archival Broadsheet (0.0 MAE)</h4>
+          <p>When pointing outside the sheet or over neutral prose, semantic highlights, POP particles, and peripheral haze turn completely off (zero outside chroma leak).</p>
+        </article>
+        <article class="ov-card">
+          <span class="tag ea mono">STATE B &middot; CLASSIFIED HOVER</span>
+          <h4>Optical Loupe + Ink Lock + Vogel DoF</h4>
+          <p>Touching an EA, IPO, or Dual clause engages a 1.60&times; optical magnifier, &le; 2.0 px ink-protected highlight wash, 2,048 GPU POP accents, and 12-tap peripheral blur.</p>
+        </article>
+        <article class="ov-card">
+          <span class="tag teal mono">STATE C &middot; DUAL-SHEET SCROLL</span>
+          <h4>Zero-Shift Page Seam &amp; Firewall</h4>
+          <p><code>pdf_script</code> &amp; <code>pdf_next_script</code> stay frozen on CPU while <code>pdf_viewport_glsl</code> slides across Page N, a 22 px parchment gap, and Page N+1 at 60 FPS.</p>
+        </article>
+      </div>
+
+      <div class="swimlane-box">
+        <svg viewBox="0 0 1120 148" role="img" aria-label="End-to-end signal swimlane from Root parameters across Stages 1 to 5 into Perform window">
+          <text x="12" y="18" class="mono" font-size="10" font-weight="700" fill="var(--ea)">END-TO-END SYSTEM OVERVIEW &middot; COLD CPU CACHE VS. HOT 60 HZ GPU PATH (62 TOUCHDESIGNER OPERATORS)</text>
+
+          <rect x="12" y="32" width="142" height="98" rx="4" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.2" />
+          <text x="22" y="50" class="mono" font-size="10" font-weight="700" fill="var(--ink)">Root (OrigRoot)</text>
+          <text x="22" y="66" class="mono" font-size="9" fill="var(--muted)">7 nodes · master pars</text>
+          <text x="22" y="82" class="mono" font-size="8.5" fill="var(--soft)">Pageindex, Scrolly,</text>
+          <text x="22" y="95" class="mono" font-size="8.5" fill="var(--soft)">Seamoffset, Focusmode</text>
+          <text x="22" y="116" class="mono" font-size="8.5" fill="var(--ea)">Single Truth SSOT</text>
+
+          <line x1="154" y1="81" x2="174" y2="81" stroke="var(--ink)" stroke-width="1.5" />
+
+          <rect x="174" y="32" width="186" height="98" rx="4" fill="var(--ea-tint)" stroke="var(--ea)" stroke-width="1.2" />
+          <text x="184" y="50" class="mono" font-size="10" font-weight="700" fill="var(--ea)">1. original_pdf_ingest</text>
+          <text x="184" y="66" class="mono" font-size="9" fill="var(--ink)">9 nodes · Cold CPU + Hot GPU</text>
+          <text x="184" y="82" class="mono" font-size="8.5" fill="var(--muted)">pdf_script + pdf_next_script</text>
+          <text x="184" y="95" class="mono" font-size="8.5" fill="var(--muted)">-> pdf_viewport_glsl</text>
+          <text x="184" y="116" class="mono" font-size="8.5" fill="var(--teal)">+ scanpath_lut (128x5 rgba32f)</text>
+
+          <line x1="360" y1="81" x2="380" y2="81" stroke="var(--teal)" stroke-width="1.5" />
+
+          <rect x="380" y="32" width="176" height="98" rx="4" fill="var(--paper-2)" stroke="var(--teal)" stroke-width="1.2" />
+          <text x="390" y="50" class="mono" font-size="10" font-weight="700" fill="var(--teal)">2. sota_gaze_onnx</text>
+          <text x="390" y="66" class="mono" font-size="9" fill="var(--ink)">16 nodes · Hot 60Hz Brain</text>
+          <text x="390" y="82" class="mono" font-size="8.5" fill="var(--muted)">gaze_script (39ch hit-test)</text>
+          <text x="390" y="95" class="mono" font-size="8.5" fill="var(--muted)">clock_lfo + CoreML / Cursor</text>
+          <text x="390" y="116" class="mono" font-size="8.5" fill="var(--soft)">web_srv (:10003) + osc_in</text>
+
+          <line x1="556" y1="81" x2="576" y2="81" stroke="var(--dual)" stroke-width="1.5" />
+
+          <rect x="576" y="32" width="166" height="98" rx="4" fill="var(--dual-tint)" stroke="var(--dual)" stroke-width="1.2" />
+          <text x="586" y="50" class="mono" font-size="10" font-weight="700" fill="var(--dual)">3. scanpath_pop</text>
+          <text x="586" y="66" class="mono" font-size="9" fill="var(--ink)">11 nodes · 2,048 GPU POPs</text>
+          <text x="586" y="82" class="mono" font-size="8.5" fill="var(--muted)">gridPOP -> glslPOP solver</text>
+          <text x="586" y="95" class="mono" font-size="8.5" fill="var(--muted)">pointspriteMAT + renderTOP</text>
+          <text x="586" y="116" class="mono" font-size="8.5" fill="var(--dual)">4 partitions; 0 on neutral</text>
+
+          <line x1="742" y1="81" x2="762" y2="81" stroke="var(--accent)" stroke-width="1.5" />
+
+          <rect x="762" y="32" width="176" height="98" rx="4" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.4" />
+          <text x="772" y="50" class="mono" font-size="10" font-weight="700" fill="var(--accent)">4. foveal_interactive</text>
+          <text x="772" y="66" class="mono" font-size="9" fill="var(--ink)">7 nodes · Core Fragment Pass</text>
+          <text x="772" y="82" class="mono" font-size="8.5" fill="var(--muted)">in_pdf + in_lut + in_pop</text>
+          <text x="772" y="95" class="mono" font-size="8.5" fill="var(--muted)">6 Lenses + 12-tap Vogel DoF</text>
+          <text x="772" y="116" class="mono" font-size="8.5" fill="var(--accent)">1280x720 rgba16float</text>
+
+          <line x1="938" y1="81" x2="958" y2="81" stroke="var(--ink)" stroke-width="1.5" />
+
+          <rect x="958" y="32" width="150" height="98" rx="4" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.2" />
+          <text x="968" y="50" class="mono" font-size="10" font-weight="700" fill="var(--ink)">5. Deck + /perform</text>
+          <text x="968" y="66" class="mono" font-size="9" fill="var(--ink)">12 nodes · Display &amp; UI</text>
+          <text x="968" y="82" class="mono" font-size="8.5" fill="var(--muted)">td_panel_exec + key_in</text>
+          <text x="968" y="95" class="mono" font-size="8.5" fill="var(--muted)">studio_out -> windowCOMP</text>
+          <text x="968" y="116" class="mono" font-size="8.5" fill="var(--soft)">Blank title · cream matte</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE NODE ARCHITECTURE DIAGRAM -->
+    <section id="sec-graph" class="plate">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num mono">02 &middot; /project1/ea_s1_original_pdf_instrument Topology</div>
+          <h2 class="serif">Interactive TouchDesigner Signal Graph &amp; Cook Isolation</h2>
+          <p class="plate-desc">
+            Click any stage or operator node to inspect its TouchDesigner type, parameters, uniforms, and source symbol. Switch to <strong>60 Hz Cook Isolation</strong> to see the firewall keeping CPU PDF rasterization off the scroll loop, or step through the <strong>6-Stage Walkthrough</strong>.
+          </p>
+        </div>
+        <div class="ctrl-strip">
+          <button type="button" class="btn focal active" data-graph-mode="topology">Signal Topology</button>
+          <button type="button" class="btn focal" data-graph-mode="cook">60 Hz Cook Isolation</button>
+          <button type="button" class="btn focal" data-graph-mode="walk">Story Walkthrough</button>
+          <input id="node-search" class="input-sm mono" type="search" placeholder="Filter node (e.g. lut, pop, glsl)..." />
+        </div>
+      </div>
+
+      <div class="split-graph">
+        <div>
+          <div class="diagram-zoom-bar mono">
+            <span style="color:var(--muted);">Diagram Zoom (swipe to pan on phones/tablets):</span>
+            <div class="ctrl-strip">
+              <button type="button" class="btn active" data-svg-zoom="100%">Fit (100%)</button>
+              <button type="button" class="btn" data-svg-zoom="140%">140%</button>
+              <button type="button" class="btn" data-svg-zoom="185%">185%</button>
+            </div>
+          </div>
+          <div class="svg-frame" id="arch-svg-frame">
+            <svg id="arch-svg" viewBox="0 0 1180 540" role="img" aria-label="TouchDesigner 5-stage node architecture diagram">
+            <defs>
+              <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--muted)" />
+              </marker>
+              <marker id="arr-ea" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--ea)" />
+              </marker>
+              <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--accent)" />
+              </marker>
+              <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--teal)" />
+              </marker>
+            </defs>
+
+            <!-- STAGE 1 CONTAINER: original_pdf_ingest -->
+            <g class="stage-group">
+              <rect x="18" y="18" width="430" height="248" rx="6" fill="var(--paper)" stroke="var(--rule-strong)" stroke-width="1.2" />
+              <text x="32" y="39" class="mono" font-size="11" font-weight="700" fill="var(--ea)">STAGE 1 &middot; original_pdf_ingest (TOP / DAT)</text>
+              <text x="32" y="54" class="mono" font-size="9.5" fill="var(--soft)">Dual-Sheet PDF Rasterizer + Continuous Ribbon + 128x5 Line LUT</text>
+
+              <g class="svg-node" data-node="pdf_script" data-tags="cold top cpu pypdfium2 page n">
+                <rect class="node-box" x="32" y="68" width="166" height="44" rx="4" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.2" />
+                <text x="44" y="87" font-size="11.5" font-weight="700" fill="var(--ink)">pdf_script</text>
+                <text x="44" y="102" class="mono" font-size="9.5" fill="var(--muted)">scriptTOP &middot; Page N sheet</text>
+              </g>
+
+              <g class="svg-node" data-node="pdf_next_script" data-tags="cold top cpu pypdfium2 page n+1">
+                <rect class="node-box" x="32" y="124" width="166" height="44" rx="4" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.2" />
+                <text x="44" y="143" font-size="11.5" font-weight="700" fill="var(--ink)">pdf_next_script</text>
+                <text x="44" y="158" class="mono" font-size="9.5" fill="var(--muted)">scriptTOP &middot; Page N+1 sheet</text>
+              </g>
+
+              <g class="svg-node" data-node="pdf_viewport_glsl" data-tags="hot gpu top glsl seam scroll ribbon">
+                <rect class="node-box" x="242" y="92" width="190" height="58" rx="4" fill="var(--ea-tint)" stroke="var(--ea)" stroke-width="1.4" />
+                <text x="254" y="114" font-size="11.5" font-weight="700" fill="var(--ink)">pdf_viewport_glsl</text>
+                <text x="254" y="129" class="mono" font-size="9.5" fill="var(--ea)">glslmultiTOP &middot; uScrolly + uSeam</text>
+                <text x="254" y="142" class="mono" font-size="9" fill="var(--muted)">Composites N + 22px gap + N+1</text>
+              </g>
+
+              <g class="svg-node" data-node="scroll_sync_exec" data-tags="hot python dat param projection">
+                <rect class="node-box" x="32" y="188" width="166" height="56" rx="4" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.2" />
+                <text x="44" y="208" font-size="11.5" font-weight="700" fill="var(--ink)">scroll_sync_exec</text>
+                <text x="44" y="222" class="mono" font-size="9.5" fill="var(--muted)">parameterexecuteDAT</text>
+                <text x="44" y="235" class="mono" font-size="9" fill="var(--soft)">Updates _LIVE_VIEWPORT_STATE</text>
+              </g>
+
+              <g class="svg-node" data-node="scanpath_lut" data-tags="hot top rgba32float lut 128x5">
+                <rect class="node-box" x="242" y="188" width="190" height="56" rx="4" fill="var(--paper-2)" stroke="var(--teal)" stroke-width="1.3" />
+                <text x="254" y="208" font-size="11.5" font-weight="700" fill="var(--ink)">scanpath_lut</text>
+                <text x="254" y="222" class="mono" font-size="9.5" fill="var(--teal)">scriptTOP &middot; 128&times;5 rgba32f</text>
+                <text x="254" y="235" class="mono" font-size="9" fill="var(--muted)">Dual-page rects + dwell heat</text>
+              </g>
+
+              <!-- Internal Stage 1 Wires -->
+              <path class="svg-edge" data-edge="hot_gpu cold_top" d="M 198 90 L 220 90 L 220 112 L 242 112" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arr-muted)" />
+              <path class="svg-edge" data-edge="hot_gpu cold_top" d="M 198 146 L 220 146 L 220 130 L 242 130" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arr-muted)" />
+              <path class="svg-edge" data-edge="hot_sync" d="M 198 216 L 242 216" fill="none" stroke="var(--teal)" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-teal)" />
+            </g>
+
+            <!-- STAGE 2 CONTAINER: sota_gaze_onnx -->
+            <g class="stage-group">
+              <rect x="18" y="286" width="430" height="236" rx="6" fill="var(--paper)" stroke="var(--rule-strong)" stroke-width="1.2" />
+              <text x="32" y="307" class="mono" font-size="11" font-weight="700" fill="var(--teal)">STAGE 2 &middot; sota_gaze_onnx (CHOP / DAT / ONNX)</text>
+              <text x="32" y="322" class="mono" font-size="9.5" fill="var(--soft)">Cursor-Main Pointer / CoreML Gaze + Hit-Test + Autoscroll + Server</text>
+
+              <g class="svg-node" data-node="clock_and_cam" data-tags="hot chop camera onnx lfo">
+                <rect class="node-box" x="32" y="336" width="166" height="52" rx="4" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.2" />
+                <text x="44" y="356" font-size="11.5" font-weight="700" fill="var(--ink)">clock_lfo + cam_in</text>
+                <text x="44" y="370" class="mono" font-size="9.5" fill="var(--muted)">60Hz tick / Opt-in Camera</text>
+                <text x="44" y="382" class="mono" font-size="9" fill="var(--soft)">MobileOne-S0 ONNX CoreML</text>
+              </g>
+
+              <g class="svg-node" data-node="gaze_script" data-tags="hot chop cursor hitbox cognitive seam">
+                <rect class="node-box" x="228" y="336" width="204" height="62" rx="4" fill="var(--teal-tint)" stroke="var(--teal)" stroke-width="1.4" />
+                <text x="240" y="357" font-size="11.5" font-weight="700" fill="var(--ink)">gaze_script &rarr; out_gaze</text>
+                <text x="240" y="371" class="mono" font-size="9.5" fill="var(--teal)">scriptCHOP &middot; 39 channels</text>
+                <text x="240" y="384" class="mono" font-size="9" fill="var(--muted)">Hit-test, seamglide, line_fx</text>
+              </g>
+
+              <g class="svg-node" data-node="reader_state" data-tags="hot dat json telemetry">
+                <rect class="node-box" x="32" y="422" width="166" height="58" rx="4" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.2" />
+                <text x="44" y="442" font-size="11.5" font-weight="700" fill="var(--ink)">reader_state</text>
+                <text x="44" y="456" class="mono" font-size="9.5" fill="var(--muted)">choptoDAT &rarr; scriptDAT</text>
+                <text x="44" y="469" class="mono" font-size="9" fill="var(--soft)">Live JSON telemetry state</text>
+              </g>
+
+              <g class="svg-node" data-node="web_osc" data-tags="http websocket osc web deck control">
+                <rect class="node-box" x="228" y="422" width="204" height="58" rx="4" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.2" />
+                <text x="240" y="442" font-size="11.5" font-weight="700" fill="var(--ink)">web_srv + osc_in</text>
+                <text x="240" y="456" class="mono" font-size="9.5" fill="var(--muted)">127.0.0.1:10003 / OSC :9024</text>
+                <text x="240" y="469" class="mono" font-size="9" fill="var(--soft)">Web Deck + /control + /ws</text>
+              </g>
+
+              <path class="svg-edge" data-edge="hot_chop" d="M 198 362 L 228 362" fill="none" stroke="var(--teal)" stroke-width="1.4" marker-end="url(#arr-teal)" />
+              <path class="svg-edge" data-edge="hot_chop" d="M 275 398 L 275 408 L 115 408 L 115 422" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arr-muted)" />
+              <path class="svg-edge" data-edge="hot_chop" d="M 198 451 L 228 451" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arr-muted)" />
+            </g>
+
+            <!-- STAGE 3 CONTAINER: scanpath_pop -->
+            <g class="stage-group">
+              <rect x="492" y="286" width="286" height="236" rx="6" fill="var(--paper)" stroke="var(--rule-strong)" stroke-width="1.2" />
+              <text x="506" y="307" class="mono" font-size="11" font-weight="700" fill="var(--dual)">STAGE 3 &middot; scanpath_pop (GPU POP)</text>
+              <text x="506" y="322" class="mono" font-size="9.5" fill="var(--soft)">4-Partition 2,048-Pt Optical Reticle Solver</text>
+
+              <g class="svg-node" data-node="pop_solver" data-tags="hot gpu pop glsl points particles">
+                <rect class="node-box" x="506" y="336" width="258" height="62" rx="4" fill="var(--dual-tint)" stroke="var(--dual)" stroke-width="1.4" />
+                <text x="518" y="357" font-size="11.5" font-weight="700" fill="var(--ink)">gridPOP &rarr; pop_solver</text>
+                <text x="518" y="371" class="mono" font-size="9.5" fill="var(--dual)">glslPOP &middot; 32&times;64 = 2,048 pts</text>
+                <text x="518" y="384" class="mono" font-size="9" fill="var(--muted)">Rim, ellipses, meridian, sparks</text>
+              </g>
+
+              <g class="svg-node" data-node="render_pop" data-tags="hot gpu render top pointsprite cam1">
+                <rect class="node-box" x="506" y="422" width="258" height="58" rx="4" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.2" />
+                <text x="518" y="442" font-size="11.5" font-weight="700" fill="var(--ink)">mat_pop + render_pop</text>
+                <text x="518" y="456" class="mono" font-size="9.5" fill="var(--muted)">pointspriteMAT &rarr; renderTOP</text>
+                <text x="518" y="469" class="mono" font-size="9" fill="var(--soft)">AA4 additive layer (0 off-page)</text>
+              </g>
+
+              <path class="svg-edge" data-edge="hot_gpu" d="M 635 398 L 635 422" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arr-muted)" />
+            </g>
+
+            <!-- STAGE 4 CONTAINER: foveal_interactive_glsl -->
+            <g class="stage-group">
+              <rect x="492" y="18" width="330" height="248" rx="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5" />
+              <text x="506" y="39" class="mono" font-size="11" font-weight="700" fill="var(--accent)">STAGE 4 &middot; foveal_interactive_glsl (CORE SHADER)</text>
+              <text x="506" y="54" class="mono" font-size="9.5" fill="var(--soft)">1.60x Loupe, Markers, Peripheral DoF &amp; Clean-Revert Gate</text>
+
+              <g class="svg-node" data-node="foveal_composite" data-tags="hot gpu glsl magnifier dof lens highlight">
+                <rect class="node-box" x="506" y="78" width="302" height="106" rx="4" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.6" />
+                <text x="520" y="101" font-size="12.5" font-weight="700" fill="var(--ink)">foveal_composite (glslmultiTOP)</text>
+                <text x="520" y="118" class="mono" font-size="9.5" fill="var(--accent)">Inputs: [0] PDF &middot; [1] LUT &middot; [2] POP</text>
+                <text x="520" y="135" class="mono" font-size="9.5" fill="var(--muted)">&bull; 6 Lens Editions (Lensstyle 0..5)</text>
+                <text x="520" y="150" class="mono" font-size="9.5" fill="var(--muted)">&bull; 12-tap Vogel Peripheral DoF Blur</text>
+                <text x="520" y="165" class="mono" font-size="9.5" fill="var(--muted)">&bull; Ink-Protected Highlights (0 MAE off)</text>
+              </g>
+
+              <g class="svg-node" data-node="in_lut_select" data-tags="hot top select lut">
+                <rect class="node-box" x="506" y="200" width="302" height="48" rx="4" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.2" />
+                <text x="520" y="220" font-size="11" font-weight="700" fill="var(--ink)">in_pdf &middot; in_lut &middot; in_pop &rarr; out1</text>
+                <text x="520" y="235" class="mono" font-size="9.5" fill="var(--muted)">Zero-copy GPU routing to Stage 5</text>
+              </g>
+            </g>
+
+            <!-- STAGE 5 + OUTPUT CONTAINERS -->
+            <g class="stage-group">
+              <rect x="854" y="18" width="308" height="248" rx="6" fill="var(--paper)" stroke="var(--rule-strong)" stroke-width="1.2" />
+              <text x="868" y="39" class="mono" font-size="11" font-weight="700" fill="var(--ink)">STAGE 5 &amp; /perform WINDOW</text>
+              <text x="868" y="54" class="mono" font-size="9.5" fill="var(--soft)">interactive_deck_out &rarr; studio_out</text>
+
+              <g class="svg-node" data-node="td_panel_exec" data-tags="hot mac trackpad wheel gesture ribbon">
+                <rect class="node-box" x="868" y="72" width="280" height="58" rx="4" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.2" />
+                <text x="880" y="92" font-size="11.5" font-weight="700" fill="var(--ink)">td_panel_exec &amp; td_key_in</text>
+                <text x="880" y="106" class="mono" font-size="9.5" fill="var(--muted)">panelexecuteDAT + keyboardinDAT</text>
+                <text x="880" y="119" class="mono" font-size="9" fill="var(--soft)">2-finger slide &rarr; continuous px</text>
+              </g>
+
+              <g class="svg-node" data-node="perform_out" data-tags="hot output studio_out window perform">
+                <rect class="node-box" x="868" y="152" width="280" height="92" rx="4" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.4" />
+                <text x="880" y="174" font-size="11.5" font-weight="700" fill="var(--ink)">/project1/studio_out &rarr; /perform</text>
+                <text x="880" y="191" class="mono" font-size="9.5" fill="var(--muted)">1280&times;720 rgba16f &middot; topfill=best</text>
+                <text x="880" y="206" class="mono" font-size="9.5" fill="var(--muted)">Centered viewport, blank title &quot;&quot;</text>
+                <text x="880" y="221" class="mono" font-size="9.5" fill="var(--teal)">Warm Cream Matte (239,232,219)</text>
+              </g>
+            </g>
+
+            <!-- ARCHITECTURAL INVARIANT BADGE -->
+            <g class="svg-node" data-node="cook_firewall" data-tags="cold hot invariant cache">
+              <rect class="node-box" x="854" y="286" width="308" height="236" rx="6" fill="var(--well)" stroke="var(--rule-strong)" stroke-width="1.2" stroke-dasharray="5 3" />
+              <text x="870" y="312" class="mono" font-size="10.5" font-weight="700" fill="var(--accent)">ARCHITECTURAL INVARIANTS</text>
+              <text x="870" y="335" font-size="11.5" font-weight="600" fill="var(--ink)">1. Cook Firewall on Scroll</text>
+              <text x="870" y="352" class="mono" font-size="9.5" fill="var(--muted)">pdf_script never reads Scrolly/Seam.</text>
+              <text x="870" y="366" class="mono" font-size="9.5" fill="var(--muted)">Scroll touches GPU uniforms only.</text>
+              <text x="870" y="393" font-size="11.5" font-weight="600" fill="var(--ink)">2. Single Coordinate Truth</text>
+              <text x="870" y="410" class="mono" font-size="9.5" fill="var(--muted)">Python &amp; GLSL share _viewport_geom</text>
+              <text x="870" y="424" class="mono" font-size="9.5" fill="var(--muted)">and dx_px (-46.3pt center shift).</text>
+              <text x="870" y="451" font-size="11.5" font-weight="600" fill="var(--ink)">3. Revert-to-Paper Guarantee</text>
+              <text x="870" y="468" class="mono" font-size="9.5" fill="var(--muted)">Off-page &amp; neutral = 0.0 chroma</text>
+              <text x="870" y="482" class="mono" font-size="9.5" fill="var(--muted)">and 0.000 MAE untouched paper.</text>
+            </g>
+
+            <!-- CROSS-STAGE BUS WIRES -->
+            <path class="svg-edge" data-edge="hot_gpu bus_pdf" d="M 432 121 L 506 121" fill="none" stroke="var(--ea)" stroke-width="2" marker-end="url(#arr-ea)" />
+            <text x="444" y="113" class="mono" font-size="9" fill="var(--ea)">TOP [0]</text>
+
+            <path class="svg-edge" data-edge="hot_sync bus_lut" d="M 432 216 L 470 216 L 470 144 L 506 144" fill="none" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#arr-teal)" />
+            <text x="440" y="232" class="mono" font-size="9" fill="var(--teal)">LUT [1]</text>
+
+            <path class="svg-edge" data-edge="hot_chop bus_gaze" d="M 432 367 L 480 367 L 480 164 L 506 164" fill="none" stroke="var(--teal)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-teal)" />
+            <path class="svg-edge" data-edge="hot_chop bus_pop" d="M 432 367 L 506 367" fill="none" stroke="var(--teal)" stroke-width="1.6" marker-end="url(#arr-teal)" />
+
+            <path class="svg-edge" data-edge="hot_gpu bus_pop" d="M 764 451 L 836 451 L 836 162 L 808 162" fill="none" stroke="var(--dual)" stroke-width="1.8" marker-end="url(#arr-accent)" />
+            <text x="774" y="443" class="mono" font-size="9" fill="var(--dual)">POP [2]</text>
+
+            <path class="svg-edge" data-edge="hot_gpu bus_out" d="M 808 130 L 838 130 L 838 196 L 868 196" fill="none" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#arr-accent)" />
+            <path class="svg-edge" data-edge="hot_input bus_panel" d="M 868 101 L 462 101 L 462 355 L 432 355" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#arr-muted)" />
+          </svg>
+          </div>
+        </div>
+
+        <aside id="node-inspector" class="inspector" aria-live="polite">
+          <div class="insp-head">
+            <div>
+              <div class="tag ea mono" id="insp-tag">TOP &middot; GLSL</div>
+              <h3 class="serif" id="insp-title" style="margin:6px 0 0;font-size:18px;">pdf_viewport_glsl</h3>
+            </div>
+            <button type="button" id="insp-reset" class="btn mono">Reset</button>
+          </div>
+          <p id="insp-summary" style="margin:0;font-size:12.5px;color:var(--muted);"></p>
+          <div class="kv-list">
+            <div class="kv-row"><div class="kv-k mono">TD Path</div><div class="kv-v mono" id="insp-path">--</div></div>
+            <div class="kv-row"><div class="kv-k mono">Cook Rate</div><div class="kv-v" id="insp-rate">--</div></div>
+            <div class="kv-row"><div class="kv-k mono">Inputs / Pars</div><div class="kv-v mono" id="insp-pars">--</div></div>
+            <div class="kv-row"><div class="kv-k mono">Outputs</div><div class="kv-v mono" id="insp-out">--</div></div>
+            <div class="kv-row"><div class="kv-k mono">Source File</div><div class="kv-v mono" id="insp-src">--</div></div>
+          </div>
+        </aside>
+      </div>
+
+      <div id="walkbar" class="walkbar hidden">
+        <div>
+          <span class="tag accent mono" id="walk-badge">STEP 1/6</span>
+          <strong id="walk-title" style="margin-left:8px;">--</strong>
+          <span id="walk-desc" style="color:var(--muted);margin-left:6px;">--</span>
+        </div>
+        <div class="ctrl-strip">
+          <button type="button" class="btn mono" id="walk-prev">&larr; Prev</button>
+          <button type="button" class="btn mono" id="walk-next">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Complete 62-Node TouchDesigner Operator Atlas -->
+      <div class="node-dir-wrap" id="td-node-directory">
+        <div class="node-dir-head">
+          <div>
+            <div class="plate-num mono">COMPLETE TOUCHDESIGNER OPERATOR ATLAS (62 NODES IN <code>ea_s1_original_pdf_instrument.py</code>)</div>
+            <h3 class="serif" style="margin:2px 0 0;font-size:17px;">Every Node Involved Across Root, Stages 1&ndash;5, <code>/project1/studio_out</code> &amp; <code>/perform</code></h3>
+          </div>
+          <div class="ctrl-strip" id="dir-rate-filters">
+            <button type="button" class="btn active" data-rate="all">All Rates</button>
+            <button type="button" class="btn" data-rate="hot">Hot 60 Hz</button>
+            <button type="button" class="btn" data-rate="cold">Cold CPU</button>
+            <button type="button" class="btn" data-rate="event">Event / Bridge</button>
+          </div>
+        </div>
+        <div class="ctrl-strip" id="dir-stage-filters" style="margin-bottom:10px;">
+          <button type="button" class="btn active" data-stage="all">All Stages (62)</button>
+          <button type="button" class="btn" data-stage="root">Root (7)</button>
+          <button type="button" class="btn" data-stage="s1">1: Ingest (9)</button>
+          <button type="button" class="btn" data-stage="s2">2: Gaze (16)</button>
+          <button type="button" class="btn" data-stage="s3">3: POP (11)</button>
+          <button type="button" class="btn" data-stage="s4">4: GLSL (7)</button>
+          <button type="button" class="btn" data-stage="s5">5 &amp; /perform (12)</button>
+        </div>
+        <div id="node-dir-grid" class="node-dir-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CONTINUOUS DUAL-SHEET VERTICAL RIBBON SIMULATOR -->
+    <section id="sec-ribbon" class="plate">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num mono">03 &middot; Continuous Scroll Mechanism (Zero-Shift Page Handoff)</div>
+          <h2 class="serif">Dual-Sheet Vertical Ribbon Simulator (<code>Scrolly</code> + <code>uSeamoffset</code>)</h2>
+          <p class="plate-desc">
+            Instead of jumping 677 px when crossing <code>Scrolly = 1.0</code>, <code>advance_continuous_ribbon()</code> transitions seamlessly into <code>Seamoffset &isin; [0, 1]</code>, sliding the bottom of Page <code>N</code>, a <code>22 px</code> archival gap (+<code>3 px</code> shadow), and the top of Page <code>N+1</code> across the viewport with <code>0.000</code> MAE parity at handoff. Scroll with your trackpad directly over the preview or drag the master slider.
+          </p>
+        </div>
+        <div class="ctrl-strip">
+          <button type="button" class="btn active" id="rib-mode-zoom">reading_zoom</button>
+          <button type="button" class="btn" id="rib-mode-full">full_page</button>
+          <button type="button" class="btn" id="rib-seq-folio">ea_folio (11)</button>
+          <button type="button" class="btn" id="rib-seq-all">all_439</button>
+        </div>
+      </div>
+
+      <div class="sim-controls">
+        <label style="display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:0;">
+          <span class="mono">Ribbon Glide (P.1 &rarr; P.2 &rarr; P.27 &rarr; P.28):</span>
+          <input id="rib-slider" type="range" min="0" max="5028" step="1" value="677" style="flex:1;min-width:80px;" />
+        </label>
+        <button type="button" class="btn mono" id="rib-step-up">&uarr; -60px</button>
+        <button type="button" class="btn mono" id="rib-step-dn">&darr; +60px</button>
+        <button type="button" class="btn focal active mono" id="rib-jump-seam">Snap Mid-Seam (0.50)</button>
+        <button type="button" class="btn mono" id="rib-jump-handoff">Test Handoff (1.0 &harr; 0.0)</button>
+        <button type="button" class="btn mono" id="rib-jump-cap">Test P.1 Start Cap</button>
+      </div>
+
+      <div class="split-ribbon">
+        <div class="svg-frame">
+          <svg id="rib-svg" viewBox="0 0 430 375" role="img" aria-label="Dual-sheet vertical coordinate ribbon diagram">
+            <text x="16" y="22" class="mono" font-size="10.5" font-weight="700" fill="var(--ea)">RIBBON COORDINATE WINDOW</text>
+            <text x="16" y="37" class="mono" font-size="9.5" fill="var(--muted)">renH0=1646px &middot; drawH0=677px &middot; gap=22px</text>
+
+            <!-- Sheet 0 -->
+            <rect id="rsvg-s0" x="40" y="54" width="170" height="128" rx="3" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="1.2" />
+            <text id="rsvg-s0-lbl" x="52" y="74" class="mono" font-size="11" font-weight="700" fill="var(--ink)">Input [0]: Page N</text>
+            <text x="52" y="90" class="mono" font-size="9.5" fill="var(--muted)">pdf_script (cached)</text>
+            <line x1="52" y1="104" x2="190" y2="104" stroke="var(--rule)" stroke-width="1" />
+            <line x1="52" y1="116" x2="176" y2="116" stroke="var(--rule)" stroke-width="1" />
+            <line x1="52" y1="128" x2="194" y2="128" stroke="var(--rule)" stroke-width="1" />
+            <text x="52" y="170" class="mono" font-size="9" fill="var(--soft)">bottom edge y = renH0</text>
+
+            <!-- 22px Gap + 3px shadow -->
+            <rect x="40" y="182" width="170" height="3" fill="var(--rule-strong)" />
+            <rect x="40" y="185" width="170" height="19" fill="var(--well)" stroke="var(--rule)" stroke-dasharray="3 2" />
+            <text x="48" y="198" class="mono" font-size="9" fill="var(--soft)">22px gap + 3px shadow</text>
+
+            <!-- Sheet 1 -->
+            <rect id="rsvg-s1" x="40" y="204" width="170" height="128" rx="3" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="1.2" />
+            <text id="rsvg-s1-lbl" x="52" y="226" class="mono" font-size="11" font-weight="700" fill="var(--ink)">Input [1]: Page N+1</text>
+            <text x="52" y="242" class="mono" font-size="9.5" fill="var(--muted)">pdf_next_script</text>
+            <line x1="52" y1="256" x2="190" y2="256" stroke="var(--rule)" stroke-width="1" />
+            <line x1="52" y1="268" x2="180" y2="268" stroke="var(--rule)" stroke-width="1" />
+            <line x1="52" y1="280" x2="192" y2="280" stroke="var(--rule)" stroke-width="1" />
+
+            <!-- Sliding GPU Viewport Frame (677/1646 scale ~ 58px) -->
+            <rect id="rsvg-vp" x="30" y="110" width="190" height="58" rx="4" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="2" />
+            <text x="234" y="128" class="mono" font-size="10.5" font-weight="700" fill="var(--accent)">GLSL Viewport</text>
+            <text id="rsvg-vp-docy" x="234" y="145" class="mono" font-size="9.5" fill="var(--ink)">docYTop = 0 px</text>
+            <text id="rsvg-vp-seam" x="234" y="160" class="mono" font-size="9.5" fill="var(--ink)">seamPx = 0 px</text>
+            <text id="rsvg-vp-cap" x="234" y="177" class="mono" font-size="9.5" fill="var(--teal)">State: In Sheet</text>
+            <text x="234" y="205" class="mono" font-size="9" fill="var(--muted)">Handoff at seam = 1.0:</text>
+            <text x="234" y="219" class="mono" font-size="9" fill="var(--muted)">(N, sy=1, seam=1) ===</text>
+            <text x="234" y="233" class="mono" font-size="9" fill="var(--muted)">(N+1, sy=0, seam=0)</text>
+          </svg>
+        </div>
+
+        <div class="sim-box">
+          <div class="split-2" style="gap:12px;align-items:center;">
+            <div>
+              <canvas id="rib-canvas" class="sim-canvas" width="440" height="310" title="Two-finger scroll or drag vertically here to test continuous ribbon"></canvas>
+              <div class="mono" style="font-size:10.5px;color:var(--soft);margin-top:6px;">Tip: Two-finger scroll (desktop) or drag vertically (touch/portable) over this preview canvas to drive <code>advance_continuous_ribbon</code>.</div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Parameter / LUT Variable</th><th>Live Value</th></tr></thead>
+                <tbody class="mono tnum">
+                  <tr><td>Pageindex (Sheet 0)</td><td id="rt-p0">1</td></tr>
+                  <tr><td>Next Sequence Sheet [1]</td><td id="rt-p1">2</td></tr>
+                  <tr><td>Scrolly</td><td id="rt-sy">0.0000</td></tr>
+                  <tr><td>Seamoffset (uSeamoffset)</td><td id="rt-seam">0.0000</td></tr>
+                  <tr><td>docYTop = baseYTop + seamPx</td><td id="rt-docy">0 px</td></tr>
+                  <tr><td>scanpath_lut Line IDs</td><td id="rt-lids">Page N [0..N-1]</td></tr>
+                  <tr><td>Boundary Guard</td><td id="rt-cap">Active</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: OPTICAL LOUPE, PERIPHERAL DOF & 2,048-PT POP LAB + 128x5 LUT -->
+    <section id="sec-optics" class="plate">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num mono">04 &middot; foveal_interactive_glsl + scanpath_pop + scanpath_lut</div>
+          <h2 class="serif">Optical Attention Funnel, 6 Lens Editions &amp; <code>128&times;5 rgba32float</code> LUT</h2>
+          <p class="plate-desc">
+            Move your cursor inside the preview below to inspect the live <code>1.60&times;</code> optical aperture, ink-protected highlight wash, progressive 12-tap Vogel peripheral bokeh, and 2,048-point POP partitions — or click any row of the <code>128&times;5</code> LUT texture to verify CPU&rarr;GPU data encoding.
+          </p>
+        </div>
+        <div class="ctrl-strip" id="lens-buttons">
+          <button type="button" class="btn focal" data-lens="0">E0 Cauchy Clean</button>
+          <button type="button" class="btn focal active" data-lens="1">E1 Duality Prism</button>
+          <button type="button" class="btn focal" data-lens="2">E2 Waterdrop</button>
+          <button type="button" class="btn focal" data-lens="3">E3 Leica APO</button>
+          <button type="button" class="btn focal" data-lens="4">E4 Crystal Bar</button>
+          <button type="button" class="btn focal" data-lens="5">E5 Dichroic Halo</button>
+        </div>
+      </div>
+
+      <div class="sim-controls">
+        <span class="mono" style="font-weight:700;">Cursor Target:</span>
+        <button type="button" class="btn active" data-zone="EA">EA Commitment</button>
+        <button type="button" class="btn" data-zone="IPO">IPO Exposure</button>
+        <button type="button" class="btn" data-zone="DUAL">Contrast Dual</button>
+        <button type="button" class="btn" data-zone="NEUTRAL">Neutral Prose (0 Chroma)</button>
+        <button type="button" class="btn" data-zone="OFF">Off Page (0.0 MAE Revert)</button>
+        <label class="mono" style="margin-left:auto;display:flex;align-items:center;gap:6px;">
+          Fovearadius
+          <input id="opt-radius" type="range" min="0.06" max="0.24" step="0.005" value="0.125" />
+          <span id="opt-radius-val" class="tnum">0.125</span>
+        </label>
+      </div>
+
+      <div class="split-2">
+        <div class="sim-box">
+          <canvas id="opt-canvas" class="sim-canvas" width="560" height="320"></canvas>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:8px;font-size:11.5px;" class="mono">
+            <span id="opt-readout">Lensstyle=1 (duality_prism) &middot; POP 2,048 pts ACTIVE</span>
+            <span id="opt-metrics" style="color:var(--teal);">EA NCC 0.9078 &middot; Far DoF 0.1613 &middot; Revert 0.0</span>
+          </div>
+        </div>
+
+        <div class="inspector">
+          <div class="insp-head">
+            <div>
+              <div class="tag teal mono">GPU MEMORY MAP</div>
+              <h3 class="serif" style="margin:5px 0 0;font-size:17px;"><code>scanpath_lut</code> (128 &times; 5 rgba32float)</h3>
+            </div>
+          </div>
+          <div class="svg-frame" style="padding:8px;">
+            <svg id="lut-svg" viewBox="0 0 460 198" role="img" aria-label="128 by 5 RGBA32F LUT memory layout">
+              <text x="12" y="16" class="mono" font-size="9.5" fill="var(--muted)">Columns 0..126 = Lines / Points</text>
+              <text x="346" y="16" class="mono" font-size="9.5" fill="var(--accent)">Col 127 Sentinel</text>
+
+              <g class="svg-node selected" data-lut-row="4">
+                <rect class="node-box" x="12" y="26" width="324" height="28" rx="3" fill="var(--ea-tint)" stroke="var(--ea)" stroke-width="1.3" />
+                <text x="20" y="44" class="mono" font-size="9.2" font-weight="700" fill="var(--ink)">Row 4: line_fx (dwell, sweep, score_ea, score_ipo)</text>
+                <rect x="344" y="26" width="104" height="28" rx="3" fill="var(--paper-2)" stroke="var(--accent)" stroke-width="1.2" />
+                <text x="352" y="44" class="mono" font-size="9.2" fill="var(--accent)">ea_lit, maxH, N</text>
+              </g>
+              <g class="svg-node" data-lut-row="3">
+                <rect class="node-box" x="12" y="60" width="324" height="28" rx="3" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.1" />
+                <text x="20" y="78" class="mono" font-size="9.2" fill="var(--muted)">Row 3: Legacy stock cleared (stock_overlay=False)</text>
+                <rect x="344" y="60" width="104" height="28" rx="3" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1.1" />
+                <text x="352" y="78" class="mono" font-size="9.2" fill="var(--soft)">diss, eaR, ipoR</text>
+              </g>
+              <g class="svg-node" data-lut-row="2">
+                <rect class="node-box" x="12" y="94" width="324" height="28" rx="3" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.1" />
+                <text x="20" y="112" class="mono" font-size="9.2" fill="var(--ink)">Row 2: scanpath[0..31] (x, y, code, cat_id)</text>
+                <rect x="344" y="94" width="104" height="28" rx="3" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1.1" />
+                <text x="352" y="112" class="mono" font-size="9.2" fill="var(--soft)">scanpath_len</text>
+              </g>
+              <g class="svg-node" data-lut-row="1">
+                <rect class="node-box" x="12" y="128" width="324" height="28" rx="3" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.1" />
+                <text x="20" y="146" class="mono" font-size="9.2" fill="var(--ink)">Row 1: category colors (r, g, b, cat_id [0..3])</text>
+                <rect x="344" y="128" width="104" height="28" rx="3" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1.1" />
+                <text x="352" y="146" class="mono" font-size="9.2" fill="var(--soft)">line_count</text>
+              </g>
+              <g class="svg-node" data-lut-row="0">
+                <rect class="node-box" x="12" y="162" width="324" height="28" rx="3" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.1" />
+                <text x="20" y="180" class="mono" font-size="9.2" fill="var(--ink)">Row 0: UV line rects (nx0, ny0, nx1, ny1)</text>
+                <rect x="344" y="162" width="104" height="28" rx="3" fill="var(--paper-2)" stroke="var(--accent)" stroke-width="1.2" />
+                <text x="352" y="180" class="mono" font-size="9.2" fill="var(--accent)">a = line_count</text>
+              </g>
+            </svg>
+          </div>
+          <div id="lut-detail" style="font-size:12px;color:var(--muted);">
+            <strong>Row 4:</strong> Stores live gaze-touched dwell heat (<code>0.0..1.0</code>) and L&rarr;R sweep shimmer progress for up to 127 visible lines across single or dual-seam frames (index <code>+1000</code> avoids collisions on Page <code>N+1</code>).
+          </div>
+
+          <!-- Radial Optical DoF Chart -->
+          <div class="svg-frame" style="padding:8px;">
+            <svg viewBox="0 0 460 112" role="img" aria-label="Measured Optical DoF Sharpness Ramp">
+              <text x="12" y="16" class="mono" font-size="9.5" font-weight="700" fill="var(--ink)">RADIAL OPTICAL DoF SHARPNESS RAMP (VERIFIED METRICS)</text>
+              <line x1="36" y1="88" x2="436" y2="88" stroke="var(--rule-strong)" stroke-width="1" />
+              <line x1="36" y1="28" x2="36" y2="88" stroke="var(--rule-strong)" stroke-width="1" />
+              <polyline fill="none" stroke="var(--ea)" stroke-width="2.4" points="56,32 165,32 275,51 415,78" />
+              <polyline fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 3" points="56,32 165,32 275,66 415,79" />
+              <circle cx="56" cy="32" r="3.5" fill="var(--ea)" />
+              <circle cx="165" cy="32" r="3.5" fill="var(--ea)" />
+              <circle cx="275" cy="51" r="3.5" fill="var(--ea)" />
+              <circle cx="415" cy="78" r="3.5" fill="var(--ea)" />
+              <text x="44" y="102" class="mono" font-size="8.5" fill="var(--muted)">0.0 (Center)</text>
+              <text x="142" y="102" class="mono" font-size="8.5" fill="var(--muted)">1.0 (Rim)</text>
+              <text x="242" y="102" class="mono" font-size="8.5" fill="var(--muted)">1.25 Near (0.629)</text>
+              <text x="366" y="102" class="mono" font-size="8.5" fill="var(--muted)">2.0+ Far (0.161)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 11-PAGE EA CRITICAL FOLIO & GESTURE GRAMMAR -->
+    <section id="sec-folio" class="plate">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num mono">05 &middot; Curated Multi-Angle Perspective &amp; Trackpad Controls</div>
+          <h2 class="serif">The 11-Angle EA Critical Folio &amp; Text Alignment Pipeline</h2>
+          <p class="plate-desc">
+            Instead of drowning readers in 439 pages of boilerplate, <code>Focusmode="ea_folio"</code> sequences 11 primary-source pages exposing the governance, safety, fiduciary, compute, and valuation tensions of Anthropic's S-1/A filing.
+          </p>
+        </div>
+        <div class="ctrl-strip" id="folio-filters">
+          <button type="button" class="btn active" data-fcat="all">All (11)</button>
+          <button type="button" class="btn" data-fcat="ea">EA / Governance (4)</button>
+          <button type="button" class="btn" data-fcat="safety">Safety / RSP (4)</button>
+          <button type="button" class="btn" data-fcat="tension">IPO / Fiduciary Tension (3)</button>
+        </div>
+      </div>
+
+      <div id="folio-grid" class="folio-grid"></div>
+
+      <div class="split-2" style="margin-top:16px;">
+        <div class="inspector">
+          <div class="tag ea mono">ALIGNMENT PIPELINE</div>
+          <h3 class="serif" style="margin:4px 0;font-size:16px;">Why Highlights Lock to &le; 2.0 px of Actual Ink</h3>
+          <ol style="margin:6px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.55;">
+            <li><strong>Loose Baseline Grouping + Tight Glyph Bounds:</strong> <code>extract_original_pdf_page_lines</code> groups glyphs on <code>get_charbox(loose=True)</code> so descenders/diacritics share one line, then intersects exact ink bounds from <code>get_charbox(loose=False)</code>.</li>
+            <li><strong>Sentence-Continuity Classifier:</strong> <code>_propagate_sentence_classifications</code> links multi-line EA/IPO clauses across line wraps (excluding multi-column financial tables with &ge;3 numeric column tokens).</li>
+            <li><strong>Symmetric Column Centering:</strong> <code>compute_page_content_x_shift_norm</code> shifts Chrome's <code>-46.3 pt</code> off-center S-1 block by identically rounded <code>dx_px</code> in RGBA rendering and UV projection.</li>
+          </ol>
+        </div>
+
+        <div class="inspector">
+          <div class="tag teal mono">MAC GESTURES &amp; HOTKEYS</div>
+          <h3 class="serif" style="margin:4px 0;font-size:16px;">Direct Tactile Controls inside <code>/perform</code></h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Gesture / Key</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">Two-finger slide</td><td>Continuous dual-sheet scroll across pages (capped P.1 &amp; P.178/P.439)</td></tr>
+                <tr><td class="mono">Cursor hover</td><td>Direct 1:1 magnified optical loupe + gradual peripheral DoF funnel</td></tr>
+                <tr><td class="mono">Cmd / Alt / Shift + slide</td><td>Cycle 6 lens editions / resize loupe / jump directly to next clause</td></tr>
+                <tr><td class="mono">Hotkey F / M, N / 6&ndash;0, -</td><td>Toggle 11-page EA Folio &harr; All 439 / cycle or select optical editions</td></tr>
+                <tr><td class="mono">Right-click / V / Space</td><td>Toggle <code>reading_zoom</code> &harr; <code>full_page</code> / toggle hands-free EA Auto-Scan</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: MANIFESTING OUR PRACTICE & STARRED REPOS -->
+    <section id="sec-practice" class="plate">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num mono">06 &middot; Starred GitHub Repos &amp; Engineering Architecture Practice</div>
+          <h2 class="serif">Manifesting Our Practice: Starred Design Repos &rarr; Concrete Decisions</h2>
+          <p class="plate-desc">
+            Every visual choice and architectural invariant in both TouchDesigner and this HTML manifest traces back to proven craft patterns from your starred repositories — prioritizing structural honesty, verifiable coordinates, and zero decorative slop.
+          </p>
+        </div>
+      </div>
+
+      <div class="svg-frame" style="margin-bottom:16px;">
+        <svg viewBox="0 0 1120 220" role="img" aria-label="Practice constellation mapping starred GitHub repos to project pillars">
+          <rect x="20" y="20" width="250" height="180" rx="5" fill="var(--paper-2)" stroke="var(--ea)" stroke-width="1.3" />
+          <text x="34" y="42" class="mono" font-size="10.5" font-weight="700" fill="var(--ea)">DIAGRAM &amp; EVIDENCE CONSOLE</text>
+          <text x="34" y="64" font-size="12" font-weight="600" fill="var(--ink)">diagram-design &middot; archify &middot; likec4</text>
+          <text x="34" y="84" class="mono" font-size="9.5" fill="var(--muted)">&bull; 4/10 target node density</text>
+          <text x="34" y="100" class="mono" font-size="9.5" fill="var(--muted)">&bull; 1-2 focal accents per schematic</text>
+          <text x="34" y="116" class="mono" font-size="9.5" fill="var(--muted)">&bull; Contrast &ge; 4.5:1 across skins</text>
+          <text x="34" y="132" class="mono" font-size="9.5" fill="var(--muted)">&bull; Progressive code/file evidence</text>
+          <text x="34" y="168" class="mono" font-size="9" fill="var(--soft)">&rarr; Shapes Section 02 &amp; SVG</text>
+
+          <rect x="296" y="20" width="250" height="180" rx="5" fill="var(--paper-2)" stroke="var(--accent)" stroke-width="1.3" />
+          <text x="310" y="42" class="mono" font-size="10.5" font-weight="700" fill="var(--accent)">ANTI-SLOP VISUAL DIRECTION</text>
+          <text x="310" y="64" font-size="12" font-weight="600" fill="var(--ink)">impeccable &middot; hallmark &middot; taste-skill</text>
+          <text x="310" y="84" class="mono" font-size="9.5" fill="var(--muted)">&bull; ui-ux-pro-max &middot; astryx &middot; artcraft</text>
+          <text x="310" y="100" class="mono" font-size="9.5" fill="var(--muted)">&bull; Zero blurred neon card slop</text>
+          <text x="310" y="116" class="mono" font-size="9.5" fill="var(--muted)">&bull; Editorial serif + tabular mono</text>
+          <text x="310" y="132" class="mono" font-size="9.5" fill="var(--muted)">&bull; Browser visual check before ship</text>
+          <text x="310" y="168" class="mono" font-size="9" fill="var(--soft)">&rarr; Shapes 6 Lens Editions &amp; UI</text>
+
+          <rect x="572" y="20" width="250" height="180" rx="5" fill="var(--paper-2)" stroke="var(--teal)" stroke-width="1.3" />
+          <text x="586" y="42" class="mono" font-size="10.5" font-weight="700" fill="var(--teal)">LINKED EXPLAINERS &amp; GRAPHS</text>
+          <text x="586" y="64" font-size="12" font-weight="600" fill="var(--ink)">Understand-Anything &middot; graphify</text>
+          <text x="586" y="84" class="mono" font-size="9.5" fill="var(--muted)">&bull; codebase-memory-mcp &middot; mosaic</text>
+          <text x="586" y="100" class="mono" font-size="9.5" fill="var(--muted)">&bull; rerun &middot; marimo &middot; sec-parser</text>
+          <text x="586" y="116" class="mono" font-size="9.5" fill="var(--muted)">&bull; Graphs that teach &gt; impress</text>
+          <text x="586" y="132" class="mono" font-size="9.5" fill="var(--muted)">&bull; Interactive mechanism sandboxes</text>
+          <text x="586" y="168" class="mono" font-size="9" fill="var(--soft)">&rarr; Shapes Ribbon &amp; Optical Sims</text>
+
+          <rect x="848" y="20" width="252" height="180" rx="5" fill="var(--paper-2)" stroke="var(--dual)" stroke-width="1.3" />
+          <text x="862" y="42" class="mono" font-size="10.5" font-weight="700" fill="var(--dual)">GOVERNANCE &amp; VERIFICATION</text>
+          <text x="862" y="64" font-size="12" font-weight="600" fill="var(--ink)">Embody &middot; TDMCPSkills &middot; ADR</text>
+          <text x="862" y="84" class="mono" font-size="9.5" fill="var(--muted)">&bull; prek &middot; pinact &middot; zizmor &middot; gitleaks</text>
+          <text x="862" y="100" class="mono" font-size="9.5" fill="var(--muted)">&bull; Non-replacing .toe checkpoints</text>
+          <text x="862" y="116" class="mono" font-size="9.5" fill="var(--muted)">&bull; Strict 127.0.0.1 loopback-only</text>
+          <text x="862" y="132" class="mono" font-size="9.5" fill="var(--muted)">&bull; Empirically measured 0.0 MAE gates</text>
+          <text x="862" y="168" class="mono" font-size="9" fill="var(--soft)">&rarr; Shapes ADRs &amp; 605 Gate Checks</text>
+        </svg>
+      </div>
+
+      <div class="practice-grid">
+        <div class="practice-card">
+          <h4><code>cathrynlavery/diagram-design</code></h4>
+          <p>Enforced 4/10 diagram node density, semantic token roles over hardcoded hexes, zero drop-shadows, and explicit &ge;4.5:1 WCAG contrast across light Paper and Dark skins.</p>
+        </div>
+        <div class="practice-card">
+          <h4><code>tt-a1i/archify</code> &amp; <code>likec4/likec4</code></h4>
+          <p>Adopted the "Evidence Console" layout: one spatial canvas with Story Walkthrough, Cook-Isolation views, and progressive click-to-inspect source file citations.</p>
+        </div>
+        <div class="practice-card">
+          <h4><code>pbakaus/impeccable</code> &amp; <code>Nutlope/hallmark</code></h4>
+          <p>Applied editorial serif + tabular monospace hierarchy, crisp 1 px borders, generous whitespace, and zero ornamental pill-clutter across both TD glass shaders and HTML.</p>
+        </div>
+        <div class="practice-card">
+          <h4><code>Leonxlnx/taste-skill</code> &amp; <code>ui-ux-pro-max-skill</code></h4>
+          <p>Required real headless-browser screenshot inspection before completion and banned generic rounded gradient cards in favor of archival museum broadsheet precision.</p>
+        </div>
+        <div class="practice-card">
+          <h4><code>Egonex-AI/Understand-Anything</code> &amp; <code>uwdata/mosaic</code></h4>
+          <p>Turned architecture comprehension into linked interactive sandboxes: moving the Ribbon slider or Optical Loupe updates live math tables and SVG frames synchronously.</p>
+        </div>
+        <div class="practice-card">
+          <h4><code>VoltAgent/awesome-claude-design</code> &amp; <code>meta/astryx</code></h4>
+          <p>Structured design tokens purely via scoped CSS properties on <code>body</code> (zero root-selector collisions) supporting live host theme synchronization.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <div class="mono" style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:4px;">MADR 4.0 ARCHITECTURE DECISIONS (CLICK TO EXPAND)</div>
+        <details class="adr" open>
+          <summary><span>ADR-01 &middot; Dual-Sheet GPU Vertical Ribbon (<code>uSeamoffset</code>) vs Single-Sheet Rollover</span><span class="tag ea mono">ACCEPTED</span></summary>
+          <div class="adr-body">Single-sheet boundary swapping caused a discrete 677 px jump on page rollover. Adding <code>pdf_next_script</code> + <code>uSeamoffset</code> lets <code>pdf_viewport_glsl</code> composite Page <code>N</code>, a 22 px warm archival gap (+3 px paper shadow), and Page <code>N+1</code> seamlessly in one GPU pass, achieving empirically verified <code>0.000 MAE</code> pixel identity at handoff.</div>
+        </details>
+        <details class="adr">
+          <summary><span>ADR-02 &middot; Zero-Cook Scroll Firewall on CPU Script TOPs</span><span class="tag teal mono">ACCEPTED</span></summary>
+          <div class="adr-body">Neither <code>pdf_script</code> nor <code>pdf_next_script</code> evaluates <code>Scrolly</code> or <code>Seamoffset</code> inside <code>onCook()</code>. Scrolling only updates GPU shader uniforms and triggers lightweight <code>scroll_sync_exec</code> / <code>scanpath_lut</code> UV projection, holding steady <code>60.0&ndash;61.0 FPS</code> (<code>3.1&ndash;9.1 ms</code>) under continuous trackpad sliding.</div>
+        </details>
+        <details class="adr">
+          <summary><span>ADR-03 &middot; Hybrid Loose Grouping + Tight Glyph Ink Bounds (&le; 2.0 px)</span><span class="tag dual mono">ACCEPTED</span></summary>
+          <div class="adr-body"><code>get_charbox(loose=True)</code> alone caused 2.3&ndash;6.7 px vertical drift due to font em-box padding. Grouping glyphs by loose mid-Y while intersecting tight <code>loose=False</code> ink bounds and compensating the SEC HTML&rsquo;s <code>-46.3 pt</code> left offset keeps highlights locked within <code>2.0 px</code> and page columns centered at <code>0.495&ndash;0.500</code>.</div>
+        </details>
+        <details class="adr">
+          <summary><span>ADR-04 &middot; Hidden-by-Default DoF Attention Funnel &amp; Non-Replacing Saves</span><span class="tag accent mono">ACCEPTED</span></summary>
+          <div class="adr-body">When off-page or hovering neutral prose, the instrument leaves the unmodified SEC broadsheet untouched (<code>0.0</code> neutral chroma, <code>0.0 MAE</code> revert). On classified touch, radial 12-tap Vogel blur + archival mist gently quiet boilerplate while magnifying the clause at <code>1.60&times;</code>. All project saves preserve prior checkpoints and user <code>.toe</code> files intact.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 7: EMPIRICAL VERIFICATION LEDGER -->
+    <section id="sec-gates" class="plate">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num mono">07 &middot; Empirical Verification &amp; Clean-Room Provenance</div>
+          <h2 class="serif">Observed Verification Gates &amp; Repository Navigation</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Gate / Command</th><th>Scope</th><th>Observed Result (Commit <code>7744d02</code>)</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">just check</td><td>ruff, ruff format (241 files), ty, ast-grep, full unit pytest, agy plugin validate, zizmor, gitleaks (105.24 MB)</td><td class="mono tnum">525 passed, 24 deselected; 0 leaks, 0 findings</td><td><span class="tag teal mono">PASS</span></td></tr>
+            <tr><td class="mono">TD_STUDIO_ALLOW_LIVE_TD=1 pytest tests_e2e/ea_s1_original_pdf</td><td>Tier 1&ndash;4 live TouchDesigner E2E: seam kinematics, 0.0 MAE handoff, caps, idle soak, clean-room</td><td class="mono tnum">80 passed in 234.62s (+ t4_08 17.48s)</td><td><span class="tag teal mono">PASS</span></td></tr>
+            <tr><td class="mono">uv run td-studio s1-dev lenses</td><td>All 6 Clean Optical Lens Editions (NCC, DoF sharpness ramp, outside chroma, revert MAE)</td><td class="mono tnum">6/6 editions, 5/5 checkpoints, 60.0 FPS, 0/0 err</td><td><span class="tag teal mono">PASS</span></td></tr>
+            <tr><td class="mono">uv run td-studio ea-s1-original-pdf --save</td><td>Live TD 5-stage build, HTTP/WS/OSC probes, ONNX CoreML probe, TDXN/TOX/TOE save</td><td class="mono tnum">passed: true, 60&ndash;61 FPS, RMSE 0.000411</td><td><span class="tag teal mono">PASS</span></td></tr>
+            <tr><td class="mono">uv run td-studio doctor --require-pins</td><td>TouchDesigner 2025.33230, 23 local skills, Envoy 127.0.0.1:9870, 7/7 upstream pins</td><td class="mono tnum">All 5 health checks [OK]</td><td><span class="tag teal mono">PASS</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="remote-card">
+        <div>
+          <span class="tag teal mono">PORTABLE &amp; REMOTE ACCESS</span>
+          <h4>Private Tailnet Serve (Phone / Tablet / Remote Workstation)</h4>
+          <p>Run <code>just manifest-remote</code> on the Mac workstation to publish ONLY this self-contained HTML manifest and <code>manifest.html</code> inside your authenticated Tailscale WireGuard tailnet (zero wildcard all-interface bindings, zero public internet Funnel exposure). Stop anytime via <code>just manifest-remote-stop</code>.</p>
+        </div>
+        <div>
+          <span class="tag ea mono">OFFLINE &amp; MOBILE TOUCH READY</span>
+          <h4>Single-File Portable &amp; Safari Home-Screen Ready</h4>
+          <p>Because all SVGs, shaders metrics, and Canvas optical simulators are bundled inline with zero external CDN fetches, this file works offline via AirDrop/Files and supports touch dragging on the Ribbon Simulator, tap-to-inspect Optical Loupe, pinch/pan diagram zoom, and iOS/Android viewport safe areas.</p>
+        </div>
+      </div>
+
+      <div class="footer-links mono">
+        <a href="simple_manifest.html">Simple Visual Guide (simple_manifest.html)</a>
+        <a href="shaders/foveal_interactive_pixel.glsl">GLSL: foveal_interactive_pixel.glsl</a>
+        <a href="shaders/scanpath_pop_compute.glsl">POP: scanpath_pop_compute.glsl</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      // ----- Theme Synchronization (Paper / Dark / Blueprint + Host Sync) -----
+      const themeBtns = Array.from(document.querySelectorAll('.theme-btn'));
+      let manualTheme = false;
+      function applyTheme(theme) {
+        document.body.classList.remove('dark', 'blueprint');
+        if (theme === 'dark') document.body.classList.add('dark');
+        if (theme === 'blueprint') document.body.classList.add('blueprint');
+        themeBtns.forEach((b) => b.classList.toggle('active', b.dataset.theme === theme));
+        const meta = document.getElementById('meta-theme-color');
+        if (meta) {
+          meta.setAttribute('content', theme === 'dark' ? '#0f172a' : (theme === 'blueprint' ? '#081526' : '#f5f1e8'));
+        }
+        drawRibbonCanvas();
+        drawOpticalCanvas();
+      }
+      function syncHostTheme() {
+        if (manualTheme) return;
+        const isDark = !document.documentElement.classList.contains('light') &&
+          window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(isDark ? 'dark' : 'paper');
+      }
+      themeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          manualTheme = true;
+          applyTheme(btn.dataset.theme || 'paper');
+        });
+      });
+      window.addEventListener('themechange', syncHostTheme);
+
+      // ----- Interactive Section 2: Node Evidence Database & Graph Modes -----
+      const NODES = {
+        pdf_script: {
+          tag: 'TOP · COLD', tagClass: 'ea', title: 'pdf_script',
+          path: '/project1/ea_s1_original_pdf_instrument/original_pdf_ingest/pdf_script',
+          rate: 'Cold (only when Pageindex / Zoom / Viewmode changes)',
+          pars: 'Pageindex, Zoom, Viewmode, Pdfpath, Resw, Resh (NEVER reads Scrolly or Seamoffset)',
+          out: 'Full rendered RGBA sheet of Page N into pdf_viewport_glsl[0]',
+          src: 'scripts/original_pdf_script_top.py :: onCook()',
+          summary: 'Rasterizes Page N via pypdfium2 and horizontally centers the -46.3pt offset SEC text block while preserving an LRU cache of up to 32 rendered sheets.'
+        },
+        pdf_next_script: {
+          tag: 'TOP · COLD', tagClass: 'ea', title: 'pdf_next_script',
+          path: '/project1/ea_s1_original_pdf_instrument/original_pdf_ingest/pdf_next_script',
+          rate: 'Cold (only when Pageindex / Focusmode / Zoom changes)',
+          pars: 'Pageindex, Focusmode, Zoom, Viewmode (zero dependency on Scrolly/Seamoffset)',
+          out: 'Page N+1 sheet into pdf_viewport_glsl[1] (or 4x4 stub at Page 178/439 cap)',
+          src: 'scripts/original_pdf_next_script_top.py :: onCook()',
+          summary: 'Resolves the adjacent sequence page via get_adjacent_sequence_page() so the GPU always holds the incoming sheet ready for tear-free dual-page scrolling.'
+        },
+        pdf_viewport_glsl: {
+          tag: 'TOP · HOT 60Hz', tagClass: 'ea', title: 'pdf_viewport_glsl',
+          path: '/project1/ea_s1_original_pdf_instrument/original_pdf_ingest/pdf_viewport_glsl',
+          rate: 'Hot GPU pass (1280x720 rgba8fixed)',
+          pars: 'uViewmode, uScrolly, uSeamoffset, uPaneRight + sTD2DInputs[0..1]',
+          out: 'Seamless vertical ribbon frame -> foveal_composite[0]',
+          src: 'src/td_studio/ea_s1_original_pdf_instrument.py :: _PDF_VIEWPORT_PIXEL_GLSL',
+          summary: 'Single GLSL crop & ribbon compositor sliding from Page N through a 22 px warm parchment gap (+3 px subtle paper shadow) into Page N+1 at 0.000 MAE handoff.'
+        },
+        scroll_sync_exec: {
+          tag: 'DAT · PAR EXEC', tagClass: 'teal', title: 'scroll_sync_exec',
+          path: '/project1/ea_s1_original_pdf_instrument/original_pdf_ingest/scroll_sync_exec',
+          rate: 'On any custom par change on original_pdf_ingest',
+          pars: 'Pageindex Scrolly Seamoffset Zoom Viewmode Focusmode Resw Resh Pdfpath',
+          out: 'Publishes _LIVE_VIEWPORT_STATE + updates page_lines & page_meta',
+          src: 'projects/ea-s1-original-pdf-instrument/scripts/original_pdf_script_top.py :: sync_scroll_state()',
+          summary: 'Projects line UVs for visible Page N (indices 0..999) and Page N+1 (indices 1000+) into shared memory without triggering pixel bitmap copies.'
+        },
+        scanpath_lut: {
+          tag: 'TOP · HOT LUT', tagClass: 'teal', title: 'scanpath_lut',
+          path: '/project1/ea_s1_original_pdf_instrument/original_pdf_ingest/scanpath_lut',
+          rate: 'Same-frame parameter subscription (zero-frame scroll lag)',
+          pars: 'Pageindex, Scrolly, Seamoffset, Zoom, Viewmode, Focusmode, line_fx_state, scanpath_buffer',
+          out: '128x5 rgba32float LUT -> foveal_composite[1]',
+          src: 'scripts/original_lut_callbacks.py :: onCook()',
+          summary: 'Packs up to 127 visible line bounding boxes, EA/IPO category colors, live dwell heat, L->R sweep progress, and scanpath coordinates directly to GPU texture memory.'
+        },
+        clock_and_cam: {
+          tag: 'CHOP · INPUT', tagClass: 'teal', title: 'clock_lfo + cam_in (MobileOne-S0 ONNX)',
+          path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx/{clock_lfo,cam_in}',
+          rate: 'clock_lfo 60Hz; cam_in 15Hz opt-in CoreMLExecutionProvider',
+          pars: 'Cameramode (cursor default, cam_in active=False unless opt-in)',
+          out: 'Clock pulse & optional RGB camera frame -> gaze_script',
+          src: 'src/td_studio/sota_gaze_engine.py',
+          summary: 'Runs Cursor-Main by default with zero camera wake-up overhead; supports opt-in MobileOne-S0 90-bin ONNX 3D gaze estimation with automatic failover.'
+        },
+        gaze_script: {
+          tag: 'CHOP · TELEMETRY', tagClass: 'teal', title: 'gaze_script -> out_gaze',
+          path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx/gaze_script',
+          rate: 'Every cooked frame (39 scalar CHOP channels)',
+          pars: 'Panel pointer u/v, Gazex/y, Fovearadius, Autoscroll, Seamoffset, _LIVE_VIEWPORT_STATE',
+          out: 'focus_x/y, focus_x0..y1, cat_id, scroll_y, seam_offset, line_fx_state',
+          src: 'scripts/original_gaze_script_callbacks.py :: onCook()',
+          summary: 'Performs 2D distance hit-testing against visible EA/IPO/Dual lines, computes per-line highlight heat, and advances smooth autoscroll across page seams.'
+        },
+        reader_state: {
+          tag: 'DAT · TELEMETRY', tagClass: 'teal', title: 'reader_state',
+          path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx/reader_state',
+          rate: 'Throttled JSON state serializer',
+          pars: 'chopto_gaze channels, focused line text, active focus/view mode',
+          out: 'JSON document read by HTTP /state and WebSocket clients',
+          src: 'scripts/original_hud_state_callbacks.py :: onCook()',
+          summary: 'Emits finite allow_nan=False JSON capturing current SEC page, scroll_y, seam_offset, focused category, lens status, and dissonance index.'
+        },
+        web_osc: {
+          tag: 'HTTP / WS / OSC', tagClass: 'ea', title: 'web_srv + osc_in',
+          path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx/{web_srv,osc_in}',
+          rate: 'Loopback event-driven (127.0.0.1:10003 & OSC :9024)',
+          pars: '/control, /state, /gaze, /calibrate, /ws, scroll_delta_px, folio_index',
+          out: 'Writes Origpdf / Gazeonnx / Fovealint parameters & returns snapshot',
+          src: 'scripts/original_interactive_deck_callbacks.py',
+          summary: 'Serves the loopback Web Deck and lets external tools or trackpad wheels drive advance_continuous_ribbon and switch lenses cleanly.'
+        },
+        pop_solver: {
+          tag: 'POP · 2,048 PTS', tagClass: 'dual', title: 'gridPOP -> pop_solver (GLSL POP)',
+          path: '/project1/ea_s1_original_pdf_instrument/scanpath_pop/geo_scanpath/pop_solver',
+          rate: 'GPU Compute Shader at 60Hz (zero CPU SOP geometry)',
+          pars: '32x64=2048 points + uFocusX/Y, uFocusX0..Y1, uCatId, uLensStyle, uLensActive, uFoveaRadius',
+          out: 'Writes P, Color, PointScale buffers (zeroed on NEUTRAL / off-page)',
+          src: 'shaders/scanpath_pop_compute.glsl',
+          summary: 'Partitions 2,048 GPU points into bezel rim (0..767), twin vernier ellipses (768..1279), duality meridian (1280..1535), and edge micro-sparks (1536..2047).'
+        },
+        render_pop: {
+          tag: 'POP -> TOP', tagClass: 'dual', title: 'mat_pop + render_pop',
+          path: '/project1/ea_s1_original_pdf_instrument/scanpath_pop/render_pop',
+          rate: 'AA4 ortho render (1280x720)',
+          pars: 'pointspriteMAT + cam1 orthographic projection matched to aspect ratio',
+          out: 'Rendered POP accent layer -> foveal_composite[2]',
+          src: 'src/td_studio/ea_s1_original_pdf_instrument.py :: _build_scanpath_pop()',
+          summary: 'Rasterizes soft Gaussian point sprites additively so glow rings and sparks align pixel-for-pixel with GLSL lens geometry.'
+        },
+        foveal_composite: {
+          tag: 'GLSL · CORE OPTICS', tagClass: 'accent', title: 'foveal_composite',
+          path: '/project1/ea_s1_original_pdf_instrument/foveal_interactive_glsl/foveal_composite',
+          rate: '60Hz full-canvas GLSL fragment shader (1280x720 rgba16float)',
+          pars: 'uFocus, uTelemetry, uIntensities (Lensstyle 0..5), uAutoScroll, uDwellMeta, uLensMeta',
+          out: 'Final Optical Loupe + Highlighter + Peripheral DoF -> Stage 5',
+          src: 'shaders/foveal_interactive_pixel.glsl :: main()',
+          summary: 'Separates ink from paper inside the 1.60x optical loupe, paints ink-protected category markers, draws the selected optical bezel, and applies 12-tap Vogel peripheral bokeh outside the lens while reverting to 0.0 MAE untouched paper when idle.'
+        },
+        in_lut_select: {
+          tag: 'TOP · ROUTER', tagClass: 'ea', title: 'in_pdf, in_lut, in_pop -> out1',
+          path: '/project1/ea_s1_original_pdf_instrument/foveal_interactive_glsl/{in_pdf,in_lut,in_pop}',
+          rate: 'Zero-copy GPU texture handles',
+          pars: 'selectTOP references ../original_pdf_ingest/scanpath_lut & Stage 1/3 outputs',
+          out: 'Feeds inputs [0..2] of foveal_composite and Stage 5 in_glsl',
+          src: 'src/td_studio/ea_s1_original_pdf_instrument.py :: _build_foveal_interactive_glsl()',
+          summary: 'Isolates Stage 4 inputs as clean module boundaries so Stage 4 exports independently as a self-contained .tdxn / .tox unit.'
+        },
+        td_panel_exec: {
+          tag: 'DAT · MAC INPUT', tagClass: 'ea', title: 'td_panel_exec & td_key_in',
+          path: '/project1/ea_s1_original_pdf_instrument/interactive_deck_out/{td_panel_exec,td_key_in}',
+          rate: 'Event callbacks on /project1 panel wheel/rselect & keyboard keys',
+          pars: 'mousewheel=True, Cmd/Alt/Shift modifiers, hotkeys F/M/N/6..0/-/arrows/Space',
+          out: 'Updates Pageindex/Scrolly/Seamoffset via advance_continuous_ribbon()',
+          src: 'src/td_studio/ea_s1_original_pdf_instrument.py :: _PANEL_EXEC_CODE, _KEY_CALLBACKS_CODE',
+          summary: 'Translates raw macOS two-finger trackpad wheel events into pixel-continuous multi-page ribbon steps, disengaging autonomous scan immediately on manual touch.'
+        },
+        perform_out: {
+          tag: 'COMP · DISPLAY', tagClass: 'ea', title: '/project1/studio_out -> /perform',
+          path: '/project1/studio_out/out1 -> /perform',
+          rate: '60Hz Display Out',
+          pars: 'topfill=best, sizefromwindow=False, bgcolor=239/232/219, perform.title=""',
+          out: 'Centered borderless/clean Perform window ready for live inspection',
+          src: 'src/td_studio/ea_s1_original_pdf_instrument.py :: _wire_root_and_studio_out()',
+          summary: 'Frames the 1280x720 broadsheet inside matching warm archival cream margins with zero window-title clutter and full keyboard/trackpad interactivity.'
+        },
+        cook_firewall: {
+          tag: 'INVARIANT', tagClass: 'accent', title: 'Three Core Engineering Guarantees',
+          path: '/project1/ea_s1_original_pdf_instrument (whole system)',
+          rate: 'Verified continuously across unit + E2E tests',
+          pars: 'Zero Scrolly/Seamoffset in ScriptTOP; single _viewport_geom; clean revert gate',
+          out: '60 FPS scroll, <= 2.0 px bbox lock, 0.0 MAE untouched paper',
+          src: 'tests/test_original_s1_pdf.py & tests_e2e/ea_s1_original_pdf/',
+          summary: 'By decoupling CPU sheet rendering from GPU uniform updates and using identical integer rounding on CPU and GPU, scrolling remains lock-step and smooth across all 439 pages.'
+        }
+      };
+
+      const WALK_STEPS = [
+        { node: 'td_panel_exec', title: 'Trackpad Wheel Input', desc: 'Two-finger macOS swipe fires Panel wheel delta -> -val * 38 px deltaPx.' },
+        { node: 'scroll_sync_exec', title: 'Continuous Ribbon Step', desc: 'advance_continuous_ribbon() updates (Pageindex, Scrolly, Seamoffset) with hard caps at P.1 and P.178/P.439.' },
+        { node: 'pdf_viewport_glsl', title: 'Dual-Sheet GPU Ribbon', desc: 'pdf_viewport_glsl composites Page N [0], 22 px gap (+3 px shadow), and Page N+1 [1] with 0 CPU bitmap work.' },
+        { node: 'scanpath_lut', title: 'Zero-Lag LUT Sync', desc: 'scanpath_lut repacks visible UV line boxes (including Page N+1 indices +1000) into 128x5 rgba32float on the exact same frame.' },
+        { node: 'gaze_script', title: 'Cursor Hit-Test & POP Solve', desc: 'gaze_script measures 2D cursor-to-line distance while pop_solver places 2,048 accent points around touched clauses.' },
+        { node: 'foveal_composite', title: 'Optical Loupe & Peripheral DoF', desc: 'foveal_composite magnifies the touched clause 1.60x with ink-protected highlights while 12-tap Vogel blur quiets the surrounding boilerplate.' }
+      ];
+
+      const ALL_TD_NODES = [
+        // Root (7)
+        { nodeId: 'orig_root', name: 'ea_s1_original_pdf_instrument', type: 'baseCOMP', stage: 'root', stageLabel: 'Root', rate: 'cold', rateLabel: 'SSOT Pars', svgNode: 'cook_firewall', path: '/project1/ea_s1_original_pdf_instrument', pars: 'Pageindex, Scrolly, Seamoffset, Viewmode, Focusmode, Lensstyle, Fovearadius', out: 'Parent OrigRoot container for all 5 sub-stages', src: 'ea_s1_original_pdf_instrument.py :: _create_root_and_stages()', summary: 'Root Base COMP holding master custom parameters so Python scripts, CHOPs, and GLSL shaders read one single source of truth.' },
+        { nodeId: 'root_page_lines', name: 'page_lines', type: 'tableDAT', stage: 'root', stageLabel: 'Root', rate: 'event', rateLabel: 'On Page', svgNode: 'scroll_sync_exec', path: '/project1/ea_s1_original_pdf_instrument/page_lines', pars: 'nx0, ny0, nx1, ny1, cat_id, score_ea, score_ipo, text', out: 'Selected into original_pdf_ingest/page_lines', src: 'original_s1_pdf.py :: extract_original_pdf_page_lines()', summary: 'Table DAT storing tight-ink normalized line boxes and semantic category scores for the active SEC pages.' },
+        { nodeId: 'root_page_meta', name: 'page_meta', type: 'textDAT', stage: 'root', stageLabel: 'Root', rate: 'event', rateLabel: 'On Page', svgNode: 'scroll_sync_exec', path: '/project1/ea_s1_original_pdf_instrument/page_meta', pars: 'JSON: dx_px (-46.3pt fix), folio_idx, renW, renH', out: 'Read by Stage 1 & Stage 2 coordinate projection', src: 'ea_s1_original_pdf_instrument.py :: sync_page_metadata()', summary: 'JSON Text DAT carrying page dimensions and column-centering offset so CPU hit-testing and GPU crop agree.' },
+        { nodeId: 'root_gaze_state', name: 'gaze_state', type: 'selectCHOP', stage: 'root', stageLabel: 'Root', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'gaze_script', path: '/project1/ea_s1_original_pdf_instrument/gaze_state', pars: 'chop=sota_gaze_onnx/out_gaze', out: 'Root mirror of focus_x, focus_y, dissonance', src: 'ea_s1_original_pdf_instrument.py :: _build_sota_gaze_onnx()', summary: 'Select CHOP exposing live Stage 2 pointer/gaze channels at root level.' },
+        { nodeId: 'root_reader_state', name: 'reader_state', type: 'selectDAT', stage: 'root', stageLabel: 'Root', rate: 'event', rateLabel: 'Bridge', svgNode: 'reader_state', path: '/project1/ea_s1_original_pdf_instrument/reader_state', pars: 'dat=sota_gaze_onnx/reader_state', out: 'Root JSON snapshot mirror', src: 'ea_s1_original_pdf_instrument.py :: _build_sota_gaze_onnx()', summary: 'Select DAT mirroring serialized telemetry state for external scripts and Playwright/MCP probes.' },
+        { nodeId: 'root_out_top', name: 'out_top', type: 'nullTOP', stage: 'root', stageLabel: 'Root', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'perform_out', path: '/project1/ea_s1_original_pdf_instrument/out_top', pars: 'input=interactive_deck_out/out1', out: 'Feeds root out1', src: 'ea_s1_original_pdf_instrument.py :: _wire_root_and_studio_out()', summary: 'Null TOP staging the final rendered 1280x720 broadsheet before leaving the instrument root.' },
+        { nodeId: 'root_out1', name: 'out1', type: 'outTOP', stage: 'root', stageLabel: 'Root', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'perform_out', path: '/project1/ea_s1_original_pdf_instrument/out1', pars: 'display=True, viewer=True', out: 'Feeds /project1/studio_out/in_visual', src: 'ea_s1_original_pdf_instrument.py :: _wire_root_and_studio_out()', summary: 'Root Out TOP connecting the complete 5-stage instrument into /project1/studio_out.' },
+
+        // Stage 1: original_pdf_ingest (9)
+        { nodeId: 's1_comp', name: 'original_pdf_ingest', type: 'baseCOMP', stage: 's1', stageLabel: '1 Ingest', rate: 'hot', rateLabel: 'Stage 1', svgNode: 'pdf_viewport_glsl', path: '/project1/ea_s1_original_pdf_instrument/original_pdf_ingest', pars: 'Hosts CPU sheet cache + GPU ribbon + 128x5 LUT', out: 'Continuous dual-sheet TOP + scanpath_lut', src: 'ea_s1_original_pdf_instrument.py :: _build_original_pdf_ingest()', summary: 'Stage 1 Base COMP isolating cold pypdfium2 rasterization from the hot 60 Hz GPU vertical ribbon compositor.' },
+        { nodeId: 'pdf_script', name: 'pdf_script', type: 'scriptTOP', stage: 's1', stageLabel: '1 Ingest', rate: 'cold', rateLabel: 'Cold CPU', svgNode: 'pdf_script', path: '/project1/ea_s1_original_pdf_instrument/original_pdf_ingest/pdf_script', pars: 'Pageindex, Zoom, Viewmode (NEVER Scrolly/Seam)', out: 'Page N RGBA -> pdf_viewport_glsl[0]', src: 'scripts/original_pdf_script_top.py :: onCook()', summary: 'Rasterizes Page N with a 32-page LRU cache and -46.3pt horizontal column centering; stays idle during scroll.' },
+        { nodeId: 'pdf_next_script', name: 'pdf_next_script', type: 'scriptTOP', stage: 's1', stageLabel: '1 Ingest', rate: 'cold', rateLabel: 'Cold CPU', svgNode: 'pdf_next_script', path: '/project1/ea_s1_original_pdf_instrument/original_pdf_ingest/pdf_next_script', pars: 'Pageindex, Focusmode, Zoom (0 scroll dependency)', out: 'Page N+1 RGBA -> pdf_viewport_glsl[1]', src: 'scripts/original_pdf_next_script_top.py :: onCook()', summary: 'Pre-renders the adjacent sequence page (or 4x4 stub at Page 178/439 cap) so seam sliding never stalls.' },
+        { nodeId: 'pdf_viewport_glsl', name: 'pdf_viewport_glsl', type: 'glslmultiTOP', stage: 's1', stageLabel: '1 Ingest', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'pdf_viewport_glsl', path: '/project1/ea_s1_original_pdf_instrument/original_pdf_ingest/pdf_viewport_glsl', pars: 'uViewmode, uScrolly, uSeamoffset, uPaneRight', out: 'Seamless ribbon frame -> out_pdf -> Stage 4', src: 'ea_s1_original_pdf_instrument.py :: _PDF_VIEWPORT_PIXEL_GLSL', summary: 'GPU fragment crop & dual-sheet compositor crossing a 22 px archival gap (+3 px shadow) with 0.000 MAE handoff.' },
+        { nodeId: 'scroll_sync_exec', name: 'scroll_sync_exec', type: 'parameterexecuteDAT', stage: 's1', stageLabel: '1 Ingest', rate: 'event', rateLabel: 'Event', svgNode: 'scroll_sync_exec', path: '/project1/ea_s1_original_pdf_instrument/original_pdf_ingest/scroll_sync_exec', pars: 'Watches Pageindex, Scrolly, Seamoffset, Viewmode', out: 'Updates _LIVE_VIEWPORT_STATE + cooks scanpath_lut', src: 'scripts/scroll_sync_exec.py :: onValueChange()', summary: 'Keeps Python hit-test geometry lock-step with GPU GLSL crop coordinates without recooking CPU Script TOPs.' },
+        { nodeId: 's1_page_lines', name: 'page_lines', type: 'selectDAT', stage: 's1', stageLabel: '1 Ingest', rate: 'event', rateLabel: 'On Page', svgNode: 'scanpath_lut', path: '/project1/ea_s1_original_pdf_instrument/original_pdf_ingest/page_lines', pars: 'dat=../page_lines', out: 'Local mirror for scanpath_lut line packing', src: 'ea_s1_original_pdf_instrument.py :: _build_original_pdf_ingest()', summary: 'Select DAT mirroring root line rectangles inside Stage 1.' },
+        { nodeId: 'scanpath_lut', name: 'scanpath_lut', type: 'scriptTOP', stage: 's1', stageLabel: '1 Ingest', rate: 'hot', rateLabel: 'Hot LUT', svgNode: 'scanpath_lut', path: '/project1/ea_s1_original_pdf_instrument/original_pdf_ingest/scanpath_lut', pars: '128x5 rgba32float texture; Page N+1 IDs +1000', out: 'Feeds Stage 3 & Stage 4 via in_lut selectTOP', src: 'scripts/scanpath_lut_script_top.py :: onCook()', summary: 'Packs visible line boxes (Row 0), category tints (Row 1), scanpath (Row 2), and dwell/sweep FX (Row 4).' },
+        { nodeId: 's1_out_pdf', name: 'out_pdf', type: 'nullTOP', stage: 's1', stageLabel: '1 Ingest', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'pdf_viewport_glsl', path: '/project1/ea_s1_original_pdf_instrument/original_pdf_ingest/out_pdf', pars: 'input=pdf_viewport_glsl', out: 'Feeds Stage 1 out1', src: 'ea_s1_original_pdf_instrument.py :: _build_original_pdf_ingest()', summary: 'Null TOP stabilizing Stage 1 visual output.' },
+        { nodeId: 's1_out1', name: 'out1', type: 'outTOP', stage: 's1', stageLabel: '1 Ingest', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'pdf_viewport_glsl', path: '/project1/ea_s1_original_pdf_instrument/original_pdf_ingest/out1', pars: 'input=out_pdf', out: 'Stage 4 foveal_interactive_glsl/in_pdf', src: 'ea_s1_original_pdf_instrument.py :: _build_original_pdf_ingest()', summary: 'Stage 1 primary TOP output feeding the unmodified PDF ribbon to Stage 4.' },
+
+        // Stage 2: sota_gaze_onnx (16)
+        { nodeId: 's2_comp', name: 'sota_gaze_onnx', type: 'baseCOMP', stage: 's2', stageLabel: '2 Gaze', rate: 'hot', rateLabel: 'Stage 2', svgNode: 'gaze_script', path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx', pars: 'GazeMode, AutoScan, Fovearadius, HTTP/OSC bridges', out: 'out_gaze (39ch CHOP) + reader_state JSON', src: 'ea_s1_original_pdf_instrument.py :: _build_sota_gaze_onnx()', summary: 'Stage 2 interaction brain unifying Cursor-Main pointer tracking, optional MobileOne-S0 ONNX gaze, and loopback bridges.' },
+        { nodeId: 's2_cam_in', name: 'cam_in', type: 'videodeviceinTOP', stage: 's2', stageLabel: '2 Gaze', rate: 'cold', rateLabel: 'Opt Cam', svgNode: 'clock_lfo', path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx/cam_in', pars: 'active toggled only in Webcam GazeMode', out: 'Raw camera frame -> cam_scale', src: 'ea_s1_original_pdf_instrument.py :: _build_sota_gaze_onnx()', summary: 'Optional macOS camera capture node; stays parked off in default Cursor-Main reading mode.' },
+        { nodeId: 's2_cam_scale', name: 'cam_scale', type: 'resolutionTOP', stage: 's2', stageLabel: '2 Gaze', rate: 'cold', rateLabel: 'Opt Cam', svgNode: 'clock_lfo', path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx/cam_scale', pars: '448x448 MobileOne-S0 input tensor size', out: 'Resized cam tensor -> cam_null', src: 'ea_s1_original_pdf_instrument.py :: _build_sota_gaze_onnx()', summary: 'Downscales optional webcam feed to 448x448 for ONNX Runtime CoreML inference.' },
+        { nodeId: 's2_cam_null', name: 'cam_null', type: 'nullTOP', stage: 's2', stageLabel: '2 Gaze', rate: 'cold', rateLabel: 'Opt Cam', svgNode: 'clock_lfo', path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx/cam_null', pars: 'input=cam_scale', out: 'Read when ONNX gaze inference is active', src: 'ea_s1_original_pdf_instrument.py :: _build_sota_gaze_onnx()', summary: 'Clean Null endpoint isolating optional camera preprocessing.' },
+        { nodeId: 'clock_lfo', name: 'clock_lfo', type: 'lfoCHOP', stage: 's2', stageLabel: '2 Gaze', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'clock_lfo', path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx/clock_lfo', pars: 'Ramp/phase 60 Hz cook clock', out: 'Drives uTime uniforms + gaze_script eval', src: 'ea_s1_original_pdf_instrument.py :: _build_sota_gaze_onnx()', summary: 'Master 60 Hz heartbeat ticking shimmer sweeps, particle kinematics, and continuous cursor sampling.' },
+        { nodeId: 'gaze_script', name: 'gaze_script', type: 'scriptCHOP', stage: 's2', stageLabel: '2 Gaze', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'gaze_script', path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx/gaze_script', pars: '39 channels: focus_x/y, focus_on_page, hit_cat, heat', out: 'Feeds out_gaze -> POP & GLSL shaders', src: 'scripts/gaze_script_chop.py :: onCook()', summary: 'Performs real-time UV hit-testing against projected line boxes, advances L->R dwell sweeps, and manages AutoScan.' },
+        { nodeId: 's2_out_gaze', name: 'out_gaze', type: 'nullCHOP', stage: 's2', stageLabel: '2 Gaze', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'gaze_script', path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx/out_gaze', pars: '39 live numeric channels', out: 'Tapped by Stage 3 POP & Stage 4 GLSL uniforms', src: 'ea_s1_original_pdf_instrument.py :: _build_sota_gaze_onnx()', summary: 'Primary CHOP bus distributing focus coordinates and semantic classification flags across GPU stages.' },
+        { nodeId: 's2_chopto_gaze', name: 'chopto_gaze', type: 'choptoDAT', stage: 's2', stageLabel: '2 Gaze', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'reader_state', path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx/chopto_gaze', pars: 'chop=out_gaze', out: 'Feeds reader_state Script DAT', src: 'ea_s1_original_pdf_instrument.py :: _build_sota_gaze_onnx()', summary: 'Converts the 39 live CHOP channels into tabular strings for JSON serialization.' },
+        { nodeId: 'reader_state', name: 'reader_state', type: 'scriptDAT', stage: 's2', stageLabel: '2 Gaze', rate: 'event', rateLabel: 'Bridge', svgNode: 'reader_state', path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx/reader_state', pars: 'Serializes CHOP + Page + LineFX telemetry', out: 'Served via web_srv HTTP/WS & Root mirror', src: 'ea_s1_original_pdf_instrument.py :: _build_sota_gaze_onnx()', summary: 'Produces structured JSON snapshots used by live Playwright/pytest verification gates and local console clients.' },
+        { nodeId: 's2_callbacks', name: 'original_callbacks', type: 'textDAT', stage: 's2', stageLabel: '2 Gaze', rate: 'cold', rateLabel: 'Module', svgNode: 'gaze_script', path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx/original_callbacks', pars: 'Python helper module', out: 'Imported by web_srv, osc_in, gaze_script', src: 'scripts/original_callbacks.py', summary: 'Holds shared HTTP, WebSocket, OSC dispatch, and telemetry helpers inside Stage 2.' },
+        { nodeId: 's2_replay', name: 'cognitive_replay_frames', type: 'textDAT', stage: 's2', stageLabel: '2 Gaze', rate: 'cold', rateLabel: 'JSON', svgNode: 'gaze_script', path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx/cognitive_replay_frames', pars: 'Deterministic AutoScan frame fixtures', out: 'Used in headless AutoScan / CI replay', src: 'ea_s1_original_pdf_instrument.py :: _build_sota_gaze_onnx()', summary: 'Text DAT embedding deterministic gaze replay paths when AutoScan or CI probes run without webcam hardware.' },
+        { nodeId: 's2_scanpath_buf', name: 'scanpath_buffer', type: 'textDAT', stage: 's2', stageLabel: '2 Gaze', rate: 'event', rateLabel: 'State', svgNode: 'scanpath_lut', path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx/scanpath_buffer', pars: 'Circular 32-point fixation/saccade buffer', out: 'Packed into scanpath_lut Row 2', src: 'ea_s1_original_pdf_instrument.py :: _build_sota_gaze_onnx()', summary: 'Maintains the recent 32 gaze trail coordinates and I-VT cognitive state labels.' },
+        { nodeId: 's2_line_fx', name: 'line_fx_state', type: 'textDAT', stage: 's2', stageLabel: '2 Gaze', rate: 'hot', rateLabel: 'State', svgNode: 'scanpath_lut', path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx/line_fx_state', pars: 'Per-line dwell_heat & L->R sweep timers', out: 'Packed into scanpath_lut Row 4', src: 'ea_s1_original_pdf_instrument.py :: _build_sota_gaze_onnx()', summary: 'Tracks active highlight dwell heat and horizontal sweep progress across single or dual-seam pages.' },
+        { nodeId: 's2_calib', name: 'calibration_state', type: 'textDAT', stage: 's2', stageLabel: '2 Gaze', rate: 'cold', rateLabel: 'JSON', svgNode: 'gaze_script', path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx/calibration_state', pars: '9-pt Ridge regression weights', out: 'Applied only in webcam ONNX gaze mode', src: 'ea_s1_original_pdf_instrument.py :: _build_sota_gaze_onnx()', summary: 'Stores 9-point affine/ridge screen calibration coefficients for webcam gaze projection.' },
+        { nodeId: 'web_srv', name: 'web_srv', type: 'webserverDAT', stage: 's2', stageLabel: '2 Gaze', rate: 'event', rateLabel: 'Bridge', svgNode: 'web_srv', path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx/web_srv', pars: 'localaddress=127.0.0.1, port=10003, /ws', out: 'Clean-room local HTTP deck & WS stream', src: 'ea_s1_original_pdf_instrument.py :: _build_sota_gaze_onnx()', summary: 'Loopback-only HTTP & WebSocket server strictly bound to 127.0.0.1:10003 for telemetry and preset control.' },
+        { nodeId: 'osc_in', name: 'osc_in', type: 'oscinDAT', stage: 's2', stageLabel: '2 Gaze', rate: 'event', rateLabel: 'Bridge', svgNode: 'web_srv', path: '/project1/ea_s1_original_pdf_instrument/sota_gaze_onnx/osc_in', pars: 'localaddress=127.0.0.1, UDP :9024', out: 'Modulates scan_rate, radius, intensity pars', src: 'ea_s1_original_pdf_instrument.py :: _build_sota_gaze_onnx()', summary: 'Loopback-only UDP OSC receiver handling /studio/s1_original/* messages on port 9024.' },
+
+        // Stage 3: scanpath_pop (11)
+        { nodeId: 's3_comp', name: 'scanpath_pop', type: 'baseCOMP', stage: 's3', stageLabel: '3 POP', rate: 'hot', rateLabel: 'Stage 3', svgNode: 'pop_solver', path: '/project1/ea_s1_original_pdf_instrument/scanpath_pop', pars: 'Outputs 1280x720 POP particle overlay', out: 'Feeds Stage 4 in_pop input [1]', src: 'ea_s1_original_pdf_instrument.py :: _build_scanpath_pop()', summary: 'Stage 3 Base COMP orchestrating the TouchDesigner 2025 GPU Point Operator (POP) particle reticle.' },
+        { nodeId: 's3_sprite', name: 'sprite_kernel', type: 'glslmultiTOP', stage: 's3', stageLabel: '3 POP', rate: 'cold', rateLabel: 'Static GPU', svgNode: 'pop_solver', path: '/project1/ea_s1_original_pdf_instrument/scanpath_pop/sprite_kernel', pars: 'Procedural soft circular falloff texture', out: 'Color map for geo_scanpath/mat_pop', src: 'shaders/pop_sprite_pixel.glsl', summary: 'Generates a smooth circular alpha sprite kernel once so every POP point renders cleanly without aliasing.' },
+        { nodeId: 's3_geo', name: 'geo_scanpath', type: 'geometryCOMP', stage: 's3', stageLabel: '3 POP', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'pop_solver', path: '/project1/ea_s1_original_pdf_instrument/scanpath_pop/geo_scanpath', pars: 'material=mat_pop, display/render=True', out: 'Rendered by cam1 + render_pop', src: 'ea_s1_original_pdf_instrument.py :: _build_scanpath_pop()', summary: 'Geometry COMP enclosing the 2,048-point POP network and additive point-sprite shader.' },
+        { nodeId: 's3_grid', name: 'geo_scanpath/grid', type: 'gridPOP', stage: 's3', stageLabel: '3 POP', rate: 'cold', rateLabel: 'Static POP', svgNode: 'pop_solver', path: '/project1/ea_s1_original_pdf_instrument/scanpath_pop/geo_scanpath/grid', pars: 'rows=32, cols=64 -> 2,048 points', out: 'Base GPU point topology -> pop_solver', src: 'ea_s1_original_pdf_instrument.py :: _build_scanpath_pop()', summary: 'Allocates 32x64 = 2,048 persistent GPU vertices natively inside TouchDesigner POP memory.' },
+        { nodeId: 'pop_solver', name: 'geo_scanpath/pop_solver', type: 'glslPOP', stage: 's3', stageLabel: '3 POP', rate: 'hot', rateLabel: 'Hot POP', svgNode: 'pop_solver', path: '/project1/ea_s1_original_pdf_instrument/scanpath_pop/geo_scanpath/pop_solver', pars: 'sTD2DInputs[0]=scanpath_lut, uTime, uFocusX/Y', out: 'Writes P, Color, PointScale (0 on neutral) -> out_pop', src: 'shaders/scanpath_pop_compute.glsl :: main()', summary: '4-partition compute shader mapping [0..767] rim, [768..1279] clause ellipses, [1280..1535] meridians, [1536..2047] sparks.' },
+        { nodeId: 's3_out_pop', name: 'geo_scanpath/out_pop', type: 'nullPOP', stage: 's3', stageLabel: '3 POP', rate: 'hot', rateLabel: 'Hot POP', svgNode: 'pop_solver', path: '/project1/ea_s1_original_pdf_instrument/scanpath_pop/geo_scanpath/out_pop', pars: 'display=True, render=True', out: 'Final evaluated POP points inside geo_scanpath', src: 'ea_s1_original_pdf_instrument.py :: _build_scanpath_pop()', summary: 'Null POP marking the final GPU-computed geometry stream for rendering.' },
+        { nodeId: 's3_mat', name: 'geo_scanpath/mat_pop', type: 'pointspriteMAT', stage: 's3', stageLabel: '3 POP', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'mat_pop', path: '/project1/ea_s1_original_pdf_instrument/scanpath_pop/geo_scanpath/mat_pop', pars: 'colormap=../sprite_kernel, alpha blending', out: 'Additive sprite pass inside render_pop', src: 'ea_s1_original_pdf_instrument.py :: _build_scanpath_pop()', summary: 'Point Sprite MAT styling GPU POP points with PointScale visibility culling (zero off-page/neutral).' },
+        { nodeId: 's3_cam', name: 'cam1', type: 'cameraCOMP', stage: 's3', stageLabel: '3 POP', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'mat_pop', path: '/project1/ea_s1_original_pdf_instrument/scanpath_pop/cam1', pars: 'Orthographic projection matched to [0,1] UV space', out: 'Camera view for render_pop', src: 'ea_s1_original_pdf_instrument.py :: _build_scanpath_pop()', summary: 'Orthographic camera aligning GPU POP NDC coordinates pixel-for-pixel with the SEC PDF sheet.' },
+        { nodeId: 's3_render', name: 'render_pop', type: 'renderTOP', stage: 's3', stageLabel: '3 POP', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'mat_pop', path: '/project1/ea_s1_original_pdf_instrument/scanpath_pop/render_pop', pars: '1280x720 rgba16float, geometry=geo_scanpath', out: 'Additive POP overlay texture -> out_top', src: 'ea_s1_original_pdf_instrument.py :: _build_scanpath_pop()', summary: 'Rasterizes the 2,048 GPU POP sprites into a linear-light RGBA16F overlay texture.' },
+        { nodeId: 's3_out_top', name: 'out_top', type: 'nullTOP', stage: 's3', stageLabel: '3 POP', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'mat_pop', path: '/project1/ea_s1_original_pdf_instrument/scanpath_pop/out_top', pars: 'input=render_pop', out: 'Feeds Stage 3 out1', src: 'ea_s1_original_pdf_instrument.py :: _build_scanpath_pop()', summary: 'Null TOP stabilizing Stage 3 particle render output.' },
+        { nodeId: 's3_out1', name: 'out1', type: 'outTOP', stage: 's3', stageLabel: '3 POP', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'mat_pop', path: '/project1/ea_s1_original_pdf_instrument/scanpath_pop/out1', pars: 'input=out_top', out: 'Feeds Stage 4 in_pop [1]', src: 'ea_s1_original_pdf_instrument.py :: _build_scanpath_pop()', summary: 'Stage 3 exit piping additive GPU particles into Stage 4 optical compositing.' },
+
+        // Stage 4: foveal_interactive_glsl (7)
+        { nodeId: 's4_comp', name: 'foveal_interactive_glsl', type: 'baseCOMP', stage: 's4', stageLabel: '4 GLSL', rate: 'hot', rateLabel: 'Stage 4', svgNode: 'foveal_composite', path: '/project1/ea_s1_original_pdf_instrument/foveal_interactive_glsl', pars: 'Inputs: PDF ribbon, POP overlay, 128x5 LUT', out: 'Optical loupe + DoF + semantic highlight pass', src: 'ea_s1_original_pdf_instrument.py :: _build_foveal_interactive_glsl()', summary: 'Stage 4 Base COMP executing the primary optical attention funnel fragment shader.' },
+        { nodeId: 's4_in_pdf', name: 'in_pdf', type: 'inTOP', stage: 's4', stageLabel: '4 GLSL', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'in_lut_select', path: '/project1/ea_s1_original_pdf_instrument/foveal_interactive_glsl/in_pdf', pars: 'Wired from original_pdf_ingest/out1', out: 'foveal_composite sTD2DInputs[0]', src: 'ea_s1_original_pdf_instrument.py :: _build_foveal_interactive_glsl()', summary: 'In TOP receiving the dual-sheet vertical ribbon image.' },
+        { nodeId: 's4_in_pop', name: 'in_pop', type: 'inTOP', stage: 's4', stageLabel: '4 GLSL', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'in_lut_select', path: '/project1/ea_s1_original_pdf_instrument/foveal_interactive_glsl/in_pop', pars: 'Wired from scanpath_pop/out1', out: 'foveal_composite sTD2DInputs[2]', src: 'ea_s1_original_pdf_instrument.py :: _build_foveal_interactive_glsl()', summary: 'In TOP receiving the additive 2,048-point POP overlay.' },
+        { nodeId: 'in_lut_select', name: 'in_lut', type: 'selectTOP', stage: 's4', stageLabel: '4 GLSL', rate: 'hot', rateLabel: 'Hot LUT', svgNode: 'in_lut_select', path: '/project1/ea_s1_original_pdf_instrument/foveal_interactive_glsl/in_lut', pars: 'top=../../original_pdf_ingest/scanpath_lut', out: 'foveal_composite sTD2DInputs[1]', src: 'ea_s1_original_pdf_instrument.py :: _build_foveal_interactive_glsl()', summary: 'Zero-copy Select TOP streaming the 128x5 rgba32float semantic lookup table straight into the core GLSL shader.' },
+        { nodeId: 'foveal_composite', name: 'foveal_composite', type: 'glslmultiTOP', stage: 's4', stageLabel: '4 GLSL', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'foveal_composite', path: '/project1/ea_s1_original_pdf_instrument/foveal_interactive_glsl/foveal_composite', pars: 'uFocus, uLensMeta, uDwellMeta, Lensstyle 0..5', out: 'Final optical broadsheet -> out_top', src: 'shaders/foveal_interactive_pixel.glsl :: main()', summary: 'Renders 1.60x optical loupes, ink-protected category washes, 12-tap Vogel peripheral blur, and clean 0.0 MAE revert.' },
+        { nodeId: 's4_out_top', name: 'out_top', type: 'nullTOP', stage: 's4', stageLabel: '4 GLSL', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'foveal_composite', path: '/project1/ea_s1_original_pdf_instrument/foveal_interactive_glsl/out_top', pars: 'input=foveal_composite', out: 'Feeds Stage 4 out1', src: 'ea_s1_original_pdf_instrument.py :: _build_foveal_interactive_glsl()', summary: 'Null TOP checkpoint after core optical compositing.' },
+        { nodeId: 's4_out1', name: 'out1', type: 'outTOP', stage: 's4', stageLabel: '4 GLSL', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'foveal_composite', path: '/project1/ea_s1_original_pdf_instrument/foveal_interactive_glsl/out1', pars: 'input=out_top', out: 'Feeds Stage 5 interactive_deck_out/in_glsl', src: 'ea_s1_original_pdf_instrument.py :: _build_foveal_interactive_glsl()', summary: 'Stage 4 exit sending finished 1280x720 frames to Stage 5.' },
+
+        // Stage 5 + studio_out + /perform (12)
+        { nodeId: 's5_comp', name: 'interactive_deck_out', type: 'baseCOMP', stage: 's5', stageLabel: '5 Deck', rate: 'hot', rateLabel: 'Stage 5', svgNode: 'td_panel_exec', path: '/project1/ea_s1_original_pdf_instrument/interactive_deck_out', pars: 'Direct Perform panel + keyboard execution', out: 'Updates OrigRoot pars + passes TOP out', src: 'ea_s1_original_pdf_instrument.py :: _build_interactive_deck_out()', summary: 'Stage 5 Base COMP owning macOS two-finger trackpad events and hotkeys inside /perform.' },
+        { nodeId: 's5_in_glsl', name: 'in_glsl', type: 'inTOP', stage: 's5', stageLabel: '5 Deck', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'perform_out', path: '/project1/ea_s1_original_pdf_instrument/interactive_deck_out/in_glsl', pars: 'Wired from foveal_interactive_glsl/out1', out: 'Clean pass-through to out_top', src: 'ea_s1_original_pdf_instrument.py :: _build_interactive_deck_out()', summary: 'In TOP receiving Stage 4 final visual frames with zero overlay chrome added.' },
+        { nodeId: 's5_out_top', name: 'out_top', type: 'nullTOP', stage: 's5', stageLabel: '5 Deck', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'perform_out', path: '/project1/ea_s1_original_pdf_instrument/interactive_deck_out/out_top', pars: 'input=in_glsl', out: 'Feeds Stage 5 out1', src: 'ea_s1_original_pdf_instrument.py :: _build_interactive_deck_out()', summary: 'Null TOP pass-through endpoint inside interactive_deck_out.' },
+        { nodeId: 's5_out1', name: 'out1', type: 'outTOP', stage: 's5', stageLabel: '5 Deck', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'perform_out', path: '/project1/ea_s1_original_pdf_instrument/interactive_deck_out/out1', pars: 'input=out_top', out: 'Feeds Root out_top -> studio_out', src: 'ea_s1_original_pdf_instrument.py :: _build_interactive_deck_out()', summary: 'Stage 5 output TOP passing Stage 4 frames cleanly out of the instrument root.' },
+        { nodeId: 'td_panel_exec', name: 'td_panel_exec', type: 'panelexecuteDAT', stage: 's5', stageLabel: '5 Deck', rate: 'event', rateLabel: 'Input', svgNode: 'td_panel_exec', path: '/project1/ea_s1_original_pdf_instrument/interactive_deck_out/td_panel_exec', pars: 'Watches /project1 wheel, rselect, cursor UV', out: 'Calls advance_continuous_ribbon() & mode toggles', src: 'ea_s1_original_pdf_instrument.py :: _PANEL_EXEC_CODE', summary: 'Translates raw two-finger trackpad swipes (-val*38 px), Cmd/Alt/Shift modifiers, and right-clicks in /perform.' },
+        { nodeId: 'td_key_in', name: 'td_key_in', type: 'keyboardinDAT', stage: 's5', stageLabel: '5 Deck', rate: 'event', rateLabel: 'Input', svgNode: 'td_panel_exec', path: '/project1/ea_s1_original_pdf_instrument/interactive_deck_out/td_key_in', pars: 'F, M/N, 6..0/-, V, Space, Arrows', out: 'Fires td_key_callbacks on press', src: 'ea_s1_original_pdf_instrument.py :: _build_interactive_deck_out()', summary: 'Captures single-keystroke shortcuts for Focusmode, Lensstyle editions, Viewmode, and AutoScan.' },
+        { nodeId: 'td_key_cb', name: 'td_key_callbacks', type: 'textDAT', stage: 's5', stageLabel: '5 Deck', rate: 'cold', rateLabel: 'Callbacks', svgNode: 'td_panel_exec', path: '/project1/ea_s1_original_pdf_instrument/interactive_deck_out/td_key_callbacks', pars: 'onKey(dat, key, character, alt, lAlt, ...)', out: 'Mutates OrigRoot parameters safely', src: 'ea_s1_original_pdf_instrument.py :: _KEY_CALLBACKS_CODE', summary: 'Python callback script handling Perform-window keyboard shortcuts without touching ANT00 or external panels.' },
+        { nodeId: 'studio_out', name: 'studio_out', type: 'baseCOMP', stage: 's5', stageLabel: '5 Deck', rate: 'hot', rateLabel: 'Bridge', svgNode: 'perform_out', path: '/project1/studio_out', pars: 'Unified studio display adapter container', out: 'Displayed centered inside /project1', src: 'ea_s1_original_pdf_instrument.py :: _wire_root_and_studio_out()', summary: 'Top-level display adapter isolating the instrument root from the TouchDesigner /project1 panel.' },
+        { nodeId: 'studio_in', name: 'studio_out/in_visual', type: 'inTOP', stage: 's5', stageLabel: '5 Deck', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'perform_out', path: '/project1/studio_out/in_visual', pars: 'Wired from OrigRoot/out1', out: 'Feeds studio_out/out_top', src: 'ea_s1_original_pdf_instrument.py :: _wire_root_and_studio_out()', summary: 'Receives finished frames from /project1/ea_s1_original_pdf_instrument/out1.' },
+        { nodeId: 'studio_null', name: 'studio_out/out_top', type: 'nullTOP', stage: 's5', stageLabel: '5 Deck', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'perform_out', path: '/project1/studio_out/out_top', pars: 'input=in_visual', out: 'Feeds studio_out/out1', src: 'ea_s1_original_pdf_instrument.py :: _wire_root_and_studio_out()', summary: 'Null TOP stabilizing /project1 studio viewport output.' },
+        { nodeId: 'studio_out1', name: 'studio_out/out1', type: 'outTOP', stage: 's5', stageLabel: '5 Deck', rate: 'hot', rateLabel: 'Hot 60Hz', svgNode: 'perform_out', path: '/project1/studio_out/out1', pars: 'viewer=True, display=True', out: 'Bound to /project1 & /perform', src: 'ea_s1_original_pdf_instrument.py :: _wire_root_and_studio_out()', summary: 'Active display TOP rendered centered inside /project1 over the warm archival cream matte.' },
+        { nodeId: 'perform_win', name: '/perform', type: 'windowCOMP', stage: 's5', stageLabel: '5 Deck', rate: 'hot', rateLabel: 'Display', svgNode: 'perform_out', path: '/perform', pars: 'winop=/project1, topfill=best, title="", matte=239/232/219', out: 'Live standalone performance viewport', src: 'ea_s1_original_pdf_instrument.py :: _wire_root_and_studio_out()', summary: 'Borderless presentation window with blank title framing the SEC Form S-1/A broadsheet at 60 FPS.' }
+      ];
+
+      let graphMode = 'topology';
+      let walkIdx = 0;
+      let dirStage = 'all';
+      let dirRate = 'all';
+      let activeDirKey = 'pdf_viewport_glsl';
+
+      function selectNode(lookupKey) {
+        const dirHit = ALL_TD_NODES.find((x) => x.nodeId === lookupKey || x.name === lookupKey);
+        const svgKey = (dirHit && dirHit.svgNode) ? dirHit.svgNode : lookupKey;
+        const base = NODES[lookupKey] || (dirHit ? {
+          tag: dirHit.type + ' · ' + dirHit.rateLabel.toUpperCase(),
+          tagClass: dirHit.rate === 'hot' ? 'ea' : (dirHit.rate === 'event' ? 'teal' : 'dual'),
+          title: dirHit.name,
+          path: dirHit.path,
+          rate: dirHit.rateLabel + ' (' + dirHit.stageLabel + ')',
+          pars: dirHit.pars,
+          out: dirHit.out,
+          src: dirHit.src,
+          summary: dirHit.summary
+        } : null) || NODES[svgKey] || NODES.pdf_viewport_glsl;
+
+        activeDirKey = dirHit ? dirHit.nodeId : lookupKey;
+        document.querySelectorAll('#arch-svg .svg-node').forEach((n) => {
+          n.classList.toggle('selected', n.dataset.node === svgKey);
+        });
+        document.querySelectorAll('#node-dir-grid .node-dir-card').forEach((c) => {
+          c.classList.toggle('selected', c.dataset.nodeId === activeDirKey || c.dataset.svgNode === lookupKey);
+        });
+        const tag = document.getElementById('insp-tag');
+        tag.textContent = base.tag;
+        tag.className = 'tag mono ' + (base.tagClass || 'ea');
+        document.getElementById('insp-title').textContent = base.title;
+        document.getElementById('insp-summary').textContent = base.summary;
+        document.getElementById('insp-path').textContent = base.path;
+        document.getElementById('insp-rate').textContent = base.rate;
+        document.getElementById('insp-pars').textContent = base.pars;
+        document.getElementById('insp-out').textContent = base.out;
+        document.getElementById('insp-src').textContent = base.src;
+      }
+
+      function renderNodeDirectory() {
+        const grid = document.getElementById('node-dir-grid');
+        if (!grid) return;
+        const q = (document.getElementById('node-search').value || '').trim().toLowerCase();
+        grid.innerHTML = '';
+        const list = ALL_TD_NODES.filter((nd) => {
+          if (dirStage !== 'all' && nd.stage !== dirStage) return false;
+          if (dirRate !== 'all' && nd.rate !== dirRate) return false;
+          if (q && !(nd.name + ' ' + nd.type + ' ' + nd.path + ' ' + nd.summary + ' ' + nd.rateLabel).toLowerCase().includes(q)) return false;
+          return true;
+        });
+        list.forEach((nd) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'node-dir-card' + (nd.nodeId === activeDirKey ? ' selected' : '');
+          btn.dataset.nodeId = nd.nodeId;
+          btn.dataset.svgNode = nd.svgNode;
+          const badgeCls = nd.rate === 'hot' ? 'ea' : (nd.rate === 'event' ? 'teal' : 'dual');
+          btn.innerHTML =
+            '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:4px 8px;">' +
+              '<strong class="mono" style="font-size:11.5px;color:var(--ink);overflow-wrap:anywhere;min-width:0;">' + nd.name + '</strong>' +
+              '<span class="tag ' + badgeCls + ' mono" style="flex-shrink:0;">' + nd.type + '</span>' +
+            '</div>' +
+            '<div class="mono" style="font-size:10px;color:var(--soft);">' + nd.stageLabel + ' &middot; ' + nd.rateLabel + '</div>' +
+            '<p>' + nd.summary + '</p>';
+          btn.addEventListener('click', () => {
+            selectNode(nd.nodeId);
+            if (window.innerWidth <= 980) {
+              document.getElementById('node-inspector').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          });
+          grid.appendChild(btn);
+        });
+        if (!list.length) {
+          const empty = document.createElement('div');
+          empty.className = 'mono';
+          empty.style.cssText = 'padding:12px;color:var(--soft);font-size:12px;';
+          empty.textContent = 'No operators match the active filter.';
+          grid.appendChild(empty);
+        }
+      }
+
+      function applyGraphMode() {
+        const q = (document.getElementById('node-search').value || '').trim().toLowerCase();
+        const walkbar = document.getElementById('walkbar');
+        walkbar.classList.toggle('hidden', graphMode !== 'walk');
+        if (graphMode === 'walk') {
+          const st = WALK_STEPS[walkIdx];
+          document.getElementById('walk-badge').textContent = 'STEP ' + (walkIdx + 1) + '/' + WALK_STEPS.length;
+          document.getElementById('walk-title').textContent = st.title;
+          document.getElementById('walk-desc').textContent = st.desc;
+          selectNode(st.node);
+        }
+        document.querySelectorAll('#arch-svg .svg-node').forEach((n) => {
+          const id = n.dataset.node || '';
+          const tags = (n.dataset.tags || '') + ' ' + id;
+          let dim = false;
+          if (q && !tags.toLowerCase().includes(q)) dim = true;
+          else if (graphMode === 'cook' && !tags.includes('hot') && id !== 'cook_firewall') dim = true;
+          else if (graphMode === 'walk' && id !== WALK_STEPS[walkIdx].node) dim = true;
+          n.classList.toggle('dimmed', dim);
+        });
+        document.querySelectorAll('#arch-svg .svg-edge').forEach((e) => {
+          const tags = e.dataset.edge || '';
+          let dim = false;
+          if (graphMode === 'cook' && tags.includes('cold_top')) dim = true;
+          else if (graphMode === 'walk') dim = false;
+          e.classList.toggle('dimmed', dim);
+        });
+      }
+
+      document.querySelectorAll('#arch-svg .svg-node').forEach((n) => {
+        n.addEventListener('click', () => {
+          if (n.dataset.node) selectNode(n.dataset.node);
+        });
+      });
+      document.getElementById('insp-reset').addEventListener('click', () => {
+        document.getElementById('node-search').value = '';
+        graphMode = 'topology';
+        dirStage = 'all';
+        dirRate = 'all';
+        document.querySelectorAll('[data-graph-mode]').forEach((b) => b.classList.toggle('active', b.dataset.graphMode === 'topology'));
+        document.querySelectorAll('#dir-stage-filters [data-stage]').forEach((b) => b.classList.toggle('active', b.dataset.stage === 'all'));
+        document.querySelectorAll('#dir-rate-filters [data-rate]').forEach((b) => b.classList.toggle('active', b.dataset.rate === 'all'));
+        applyGraphMode();
+        renderNodeDirectory();
+        selectNode('pdf_viewport_glsl');
+      });
+      document.querySelectorAll('[data-svg-zoom]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const z = btn.dataset.svgZoom || '100%';
+          const svgEl = document.getElementById('arch-svg');
+          if (svgEl) {
+            svgEl.style.width = z;
+            svgEl.style.minWidth = z === '100%' ? '0' : z;
+          }
+          document.querySelectorAll('[data-svg-zoom]').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+      document.querySelectorAll('#dir-stage-filters [data-stage]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          dirStage = btn.dataset.stage || 'all';
+          document.querySelectorAll('#dir-stage-filters [data-stage]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderNodeDirectory();
+        });
+      });
+      document.querySelectorAll('#dir-rate-filters [data-rate]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          dirRate = btn.dataset.rate || 'all';
+          document.querySelectorAll('#dir-rate-filters [data-rate]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderNodeDirectory();
+        });
+      });
+      document.querySelectorAll('[data-graph-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          graphMode = btn.dataset.graphMode || 'topology';
+          document.querySelectorAll('[data-graph-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+          applyGraphMode();
+        });
+      });
+      document.getElementById('node-search').addEventListener('input', () => {
+        applyGraphMode();
+        renderNodeDirectory();
+      });
+      document.getElementById('walk-prev').addEventListener('click', () => {
+        walkIdx = (walkIdx + WALK_STEPS.length - 1) % WALK_STEPS.length;
+        applyGraphMode();
+      });
+      document.getElementById('walk-next').addEventListener('click', () => {
+        walkIdx = (walkIdx + 1) % WALK_STEPS.length;
+        applyGraphMode();
+      });
+
+      // ----- Interactive Section 3: Continuous Ribbon Scroll Simulator -----
+      const FOLIO_PAGES = [1, 2, 27, 28, 21, 48, 46, 50, 129, 255, 178];
+      const GAP_PX = 22;
+      const RIB_DRAW_H = 677;
+      const RIB_REN_H = 1646;
+      const SINGLE_PX = RIB_REN_H - RIB_DRAW_H; // 969 px
+      const SEAM_PX = RIB_DRAW_H + GAP_PX; // 699 px
+
+      const ribState = { viewMode: 'reading_zoom', focusMode: 'ea_folio', page: 1, sy: 0.70, seam: 0.0 };
+
+      function seqList() {
+        return ribState.focusMode === 'ea_folio' ? FOLIO_PAGES : Array.from({ length: 439 }, (_, i) => i + 1);
+      }
+      function adjPage(cur, delta) {
+        const list = seqList();
+        const idx = list.indexOf(cur);
+        if (idx >= 0) {
+          const ni = idx + (delta >= 0 ? 1 : -1);
+          return (ni >= 0 && ni < list.length) ? list[ni] : null;
+        }
+        return null;
+      }
+      function advanceRibbon(deltaPx) {
+        const single = ribState.viewMode === 'reading_zoom' ? SINGLE_PX : 0;
+        let pos = single > 0 ? (ribState.seam > 1e-6 ? single + ribState.seam * SEAM_PX : ribState.sy * single) : ribState.seam * SEAM_PX;
+        pos += deltaPx;
+        let p = ribState.page;
+        let cap = 'Clear';
+        for (let k = 0; k < 24; k++) {
+          if (pos < 0) {
+            const prv = adjPage(p, -1);
+            if (prv === null) {
+              ribState.page = p; ribState.sy = 0; ribState.seam = 0; return 'HARD CAP: Start (Page ' + p + ', 0.0)';
+            }
+            p = prv; pos += single + SEAM_PX; continue;
+          }
+          if (pos > single) {
+            const nxt = adjPage(p, 1);
+            if (nxt === null) {
+              ribState.page = p; ribState.sy = single > 0 ? 1 : 0; ribState.seam = 0; return 'HARD CAP: End (Page ' + p + ')';
+            }
+            if (pos >= single + SEAM_PX) {
+              pos -= single + SEAM_PX; p = nxt; continue;
+            }
+            ribState.page = p; ribState.sy = single > 0 ? 1 : 0; ribState.seam = (pos - single) / SEAM_PX; return 'Gliding Seam P.' + p + ' -> P.' + nxt;
+          }
+          ribState.page = p; ribState.sy = single > 0 ? pos / single : 0; ribState.seam = 0; return cap;
+        }
+        return cap;
+      }
+      function syncRibbonFromSlider() {
+        const v = Number(document.getElementById('rib-slider').value);
+        const unit = (ribState.viewMode === 'reading_zoom' ? SINGLE_PX : 0) + SEAM_PX;
+        const idx = Math.min(3, Math.floor(v / unit));
+        const rem = v - idx * unit;
+        const single = ribState.viewMode === 'reading_zoom' ? SINGLE_PX : 0;
+        ribState.page = FOLIO_PAGES[idx];
+        if (rem <= single) {
+          ribState.sy = single > 0 ? rem / single : 0;
+          ribState.seam = 0;
+        } else {
+          ribState.sy = single > 0 ? 1.0 : 0.0;
+          ribState.seam = (rem - single) / SEAM_PX;
+        }
+        updateRibbonViews('Slider Continuous Track');
+      }
+      function syncSliderFromRibbon() {
+        const idx = Math.max(0, Math.min(3, FOLIO_PAGES.indexOf(ribState.page)));
+        const single = ribState.viewMode === 'reading_zoom' ? SINGLE_PX : 0;
+        const unit = single + SEAM_PX;
+        const off = ribState.seam > 1e-6 ? single + ribState.seam * SEAM_PX : ribState.sy * single;
+        document.getElementById('rib-slider').value = String(Math.round(idx * unit + off));
+      }
+
+      function cssVar(name) {
+        return getComputedStyle(document.body).getPropertyValue(name).trim() || '#888888';
+      }
+
+      function drawRibbonCanvas() {
+        const cvs = document.getElementById('rib-canvas');
+        if (!cvs) return;
+        const ctx = cvs.getContext('2d');
+        const W = cvs.width, H = cvs.height;
+        const cPaper = cssVar('--paper'), cCard = cssVar('--paper-2'), cInk = cssVar('--ink'), cMuted = cssVar('--muted'), cEa = cssVar('--ea'), cAccent = cssVar('--accent'), cRule = cssVar('--rule-strong');
+        ctx.fillStyle = cPaper; ctx.fillRect(0, 0, W, H);
+        const padX = 48, vpY = 14, vpH = H - 28, vpW = W - padX * 2;
+        const sheetH = ribState.viewMode === 'reading_zoom' ? 420 : vpH;
+        const gapDraw = 10;
+        const scale = vpH / RIB_DRAW_H;
+        const baseTop = ribState.viewMode === 'reading_zoom' ? Math.round(ribState.sy * (sheetH - vpH)) : 0;
+        const seamPix = Math.round(ribState.seam * (vpH + gapDraw));
+        const docY = baseTop + seamPix;
+        const nextP = adjPage(ribState.page, 1);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(padX, vpY, vpW, vpH);
+        ctx.clip();
+
+        function drawMiniSheet(yTop, pNum, isNext) {
+          if (yTop + sheetH < vpY || yTop > vpY + vpH) return;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(padX, yTop, vpW, sheetH);
+          ctx.strokeStyle = cRule;
+          ctx.strokeRect(padX + 0.5, yTop + 0.5, vpW - 1, sheetH - 1);
+          ctx.fillStyle = '#141c2b';
+          ctx.font = 'bold 12px Menlo, monospace';
+          ctx.fillText('SEC FORM S-1/A  ·  PAGE ' + pNum, padX + 20, yTop + 26);
+          ctx.fillStyle = isNext ? 'rgba(18, 94, 148, 0.22)' : 'rgba(191, 69, 32, 0.22)';
+          ctx.fillRect(padX + 20, yTop + 42, vpW - 40, 14);
+          ctx.fillStyle = '#2d3748';
+          for (let row = 0; row < 12; row++) {
+            const ly = yTop + 70 + row * 24;
+            if (ly > yTop + sheetH - 22) break;
+            const lw = (row % 3 === 2) ? vpW * 0.62 : vpW * 0.82;
+            ctx.fillRect(padX + 20, ly, lw, 6);
+          }
+          ctx.fillStyle = '#475569';
+          ctx.font = '10px Menlo, monospace';
+          ctx.fillText('Bottom Margin · Page ' + pNum, padX + 20, yTop + sheetH - 12);
+        }
+
+        const s0Y = vpY - docY;
+        drawMiniSheet(s0Y, ribState.page, false);
+        if (nextP !== null && seamPix > 0) {
+          // Subtle 3px archival gap shadow under Sheet 0
+          ctx.fillStyle = 'rgba(20, 28, 43, 0.12)';
+          ctx.fillRect(padX, s0Y + sheetH, vpW, 3);
+          drawMiniSheet(s0Y + sheetH + gapDraw, nextP, true);
+        }
+        ctx.restore();
+
+        ctx.strokeStyle = cAccent;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(padX, vpY, vpW, vpH);
+        ctx.fillStyle = cMuted;
+        ctx.font = '10px Menlo, monospace';
+        ctx.fillText(scale.toFixed(2) + 'x', 6, vpY + 12);
+      }
+
+      function updateRibbonViews(capStatus) {
+        const nextP = adjPage(ribState.page, 1);
+        const single = ribState.viewMode === 'reading_zoom' ? SINGLE_PX : 0;
+        const baseTop = ribState.viewMode === 'reading_zoom' ? Math.round(ribState.sy * single) : 0;
+        const seamPx = ribState.seam > 1e-5 && nextP !== null ? Math.round(ribState.seam * SEAM_PX) : 0;
+        const docY = baseTop + seamPx;
+
+        document.getElementById('rt-p0').textContent = String(ribState.page);
+        document.getElementById('rt-p1').textContent = nextP === null ? 'None (END CAP stub 4x4)' : String(nextP);
+        document.getElementById('rt-sy').textContent = ribState.sy.toFixed(4);
+        document.getElementById('rt-seam').textContent = ribState.seam.toFixed(4);
+        document.getElementById('rt-docy').textContent = baseTop + ' + ' + seamPx + ' = ' + docY + ' px';
+        document.getElementById('rt-lids').textContent = (seamPx > 0 && nextP !== null) ? 'P.' + ribState.page + ' [0..] + P.' + nextP + ' [1000..]' : 'P.' + ribState.page + ' [0..]';
+        document.getElementById('rt-cap').textContent = capStatus || (seamPx > 0 ? 'Crossing 22px Seam' : 'Single Sheet');
+
+        // Animate SVG coordinate strip
+        document.getElementById('rsvg-s0-lbl').textContent = 'Input [0]: Page ' + ribState.page;
+        document.getElementById('rsvg-s1-lbl').textContent = nextP ? ('Input [1]: Page ' + nextP) : 'Input [1]: End Stub';
+        const frac = docY / (RIB_REN_H + GAP_PX);
+        const vpY = Math.max(54, Math.min(274, 54 + frac * 172));
+        document.getElementById('rsvg-vp').setAttribute('y', String(Math.round(vpY)));
+        document.getElementById('rsvg-vp-docy').textContent = 'docYTop = ' + docY + ' px';
+        document.getElementById('rsvg-vp-seam').textContent = 'seamPx = ' + seamPx + ' px';
+        document.getElementById('rsvg-vp-cap').textContent = capStatus || 'Seamless';
+
+        drawRibbonCanvas();
+      }
+
+      document.getElementById('rib-slider').addEventListener('input', syncRibbonFromSlider);
+      document.getElementById('rib-step-up').addEventListener('click', () => {
+        const msg = advanceRibbon(-60);
+        syncSliderFromRibbon();
+        updateRibbonViews(msg);
+      });
+      document.getElementById('rib-step-dn').addEventListener('click', () => {
+        const msg = advanceRibbon(60);
+        syncSliderFromRibbon();
+        updateRibbonViews(msg);
+      });
+      document.getElementById('rib-jump-seam').addEventListener('click', () => {
+        ribState.page = 1; ribState.sy = 1.0; ribState.seam = 0.50;
+        syncSliderFromRibbon();
+        updateRibbonViews('Mid-Seam: P.1 bottom + 22px gap + P.2 top');
+      });
+      document.getElementById('rib-jump-handoff').addEventListener('click', () => {
+        if (ribState.page === 1 && ribState.seam >= 0.99) {
+          ribState.page = 2; ribState.sy = 0.0; ribState.seam = 0.0;
+          syncSliderFromRibbon();
+          updateRibbonViews('Handoff Complete: Page 2, Scrolly=0.0 (0.000 MAE)');
+        } else {
+          ribState.page = 1; ribState.sy = 1.0; ribState.seam = 1.0;
+          syncSliderFromRibbon();
+          updateRibbonViews('Pre-Flip Exact Parity: P.1, Sy=1.0, Seam=1.0 (0.000 MAE)');
+        }
+      });
+      document.getElementById('rib-jump-cap').addEventListener('click', () => {
+        ribState.page = 1; ribState.sy = 0.0; ribState.seam = 0.0;
+        const msg = advanceRibbon(-120);
+        syncSliderFromRibbon();
+        updateRibbonViews(msg);
+      });
+      document.getElementById('rib-mode-zoom').addEventListener('click', (e) => {
+        ribState.viewMode = 'reading_zoom';
+        e.currentTarget.classList.add('active');
+        document.getElementById('rib-mode-full').classList.remove('active');
+        updateRibbonViews('reading_zoom (1.18x)');
+      });
+      document.getElementById('rib-mode-full').addEventListener('click', (e) => {
+        ribState.viewMode = 'full_page';
+        ribState.sy = 0.0;
+        e.currentTarget.classList.add('active');
+        document.getElementById('rib-mode-zoom').classList.remove('active');
+        updateRibbonViews('full_page continuous seam');
+      });
+      document.getElementById('rib-seq-folio').addEventListener('click', (e) => {
+        ribState.focusMode = 'ea_folio';
+        if (!FOLIO_PAGES.includes(ribState.page)) ribState.page = 1;
+        e.currentTarget.classList.add('active');
+        document.getElementById('rib-seq-all').classList.remove('active');
+        updateRibbonViews('ea_folio (11 pages)');
+      });
+      document.getElementById('rib-seq-all').addEventListener('click', (e) => {
+        ribState.focusMode = 'all_439';
+        e.currentTarget.classList.add('active');
+        document.getElementById('rib-seq-folio').classList.remove('active');
+        updateRibbonViews('all_439 SEC pages');
+      });
+      const ribCanvas = document.getElementById('rib-canvas');
+      ribCanvas.addEventListener('wheel', (ev) => {
+        ev.preventDefault();
+        const msg = advanceRibbon(ev.deltaY * 1.45);
+        syncSliderFromRibbon();
+        updateRibbonViews(msg);
+      }, { passive: false });
+      let ribDragY = null;
+      ribCanvas.addEventListener('pointerdown', (ev) => {
+        if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+        ribDragY = ev.clientY;
+        if (ribCanvas.setPointerCapture) ribCanvas.setPointerCapture(ev.pointerId);
+      });
+      ribCanvas.addEventListener('pointermove', (ev) => {
+        if (ribDragY === null) return;
+        const dy = ribDragY - ev.clientY;
+        ribDragY = ev.clientY;
+        if (Math.abs(dy) < 0.5) return;
+        const msg = advanceRibbon(dy * 2.4);
+        syncSliderFromRibbon();
+        updateRibbonViews(msg);
+      });
+      ['pointerup', 'pointercancel'].forEach((evt) => {
+        ribCanvas.addEventListener(evt, () => { ribDragY = null; });
+      });
+
+      // ----- Interactive Section 4: Optical Loupe & 2,048-Pt POP Simulator -----
+      const LENS_META = [
+        { name: 'cauchy_clean', label: 'Edition 0 Cauchy Clean', ncc: '0.9083', sharp: '0.6293->0.1613' },
+        { name: 'duality_prism', label: 'Edition 1 Duality Prism', ncc: '0.9078', sharp: '0.6293->0.1613' },
+        { name: 'museum_waterdrop', label: 'Edition 2 Waterdrop Dome', ncc: '0.9789', sharp: '0.6293->0.1613' },
+        { name: 'leica_apo_loupe', label: 'Edition 3 Leica APO', ncc: '0.9790', sharp: '0.6293->0.1613' },
+        { name: 'anamorphic_crystal_bar', label: 'Edition 4 Crystal Bar', ncc: '0.9840', sharp: '0.3670->0.1491' },
+        { name: 'prismatic_caustic_halo', label: 'Edition 5 Dichroic Halo', ncc: '0.9820', sharp: '0.6293->0.1613' }
+      ];
+      const ZONE_POS = {
+        EA: { x: 0.48, y: 0.34, col: '#125e94', fill: 'rgba(82, 214, 255, 0.42)', text: '846,844,234 shares of Class N · long-term benefit of humanity' },
+        IPO: { x: 0.52, y: 0.58, col: '#b83b24', fill: 'rgba(252, 211, 77, 0.48)', text: '$900.9B non-cancelable compute obligations ($70.7B next 12 mo)' },
+        DUAL: { x: 0.50, y: 0.78, col: '#8f5c14', fill: 'rgba(251, 191, 36, 0.45)', text: 'PBC Charter + LTBT Control vs 825M Class A ($70-$78)' },
+        NEUTRAL: { x: 0.30, y: 0.16, col: '#4b5565', fill: 'transparent', text: 'Procedural registration filing metadata (Zero Chroma)' },
+        OFF: { x: 1.18, y: 0.50, col: '#4b5565', fill: 'transparent', text: 'Cursor off-page -> 0.000 MAE untouched SEC broadsheet' }
+      };
+      const optState = { lens: 1, radius: 0.125, zone: 'EA', fx: 0.48, fy: 0.34 };
+
+      function drawOpticalCanvas() {
+        const cvs = document.getElementById('opt-canvas');
+        if (!cvs) return;
+        const ctx = cvs.getContext('2d');
+        const W = cvs.width, H = cvs.height;
+        const z = ZONE_POS[optState.zone];
+        const active = optState.zone !== 'OFF';
+        const classified = active && optState.zone !== 'NEUTRAL';
+        const rx = optState.fx * W, ry = optState.fy * H;
+        const radPx = optState.radius * H;
+
+        // Archival Cream Backdrop + SEC Sheet
+        ctx.fillStyle = '#efe8db';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(46, 12, W - 92, H - 24);
+        ctx.strokeStyle = '#968e80';
+        ctx.strokeRect(46.5, 12.5, W - 93, H - 25);
+
+        // Simulated Peripheral Archival Mist / DoF softening when active + classified
+        if (classified) {
+          const mistGrad = ctx.createRadialGradient(rx, ry, radPx * 1.15, rx, ry, radPx * 2.4);
+          mistGrad.addColorStop(0, 'rgba(230,230,230,0.0)');
+          mistGrad.addColorStop(1, 'rgba(230,230,230,0.55)');
+          ctx.fillStyle = mistGrad;
+          ctx.fillRect(46, 12, W - 92, H - 24);
+        }
+
+        // Document Lines (dimmed in periphery if classified)
+        const lines = [
+          { y: 0.16, label: 'FORM S-1/A FILING METADATA (NEUTRAL PROSE)', cat: 'NEUTRAL' },
+          { y: 0.34, label: '5% Class N Public Benefit Fund · Company Purpose (EA)', cat: 'EA' },
+          { y: 0.58, label: 'Non-Cancelable $900.9B Compute Commitments (IPO)', cat: 'IPO' },
+          { y: 0.78, label: 'Disinterested LTBT Class T vs 50.1% Class F (DUAL)', cat: 'DUAL' }
+        ];
+        lines.forEach((ln) => {
+          const ly = ln.y * H;
+          const dist = Math.hypot(rx - 0.5 * W, ry - ly);
+          ctx.fillStyle = (classified && dist > radPx * 1.2) ? 'rgba(75,85,99,0.34)' : '#1e293b';
+          ctx.font = 'bold 11px Menlo, monospace';
+          ctx.fillText(ln.label, 72, ly);
+          ctx.fillStyle = (classified && dist > radPx * 1.2) ? 'rgba(148,163,184,0.35)' : '#475569';
+          ctx.fillRect(72, ly + 8, W - 156, 3);
+        });
+
+        // Optical Aperture + POP Bezel
+        if (active) {
+          ctx.save();
+          if (optState.lens === 4) {
+            const bw = radPx * 1.86, bh = radPx * 0.80;
+            ctx.beginPath();
+            ctx.roundRect(rx - bw / 2, ry - bh / 2, bw, bh, radPx * 0.18);
+          } else {
+            ctx.beginPath();
+            ctx.arc(rx, ry, radPx, 0, Math.PI * 2);
+          }
+          ctx.clip();
+
+          // Magnified crisp white interior
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(rx - radPx * 1.5, ry - radPx * 1.5, radPx * 3, radPx * 3);
+          lines.forEach((ln) => {
+            const ly = ry + (ln.y * H - ry) * 1.60;
+            if (classified && ln.cat === optState.zone) {
+              ctx.fillStyle = z.fill;
+              ctx.fillRect(66, ly - 15, W - 132, 22);
+              ctx.fillStyle = z.col;
+              ctx.fillRect(66, ly + 5, W - 132, 2);
+            }
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 14px Menlo, monospace';
+            ctx.fillText(ln.label, 72, ly);
+          });
+          ctx.restore();
+
+          // Outer Rim / POP Accents (strictly hidden on NEUTRAL)
+          ctx.save();
+          if (optState.lens === 4) {
+            const bw = radPx * 1.86, bh = radPx * 0.80;
+            ctx.strokeStyle = classified ? z.col : '#94a3b8';
+            ctx.lineWidth = classified ? 2.4 : 1.0;
+            ctx.beginPath();
+            ctx.roundRect(rx - bw / 2, ry - bh / 2, bw, bh, radPx * 0.18);
+            ctx.stroke();
+          } else {
+            ctx.strokeStyle = classified ? (optState.lens === 3 ? '#334155' : z.col) : '#94a3b8';
+            ctx.lineWidth = classified ? (optState.lens === 1 ? 2.6 : 1.8) : 1.0;
+            ctx.beginPath();
+            ctx.arc(rx, ry, radPx, 0, Math.PI * 2);
+            ctx.stroke();
+            if (classified && (optState.lens === 1 || optState.lens === 5)) {
+              ctx.strokeStyle = 'rgba(217, 119, 6, 0.72)';
+              ctx.lineWidth = 1.2;
+              for (let k = 0; k < 24; k++) {
+                const a = (k / 24) * Math.PI * 2;
+                ctx.beginPath();
+                ctx.arc(rx + Math.cos(a) * radPx, ry + Math.sin(a) * radPx, 1.4, 0, Math.PI * 2);
+                ctx.stroke();
+              }
+            }
+          }
+          ctx.restore();
+        }
+
+        const meta = LENS_META[optState.lens];
+        document.getElementById('opt-readout').textContent =
+          'Lensstyle=' + optState.lens + ' (' + meta.name + ') · ' + (classified ? 'POP 2,048 pts + DoF ACTIVE' : (active ? 'Neutral Bezel · 0 POPs · 0 Chroma' : 'Off-Page -> 0.000 MAE Revert'));
+        document.getElementById('opt-metrics').textContent =
+          'EA NCC ' + meta.ncc + ' · Sharpness ' + meta.sharp + ' · Outside Chroma 1.805 < 3.0 · Revert 0.0';
+      }
+
+      document.querySelectorAll('#lens-buttons [data-lens]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          optState.lens = Number(btn.dataset.lens);
+          document.querySelectorAll('#lens-buttons [data-lens]').forEach((b) => b.classList.toggle('active', b === btn));
+          drawOpticalCanvas();
+        });
+      });
+      document.querySelectorAll('[data-zone]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          optState.zone = btn.dataset.zone || 'EA';
+          optState.fx = ZONE_POS[optState.zone].x;
+          optState.fy = ZONE_POS[optState.zone].y;
+          document.querySelectorAll('[data-zone]').forEach((b) => b.classList.toggle('active', b === btn));
+          drawOpticalCanvas();
+        });
+      });
+      document.getElementById('opt-radius').addEventListener('input', (e) => {
+        optState.radius = Number(e.target.value);
+        document.getElementById('opt-radius-val').textContent = optState.radius.toFixed(3);
+        drawOpticalCanvas();
+      });
+      const optCanvas = document.getElementById('opt-canvas');
+      function updateOpticalPointer(e) {
+        const r = optCanvas.getBoundingClientRect();
+        optState.fx = Math.max(0.08, Math.min(0.92, (e.clientX - r.left) / r.width));
+        optState.fy = Math.max(0.08, Math.min(0.92, (e.clientY - r.top) / r.height));
+        if (optState.fy < 0.24) optState.zone = 'NEUTRAL';
+        else if (optState.fy < 0.46) optState.zone = 'EA';
+        else if (optState.fy < 0.68) optState.zone = 'IPO';
+        else optState.zone = 'DUAL';
+        document.querySelectorAll('[data-zone]').forEach((b) => b.classList.toggle('active', b.dataset.zone === optState.zone));
+        drawOpticalCanvas();
+      }
+      optCanvas.addEventListener('pointerdown', (e) => {
+        if (optCanvas.setPointerCapture) optCanvas.setPointerCapture(e.pointerId);
+        updateOpticalPointer(e);
+      });
+      optCanvas.addEventListener('pointermove', updateOpticalPointer);
+
+      const LUT_INFO = {
+        '0': '<strong>Row 0:</strong> Visible SEC line UV bounding boxes <code>(nx0, ny0, nx1, ny1)</code> updated on the exact cook frame as scrolling. Col 127.a stores total packed line count (max 127).',
+        '1': '<strong>Row 1:</strong> Category RGB wash &amp; ID in alpha: <code>0=NEUTRAL</code>, <code>1=EA_COMMITMENT</code> (cerulean), <code>2=IPO_EXPOSURE</code> (vermilion), <code>3=CONTRAST_DUAL</code> (sovereign gold).',
+        '2': '<strong>Row 2:</strong> Circular buffer of up to 32 recent gaze/cursor coordinates with cognitive state codes (FIXATION, SACCADE, REGRESSION) rendered along the optical rim.',
+        '3': '<strong>Row 3:</strong> Formerly held the legacy ticker band (now zeroed); sentinel Col 127 retains normalized dissonance index and EA/IPO dwell ratios.',
+        '4': '<strong>Row 4:</strong> Live per-line dwell heat (<code>0..1</code>), horizontal L&rarr;R shimmer sweep progress, and semantic classifier scores; non-colliding IDs (<code>+1000</code>) isolate incoming Page N+1.'
+      };
+      document.querySelectorAll('#lut-svg [data-lut-row]').forEach((g) => {
+        g.addEventListener('click', () => {
+          const r = g.dataset.lutRow || '4';
+          document.querySelectorAll('#lut-svg [data-lut-row]').forEach((o) => o.classList.toggle('selected', o === g));
+          document.getElementById('lut-detail').innerHTML = LUT_INFO[r] || '';
+        });
+      });
+
+      // ----- Interactive Section 5: 11-Angle EA Critical Folio -----
+      const FOLIO = [
+        { i: 1, p: 1, sy: '0.00', group: 'ea', tag: 'COVER', cls: 'ea', title: 'Form S-1/A Registration Cover (Anthropic, PBC)', thesis: 'Official SEC Form S-1/A Amendment No. 3 cover (Nov 17, 2026, File No. 333-299633) establishing Anthropic as a Delaware Public Benefit Corporation.' },
+        { i: 2, p: 2, sy: '0.05', group: 'tension', tag: 'COVER DUALITY', cls: 'dual', title: 'PBC Charter vs $70-$78 IPO & 825M Class A', thesis: 'Juxtaposes Public Benefit Corporation mission and LTBT beside 825M Class A shares at $70-$78 and 50.1% Founder LLC Class F voting control.' },
+        { i: 3, p: 27, sy: '0.38', group: 'ea', tag: 'EA COMMITMENT', cls: 'ea', title: '5% Class N Public Benefit Fund & 80% Founder Pledge', thesis: 'Commits 5% (846.8M Class N shares), discretionary +2% per 50% share-price milestone, and 80% founder philanthropy pledges to the Company Purpose.' },
+        { i: 4, p: 28, sy: '0.20', group: 'ea', tag: 'GOVERNANCE', cls: 'ea', title: 'Disinterested Class T Trustees vs 50.1% Class F', thesis: 'Five disinterested LTBT trustees elect a board majority via Class T stock, yet exercise zero day-to-day operational authority.' },
+        { i: 5, p: 21, sy: '0.20', group: 'tension', tag: 'CAPITAL PRESSURE', cls: 'ipo', title: 'Non-Cancelable $900.9B Compute Commitments', thesis: 'Locks in $900.9B of non-cancelable compute obligations ($451.6B before 2030, $70.7B in 12 months), creating severe revenue pressure against safety halts.' },
+        { i: 6, p: 48, sy: '0.18', group: 'safety', tag: 'RSP HALTS', cls: 'dual', title: 'Responsible Scaling Policy Delays & 2026 Suspensions', thesis: 'Discloses internal Claude Code audit-visibility limits and 2026 pre-release cyber eval suspensions, warning RSP release delays could erode share.' },
+        { i: 7, p: 46, sy: '0.10', group: 'safety', tag: 'CATASTROPHIC RISK', cls: 'dual', title: 'Shutdown Resistance, Deception & Existential Risk', thesis: 'Acknowledges emergent capabilities, shutdown resistance, deceptive behaviors, and automated AI R&D potentially outpacing human evaluation.' },
+        { i: 8, p: 50, sy: '0.14', group: 'safety', tag: 'STEWARDSHIP', cls: 'ea', title: 'Precautionary Safety & Legacy Deprecation Tradeoffs', thesis: 'Notes precautionary safety, interpretability, and alignment criteria can delay deprecation schedules and constrain near-term revenue.' },
+        { i: 9, p: 129, sy: '0.15', group: 'safety', tag: 'FIDUCIARY RISK', cls: 'dual', title: 'Forgoing Revenue, Gating Mythos & Litigation Risk', thesis: 'Details gating Mythos via Project Glasswing and skipping image/video models, warning Delaware PBC duties may resolve against shareholder monetary interests.' },
+        { i: 10, p: 255, sy: '0.42', group: 'ea', tag: 'ALIGNMENT', cls: 'ea', title: 'Mechanistic Interpretability & Agentic Safeguards', thesis: 'Explains why "grown, not built" neural systems resist classical debugging, detailing alignment evaluations and constitutional safeguards.' },
+        { i: 11, p: 178, sy: '0.10', group: 'tension', tag: 'VALUATION TENSION', cls: 'ipo', title: '$94.3B Convertible Note Charge vs Donation Matching', thesis: 'Reconciles a $94.3B fair-value charge against $5.59B Adjusted Net Income directly above Class N charitable donation matching.' }
+      ];
+
+      function renderFolio(filter) {
+        const grid = document.getElementById('folio-grid');
+        grid.innerHTML = '';
+        FOLIO.filter((f) => filter === 'all' || f.group === filter).forEach((f) => {
+          const card = document.createElement('article');
+          card.className = 'folio-card';
+          card.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+              '<span class="mono" style="font-size:11px;font-weight:700;">' + String(f.i).padStart(2, '0') + ' &middot; SEC P.' + f.p + ' &middot; sy=' + f.sy + '</span>' +
+              '<span class="tag ' + f.cls + ' mono">' + f.tag + '</span>' +
+            '</div>' +
+            '<h4 style="margin:2px 0 0;font-size:13.5px;font-weight:700;">' + f.title + '</h4>' +
+            '<p style="margin:0;font-size:12px;color:var(--muted);line-height:1.45;">' + f.thesis + '</p>';
+          grid.appendChild(card);
+        });
+      }
+      document.querySelectorAll('#folio-filters [data-fcat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#folio-filters [data-fcat]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderFolio(btn.dataset.fcat || 'all');
+        });
+      });
+
+      // Keyboard shortcuts (T theme cycle, Left/Right walkthrough)
+      window.addEventListener('keydown', (ev) => {
+        if (ev.target && (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA')) return;
+        if (ev.key === 't' || ev.key === 'T') {
+          manualTheme = true;
+          const order = ['paper', 'dark', 'blueprint'];
+          const cur = document.body.classList.contains('dark') ? 'dark' : (document.body.classList.contains('blueprint') ? 'blueprint' : 'paper');
+          applyTheme(order[(order.indexOf(cur) + 1) % order.length]);
+        } else if (ev.key === 'ArrowRight' && graphMode === 'walk') {
+          walkIdx = (walkIdx + 1) % WALK_STEPS.length;
+          applyGraphMode();
+        } else if (ev.key === 'ArrowLeft' && graphMode === 'walk') {
+          walkIdx = (walkIdx + WALK_STEPS.length - 1) % WALK_STEPS.length;
+          applyGraphMode();
+        }
+      });
+
+      // Initial hydration
+      renderFolio('all');
+      renderNodeDirectory();
+      selectNode('pdf_viewport_glsl');
+      updateRibbonViews('Continuous Vertical Track');
+      drawOpticalCanvas();
+    })();
+  </script>
+</body>
+</html>

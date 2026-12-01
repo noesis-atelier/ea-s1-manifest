@@ -1,0 +1,2199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="EA S-1 Visual Guide" />
+  <meta name="theme-color" id="meta-theme-color" content="#f5f1e8" />
+  <link rel="icon" href="data:," />
+  <title>EA S-1 Visual Guide — Calm 60 FPS TouchDesigner Filing Reader</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+    body {
+      --paper: #f5f1e8;
+      --paper-2: #fcf9f2;
+      --well: #ebe4d5;
+      --ink: #141c2b;
+      --muted: #4b5565;
+      --soft: #647082;
+      --rule: rgba(20, 28, 43, 0.14);
+      --rule-strong: rgba(20, 28, 43, 0.34);
+      --accent: #bf4520;
+      --accent-tint: rgba(191, 69, 32, 0.11);
+      --ea: #125e94;
+      --ea-tint: rgba(18, 94, 148, 0.12);
+      --ipo: #b83b24;
+      --ipo-tint: rgba(184, 59, 36, 0.11);
+      --dual: #8f5c14;
+      --dual-tint: rgba(143, 92, 20, 0.12);
+      --teal: #0e6b5e;
+      --teal-tint: rgba(14, 107, 94, 0.12);
+      --code-bg: #ebe4d5;
+      --code-ink: #0f4c5c;
+      --canvas-bg: #f8f4eb;
+      --shadow: 0 10px 28px rgba(20, 28, 43, 0.06);
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Avenir Next", "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.dark {
+      --paper: #070b12;
+      --paper-2: #0f172a;
+      --well: #162033;
+      --ink: #f1f5f9;
+      --muted: #a3b1c6;
+      --soft: #75849a;
+      --rule: rgba(148, 163, 184, 0.18);
+      --rule-strong: rgba(148, 163, 184, 0.38);
+      --accent: #fb7185;
+      --accent-tint: rgba(251, 113, 133, 0.15);
+      --ea: #38bdf8;
+      --ea-tint: rgba(56, 189, 248, 0.15);
+      --ipo: #fb923c;
+      --ipo-tint: rgba(251, 146, 60, 0.15);
+      --dual: #fbbf24;
+      --dual-tint: rgba(251, 191, 36, 0.15);
+      --teal: #34d399;
+      --teal-tint: rgba(52, 211, 153, 0.14);
+      --code-bg: #1e293b;
+      --code-ink: #5eead4;
+      --canvas-bg: #0b1120;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .serif { font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+    .mono { font-family: "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace; }
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      max-width: 100%;
+      background: var(--paper-2);
+      border-bottom: 1px solid var(--rule-strong);
+      backdrop-filter: blur(8px);
+    }
+    .topbar-inner {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .brand-pip {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 2px;
+      display: inline-block;
+      flex: 0 0 auto;
+    }
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--muted);
+      text-decoration: none;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 140ms ease;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--ink);
+      border-color: var(--rule-strong);
+      background: var(--well);
+    }
+    .nav-link.tech-link {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-tint);
+    }
+    .nav-link.tech-link:hover {
+      background: var(--accent);
+      color: var(--paper-2);
+    }
+    .topbar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+    .btn-download {
+      appearance: none;
+      border: 1px solid var(--teal);
+      background: var(--teal-tint);
+      color: var(--teal);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 140ms ease;
+    }
+    .btn-download:hover {
+      background: var(--teal);
+      color: var(--paper-2);
+    }
+    .theme-group {
+      display: inline-flex;
+      border: 1px solid var(--rule-strong);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .theme-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 0;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .theme-btn.active {
+      background: var(--ink);
+      color: var(--paper-2);
+    }
+    .tech-desktop { display: inline-flex; }
+    .tech-mobile { display: none; }
+
+    /* Page Container & Overflow Guards */
+    main {
+      width: 100%;
+      max-width: 1120px;
+      min-width: 0;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      contain: inline-size;
+    }
+    section {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      contain: inline-size;
+      background: var(--paper-2);
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 76px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(25px, 3.6vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: clamp(21px, 2.6vw, 28px);
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .lead {
+      margin: 0 0 18px;
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+    .sub-desc {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+    code {
+      font-family: "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 2px 6px;
+      border-radius: 5px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* Buttons & Segmented Toggles */
+    .seg-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 140ms ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-align: left;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--well);
+    }
+    .btn.active {
+      background: var(--ink);
+      color: var(--paper-2);
+      border-color: var(--ink);
+    }
+    .btn.accent-active.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn.ea-active.active {
+      background: var(--ea);
+      border-color: var(--ea);
+      color: #ffffff;
+    }
+    .btn.teal-active.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+
+    /* Visual Frames & SVGs */
+    .visual-frame {
+      width: 100%;
+      background: var(--canvas-bg);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 14px;
+      overflow: hidden;
+    }
+    .visual-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .kpi-pill {
+      background: var(--well);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .kpi-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+    .kpi-text strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .kpi-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Manifest Hub Strip */
+    .hub-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+    .hub-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    .hub-card.current {
+      background: var(--well);
+      border-color: var(--accent);
+    }
+    a.hub-card:hover {
+      border-color: var(--ea);
+      background: var(--well);
+    }
+    .hub-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hub-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .hub-badge.is-current {
+      background: var(--accent-tint);
+      color: var(--accent);
+    }
+    .hub-badge.is-link {
+      background: var(--ea-tint);
+      color: var(--ea);
+    }
+    .hub-file {
+      font-size: 11px;
+      color: var(--soft);
+    }
+    .hub-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .hub-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Stage Pipeline & Explainer Card */
+    .stage-svg-node {
+      cursor: pointer;
+      transition: opacity 140ms ease;
+    }
+    .stage-svg-node:hover { opacity: 0.9; }
+    .stage-tab-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .stage-tab {
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 140ms ease;
+    }
+    .stage-tab:hover { border-color: var(--rule-strong); color: var(--ink); }
+    .stage-tab.active {
+      background: var(--well);
+      color: var(--ink);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .explainer-card {
+      margin-top: 14px;
+      background: var(--well);
+      border: 1px solid var(--rule-strong);
+      border-radius: 14px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .exp-header {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .exp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--paper-2);
+      border: 1px solid var(--rule-strong);
+    }
+    .exp-box {
+      background: var(--paper-2);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .exp-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-bottom: 5px;
+    }
+    .exp-box p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .node-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .node-item {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Demos Grid */
+    .demos-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .demo-card {
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .demo-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .demo-badge {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ea);
+      margin-bottom: 3px;
+    }
+    .demo-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+    .sim-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--canvas-bg);
+      border: 1px solid var(--rule-strong);
+      border-radius: 12px;
+      touch-action: none;
+      cursor: grab;
+    }
+    .sim-canvas.lens-cursor { cursor: crosshair; }
+    .sim-canvas:active { cursor: grabbing; }
+    .sim-canvas.lens-cursor:active { cursor: crosshair; }
+
+    .demo-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .slider-box {
+      background: var(--paper-2);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .slider-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .slider-box input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .status-note {
+      background: var(--well);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .status-note strong { color: var(--ink); }
+
+    /* Demo C: 4-Block CPU vs GPU Diagram */
+    .perf-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .perf-block {
+      border: 1.5px solid var(--rule);
+      background: var(--paper-2);
+      border-radius: 12px;
+      padding: 13px;
+      transition: all 180ms ease;
+      position: relative;
+    }
+    .perf-block.asleep {
+      opacity: 0.52;
+      background: var(--well);
+      border-style: dashed;
+    }
+    .perf-block.active-cpu {
+      border-color: var(--dual);
+      background: var(--dual-tint);
+      box-shadow: 0 0 0 2px var(--dual-tint);
+    }
+    .perf-block.active-gpu {
+      border-color: var(--teal);
+      background: var(--teal-tint);
+      box-shadow: 0 0 0 2px var(--teal-tint);
+    }
+    .perf-state {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      background: var(--well);
+      color: var(--muted);
+    }
+    .perf-block.active-cpu .perf-state {
+      background: var(--dual);
+      color: #ffffff;
+    }
+    .perf-block.active-gpu .perf-state {
+      background: var(--teal);
+      color: #ffffff;
+    }
+    .perf-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .perf-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .perf-summary {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--paper-2);
+      border: 1px solid var(--rule-strong);
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    /* Section 3: 11 Pages + Gestures */
+    .pages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .page-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 140ms ease;
+    }
+    .page-card:hover { border-color: var(--rule-strong); }
+    .page-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .page-num {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper-2);
+    }
+    .q-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .q-power { background: var(--ea-tint); color: var(--ea); }
+    .q-money { background: var(--dual-tint); color: var(--dual); }
+    .q-risk { background: var(--ipo-tint); color: var(--ipo); }
+    .page-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      margin: 0;
+    }
+    .page-copy {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.48;
+      margin: 0;
+    }
+
+    .gesture-wrap {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+    }
+    .gesture-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .gesture-card {
+      background: var(--well);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .gesture-icon {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .gesture-card strong {
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .gesture-card span {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Section 4: Access Anywhere */
+    .access-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .access-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .access-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .access-tag.t-mesh { background: var(--ea-tint); color: var(--ea); }
+    .access-tag.t-offline { background: var(--teal-tint); color: var(--teal); }
+    .access-tag.t-repo { background: var(--dual-tint); color: var(--dual); }
+    .access-card h3 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .access-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .access-steps {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.5px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .access-note {
+      margin-top: auto;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--well);
+      border: 1px solid var(--rule);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .access-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .download-toast {
+      font-size: 11.5px;
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto 32px;
+      padding: 0 18px;
+    }
+    .footer-card {
+      background: var(--paper-2);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .footer-links a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ea);
+      text-decoration: none;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      padding: 7px 13px;
+      border-radius: 9px;
+    }
+    .footer-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .demo-split { grid-template-columns: 1fr; }
+      .explainer-card { grid-template-columns: 1fr; }
+      .perf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gesture-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hub-strip, .access-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .topbar-inner {
+        padding: 9px 12px;
+        padding-top: max(9px, env(safe-area-inset-top));
+        gap: 8px;
+      }
+      .brand {
+        font-size: 10px;
+        letter-spacing: 0.05em;
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .topbar-actions { gap: 6px; }
+      .btn-download {
+        padding: 5px 9px;
+        font-size: 11px;
+      }
+      .theme-btn {
+        padding: 5px 9px;
+        font-size: 11px;
+      }
+      .tech-desktop { display: none; }
+      .tech-mobile { display: inline-flex; }
+      .nav-pills {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 5px;
+        padding-bottom: 2px;
+      }
+      .nav-pills .nav-link {
+        padding: 5px 9px;
+        font-size: 11px;
+      }
+      main {
+        padding: 14px 12px calc(48px + env(safe-area-inset-bottom));
+        gap: 18px;
+      }
+      section { padding: 16px 14px; border-radius: 14px; }
+      .kpi-strip { grid-template-columns: 1fr; }
+      .stage-tab-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .stage-tab {
+        flex: 1 1 auto;
+        padding: 7px 10px;
+        font-size: 11.5px;
+        white-space: nowrap;
+      }
+      .perf-grid, .gesture-grid, .pages-grid { grid-template-columns: 1fr; }
+      .demo-card { padding: 14px 12px; }
+      footer { padding: 0 12px; }
+    }
+    @media (pointer: coarse) {
+      .btn, .stage-tab, .btn-download {
+        min-height: 36px;
+      }
+      .nav-link, .theme-btn {
+        min-height: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand mono" href="#sec-idea">
+        <span class="brand-pip"></span>
+        <span>EA S-1 VISUAL GUIDE</span>
+      </a>
+
+      <nav class="nav-pills" aria-label="Quick sections">
+        <a class="nav-link active" href="#sec-idea">1 Idea</a>
+        <a class="nav-link" href="#sec-stages">5 Stages</a>
+        <a class="nav-link" href="#sec-demos">3 Demos</a>
+        <a class="nav-link" href="#sec-pages">11 Pages</a>
+        <a class="nav-link" href="#sec-access">Access</a>
+        <a class="nav-link tech-link tech-mobile" href="technical.html">Full Tech Spec</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="nav-link tech-link tech-desktop" href="technical.html">Full Tech Spec</a>
+        <button type="button" id="btn-download-html" class="btn-download">Download HTML</button>
+        <div class="theme-group mono" role="group" aria-label="Color theme">
+          <button type="button" class="theme-btn active" data-skin="paper">Paper</button>
+          <button type="button" class="theme-btn" data-skin="dark">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: 1 IDEA IN 10 SECONDS -->
+    <section id="sec-idea">
+      <div class="eyebrow mono">1 Idea &middot; 60-Second Overview</div>
+      <h1 class="serif">What This Project Does in 10 Seconds</h1>
+      <p class="lead">
+        Turns Anthropic's 439-page SEC filing into a calm, focus-guided TouchDesigner sheet at 60 FPS.
+      </p>
+
+      <div class="seg-bar" role="group" aria-label="Before and after comparison">
+        <button type="button" class="btn accent-active" id="btn-before">Raw 439-Page Legal PDF</button>
+        <button type="button" class="btn accent-active active" id="btn-after">EA S-1 Optical Instrument: Focused Lens + Softened Background + Smooth Seam</button>
+      </div>
+
+      <div class="visual-frame">
+        <svg id="hero-compare-svg" viewBox="0 0 920 300" role="img" aria-label="Before and after comparison of raw PDF versus EA S-1 optical instrument">
+          <!-- Left / Full Card Frame -->
+          <rect x="8" y="8" width="904" height="284" rx="14" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.5" />
+
+          <!-- BEFORE VIEW -->
+          <g id="hero-view-before" style="display:none;">
+            <rect x="34" y="28" width="405" height="244" rx="8" fill="#ffffff" stroke="#b8bec9" stroke-width="1.4" />
+            <rect x="476" y="28" width="410" height="244" rx="8" fill="#ffffff" stroke="#b8bec9" stroke-width="1.4" />
+            <text x="52" y="54" class="mono" font-size="13" font-weight="700" fill="#647082">RAW LEGAL PDF &middot; WALL OF TINY TEXT</text>
+            <g fill="#9aa3b2">
+              <rect x="52" y="70" width="368" height="7" rx="2" />
+              <rect x="52" y="84" width="352" height="7" rx="2" />
+              <rect x="52" y="98" width="366" height="7" rx="2" />
+              <rect x="52" y="112" width="340" height="7" rx="2" />
+              <rect x="52" y="126" width="364" height="7" rx="2" />
+              <rect x="52" y="140" width="358" height="7" rx="2" />
+              <rect x="52" y="154" width="330" height="7" rx="2" />
+              <rect x="52" y="168" width="368" height="7" rx="2" />
+              <rect x="52" y="182" width="348" height="7" rx="2" />
+              <rect x="52" y="196" width="362" height="7" rx="2" />
+              <rect x="52" y="210" width="344" height="7" rx="2" />
+              <rect x="52" y="224" width="366" height="7" rx="2" />
+              <rect x="52" y="238" width="318" height="7" rx="2" />
+              <rect x="52" y="252" width="350" height="7" rx="2" />
+            </g>
+
+            <!-- Harsh cut line -->
+            <line x1="457" y1="20" x2="457" y2="280" stroke="#b83b24" stroke-width="2.5" stroke-dasharray="6 5" />
+            <rect x="415" y="130" width="84" height="28" rx="14" fill="#b83b24" />
+            <text x="457" y="148" text-anchor="middle" class="mono" font-size="11" font-weight="800" fill="#ffffff">HARD CUT</text>
+
+            <text x="494" y="54" class="mono" font-size="13" font-weight="700" fill="#b83b24">NO FOCUS &middot; JUMPY FLIP &middot; 439 PAGES</text>
+            <g fill="#9aa3b2">
+              <rect x="494" y="70" width="372" height="7" rx="2" />
+              <rect x="494" y="84" width="356" height="7" rx="2" />
+              <rect x="494" y="98" width="368" height="7" rx="2" />
+              <rect x="494" y="112" width="346" height="7" rx="2" />
+              <rect x="494" y="126" width="365" height="7" rx="2" />
+              <rect x="494" y="140" width="350" height="7" rx="2" />
+              <rect x="494" y="154" width="368" height="7" rx="2" />
+              <rect x="494" y="168" width="335" height="7" rx="2" />
+              <rect x="494" y="182" width="362" height="7" rx="2" />
+              <rect x="494" y="196" width="354" height="7" rx="2" />
+              <rect x="494" y="210" width="370" height="7" rx="2" />
+              <rect x="494" y="224" width="322" height="7" rx="2" />
+              <rect x="494" y="238" width="360" height="7" rx="2" />
+              <rect x="494" y="252" width="340" height="7" rx="2" />
+            </g>
+          </g>
+
+          <!-- AFTER VIEW -->
+          <g id="hero-view-after">
+            <!-- Softened Broadsheet Sheet 1 -->
+            <rect x="34" y="24" width="520" height="176" rx="8" fill="#f7f2e7" stroke="#c8bfa9" stroke-width="1.5" />
+            <!-- Smooth 22px parchment gap -->
+            <rect x="34" y="200" width="520" height="22" fill="#e6decb" />
+            <text x="294" y="215" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#6b5f49">22px WARM PARCHMENT SEAM</text>
+            <!-- Sheet 2 gliding in -->
+            <rect x="34" y="222" width="520" height="54" rx="8" fill="#f7f2e7" stroke="#c8bfa9" stroke-width="1.5" />
+            <g fill="#b5ab96" opacity="0.55">
+              <rect x="56" y="238" width="320" height="7" rx="2" />
+              <rect x="56" y="253" width="280" height="7" rx="2" />
+            </g>
+
+            <!-- Soft blurred boilerplate lines around lens -->
+            <g fill="#b5ab96" opacity="0.45">
+              <rect x="56" y="42" width="440" height="7" rx="2" />
+              <rect x="56" y="56" width="400" height="7" rx="2" />
+              <rect x="56" y="164" width="430" height="7" rx="2" />
+              <rect x="56" y="178" width="370" height="7" rx="2" />
+            </g>
+
+            <!-- Highlighted Clause Bar -->
+            <rect x="52" y="88" width="470" height="54" rx="8" fill="rgba(18, 94, 148, 0.14)" stroke="#125e94" stroke-width="1.5" />
+            <text x="68" y="111" class="serif" font-size="15.5" font-weight="700" fill="#141c2b">5% Class N Fund + 80% Founder Pledge</text>
+            <text x="68" y="131" font-size="12.5" fill="#125e94" font-weight="600">Ink-safe highlight &middot; Crisp 1.60x optical glass focus</text>
+
+            <!-- Magnifier Glass Ring -->
+            <circle cx="388" cy="115" r="64" fill="rgba(255,255,255,0.22)" stroke="#bf4520" stroke-width="3" />
+            <circle cx="388" cy="115" r="56" fill="none" stroke="rgba(18, 94, 148, 0.45)" stroke-width="1.5" stroke-dasharray="5 4" />
+            <!-- Subtle focus motes -->
+            <circle cx="342" cy="82" r="2.8" fill="#125e94" />
+            <circle cx="435" cy="90" r="2.4" fill="#bf4520" />
+            <circle cx="424" cy="146" r="2.8" fill="#0e6b5e" />
+            <circle cx="352" cy="142" r="2.2" fill="#8f5c14" />
+
+            <!-- Right Callout Summary -->
+            <g transform="translate(580, 32)">
+              <rect x="0" y="0" width="308" height="72" rx="10" fill="var(--ea-tint)" stroke="var(--ea)" stroke-width="1.2" />
+              <text x="16" y="27" font-size="14" font-weight="700" fill="var(--ea)">1. Focused 1.60x Lens</text>
+              <text x="16" y="49" font-size="12.5" fill="var(--ink)">Only the clause you read lights up clearly.</text>
+
+              <rect x="0" y="86" width="308" height="72" rx="10" fill="var(--teal-tint)" stroke="var(--teal)" stroke-width="1.2" />
+              <text x="16" y="113" font-size="14" font-weight="700" fill="var(--teal)">2. Softened Background</text>
+              <text x="16" y="135" font-size="12.5" fill="var(--ink)">Surrounding boilerplate gently blurs away.</text>
+
+              <rect x="0" y="172" width="308" height="72" rx="10" fill="var(--dual-tint)" stroke="var(--dual)" stroke-width="1.2" />
+              <text x="16" y="199" font-size="14" font-weight="700" fill="var(--dual)">3. Smooth Continuous Seam</text>
+              <text x="16" y="221" font-size="12.5" fill="var(--ink)">Pages glide seamlessly at a locked 60 FPS.</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-pill">
+          <span class="kpi-dot" style="background:var(--ea);"></span>
+          <div class="kpi-text">
+            <strong>11 Key Pages out of 439</strong>
+            <span>Curated critical S-1 moments</span>
+          </div>
+        </div>
+        <div class="kpi-pill">
+          <span class="kpi-dot" style="background:var(--teal);"></span>
+          <div class="kpi-text">
+            <strong>60 FPS Butter-Smooth Scroll</strong>
+            <span>GPU slides while CPU rests</span>
+          </div>
+        </div>
+        <div class="kpi-pill">
+          <span class="kpi-dot" style="background:var(--accent);"></span>
+          <div class="kpi-text">
+            <strong>100% Clean Paper When Idle</strong>
+            <span>Zero tint or clutter off-page</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hub-strip" aria-label="Companion documents">
+        <div class="hub-card current">
+          <div class="hub-top">
+            <span class="hub-badge is-current mono">Current Page</span>
+            <span class="hub-file mono">Visual Guide</span>
+          </div>
+          <div class="hub-title">Visual Guide (Current Page)</div>
+          <p class="hub-desc">60-second illustrated overview, 5 TD stages, and 3 playable browser demos.</p>
+        </div>
+
+        <a class="hub-card" href="technical.html">
+          <div class="hub-top">
+            <span class="hub-badge is-link mono">Open &rarr;</span>
+            <span class="hub-file mono">technical.html</span>
+          </div>
+          <div class="hub-title">Full Tech Spec</div>
+          <p class="hub-desc">62-node TouchDesigner atlas, 128x5 LUT map, MADR 4.0 ADRs &amp; design repo practice.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 1: THE 5 TOUCHDESIGNER STAGES -->
+    <section id="sec-stages">
+      <div class="eyebrow mono">5 Stages &middot; Click or Tap Any Step</div>
+      <h2 class="serif">The 5 TouchDesigner Stages</h2>
+      <p class="sub-desc">
+        Inside TouchDesigner, the instrument works like a 5-step assembly line. Tap any stage below to see what it does in plain words.
+      </p>
+
+      <div class="visual-frame">
+        <svg id="pipeline-svg" viewBox="0 0 920 170" role="img" aria-label="Five TouchDesigner stages pipeline">
+          <!-- Connectors -->
+          <line x1="162" y1="84" x2="196" y2="84" stroke="var(--rule-strong)" stroke-width="2.5" />
+          <polygon points="196,84 188,78 188,90" fill="var(--rule-strong)" />
+
+          <line x1="348" y1="84" x2="382" y2="84" stroke="var(--rule-strong)" stroke-width="2.5" />
+          <polygon points="382,84 374,78 374,90" fill="var(--rule-strong)" />
+
+          <line x1="534" y1="84" x2="568" y2="84" stroke="var(--rule-strong)" stroke-width="2.5" />
+          <polygon points="568,84 560,78 560,90" fill="var(--rule-strong)" />
+
+          <line x1="720" y1="84" x2="754" y2="84" stroke="var(--rule-strong)" stroke-width="2.5" />
+          <polygon points="754,84 746,78 746,90" fill="var(--rule-strong)" />
+
+          <!-- Stage 1 -->
+          <g class="stage-svg-node" data-stage="0" tabindex="0" role="button" aria-label="Stage 1 Page Reader">
+            <rect id="sbox-0" x="10" y="18" width="152" height="132" rx="14" fill="var(--ea-tint)" stroke="var(--ea)" stroke-width="2.6" />
+            <circle cx="86" cy="58" r="22" fill="var(--ea)" />
+            <!-- Book/Page Icon -->
+            <rect x="75" y="46" width="22" height="24" rx="2.5" fill="none" stroke="#ffffff" stroke-width="2.2" />
+            <line x1="80" y1="53" x2="92" y2="53" stroke="#ffffff" stroke-width="2" />
+            <line x1="80" y1="59" x2="92" y2="59" stroke="#ffffff" stroke-width="2" />
+            <text x="86" y="103" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">1. Page Reader</text>
+            <text x="86" y="124" text-anchor="middle" class="mono" font-size="11" fill="var(--muted)">Cache + Slide</text>
+          </g>
+
+          <!-- Stage 2 -->
+          <g class="stage-svg-node" data-stage="1" tabindex="0" role="button" aria-label="Stage 2 Where You Look">
+            <rect id="sbox-1" x="196" y="18" width="152" height="132" rx="14" fill="var(--paper-2)" stroke="var(--teal)" stroke-width="1.6" />
+            <circle cx="272" cy="58" r="22" fill="var(--teal)" />
+            <!-- Target Eye Icon -->
+            <circle cx="272" cy="58" r="10" fill="none" stroke="#ffffff" stroke-width="2.2" />
+            <circle cx="272" cy="58" r="3.5" fill="#ffffff" />
+            <text x="272" y="103" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">2. Where You Look</text>
+            <text x="272" y="124" text-anchor="middle" class="mono" font-size="11" fill="var(--muted)">60 FPS Tracker</text>
+          </g>
+
+          <!-- Stage 3 -->
+          <g class="stage-svg-node" data-stage="2" tabindex="0" role="button" aria-label="Stage 3 Light Sparkles">
+            <rect id="sbox-2" x="382" y="18" width="152" height="132" rx="14" fill="var(--paper-2)" stroke="var(--dual)" stroke-width="1.6" />
+            <circle cx="458" cy="58" r="22" fill="var(--dual)" />
+            <!-- Sparkles Icon -->
+            <circle cx="450" cy="53" r="3.2" fill="#ffffff" />
+            <circle cx="466" cy="51" r="2.4" fill="#ffffff" />
+            <circle cx="459" cy="65" r="3.6" fill="#ffffff" />
+            <circle cx="447" cy="66" r="2" fill="#ffffff" />
+            <text x="458" y="103" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">3. Light Sparkles</text>
+            <text x="458" y="124" text-anchor="middle" class="mono" font-size="11" fill="var(--muted)">2,048 Motes</text>
+          </g>
+
+          <!-- Stage 4 -->
+          <g class="stage-svg-node" data-stage="3" tabindex="0" role="button" aria-label="Stage 4 Magic Glass Lens">
+            <rect id="sbox-3" x="568" y="18" width="152" height="132" rx="14" fill="var(--paper-2)" stroke="var(--accent)" stroke-width="1.6" />
+            <circle cx="644" cy="58" r="22" fill="var(--accent)" />
+            <!-- Magnifier Icon -->
+            <circle cx="641" cy="55" r="8.5" fill="none" stroke="#ffffff" stroke-width="2.4" />
+            <line x1="647" y1="61" x2="655" y2="69" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+            <text x="644" y="103" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">4. Magic Glass Lens</text>
+            <text x="644" y="124" text-anchor="middle" class="mono" font-size="11" fill="var(--muted)">1.60x + Soft Blur</text>
+          </g>
+
+          <!-- Stage 5 -->
+          <g class="stage-svg-node" data-stage="4" tabindex="0" role="button" aria-label="Stage 5 Clean Window">
+            <rect id="sbox-4" x="754" y="18" width="152" height="132" rx="14" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="1.6" />
+            <circle cx="830" cy="58" r="22" fill="var(--ink)" />
+            <!-- Window Icon -->
+            <rect x="818" y="48" width="24" height="19" rx="3" fill="none" stroke="var(--paper-2)" stroke-width="2.2" />
+            <line x1="818" y1="54" x2="842" y2="54" stroke="var(--paper-2)" stroke-width="1.8" />
+            <text x="830" y="103" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">5. Clean Window</text>
+            <text x="830" y="124" text-anchor="middle" class="mono" font-size="11" fill="var(--muted)">Swipe + /perform</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="stage-tab-strip" role="tablist" aria-label="Stage selector">
+        <button type="button" class="stage-tab active" data-stage="0">1. Reader</button>
+        <button type="button" class="stage-tab" data-stage="1">2. Gaze</button>
+        <button type="button" class="stage-tab" data-stage="2">3. Sparkles</button>
+        <button type="button" class="stage-tab" data-stage="3">4. Lens</button>
+        <button type="button" class="stage-tab" data-stage="4">5. Window</button>
+      </div>
+
+      <div class="explainer-card" id="stage-explainer" aria-live="polite">
+        <div class="exp-header">
+          <div class="exp-badge mono" id="exp-badge" style="color:var(--ea);">Stage 1 of 5 &middot; Page Reader</div>
+          <h3 id="exp-title" style="margin:0;">Reads PDF Pages Once, Then Slides Them on the GPU</h3>
+        </div>
+        <div class="exp-box">
+          <div class="exp-label mono">In Plain Words</div>
+          <p id="exp-plain"></p>
+        </div>
+        <div class="exp-box">
+          <div class="exp-label mono">Main TD Nodes</div>
+          <div class="node-pills" id="exp-nodes"></div>
+        </div>
+        <div class="exp-box">
+          <div class="exp-label mono">Everyday Analogy</div>
+          <p id="exp-analogy"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TRY THE 3 KEY TRICKS YOURSELF -->
+    <section id="sec-demos">
+      <div class="eyebrow mono">3 Demos &middot; Touch or Mouse Friendly</div>
+      <h2 class="serif">Try the 3 Key Tricks Yourself</h2>
+      <p class="sub-desc">
+        Everything below runs live in your browser so you can feel how the TouchDesigner sheet behaves before opening the full instrument.
+      </p>
+
+      <div class="demos-stack">
+        <!-- DEMO A: SMOOTH PAGE SEAM -->
+        <article class="demo-card">
+          <div class="demo-head">
+            <div>
+              <div class="demo-badge mono">Demo A &middot; Smooth Page Seam</div>
+              <h3>Why Page Turns Never Snap or Flash</h3>
+            </div>
+            <div class="seg-bar" style="margin:0;">
+              <button type="button" class="btn" id="seam-old-btn">Old Jumpy Flip</button>
+              <button type="button" class="btn teal-active active" id="seam-new-btn">New Smooth Ribbon</button>
+            </div>
+          </div>
+
+          <div class="demo-split">
+            <canvas id="demo-a-canvas" class="sim-canvas" width="560" height="300" aria-label="Interactive page seam scrolling demo"></canvas>
+            <div class="demo-sidebar">
+              <div class="slider-box">
+                <label for="seam-slider">
+                  <span>Scroll Position</span>
+                  <span class="mono tnum" id="seam-pct">38%</span>
+                </label>
+                <input id="seam-slider" type="range" min="0" max="100" value="38" />
+                <div style="font-size:12px;color:var(--soft);margin-top:6px;">
+                  Drag the slider, or drag/swipe vertically on the preview box.
+                </div>
+              </div>
+              <div class="status-note" id="seam-note">
+                <strong>New Smooth Ribbon:</strong> Page 1, a <strong>22px warm parchment gap</strong>, and Page 2 glide together behind the reading frame with zero jump.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DEMO B: SMART MAGNIFIER & SOFTENED BACKGROUND -->
+        <article class="demo-card">
+          <div class="demo-head">
+            <div>
+              <div class="demo-badge mono">Demo B &middot; Smart Magnifier &amp; Softened Background</div>
+              <h3>1.60x Glass Lens + Ink-Safe Clause Highlight</h3>
+            </div>
+            <button type="button" class="btn accent-active" id="lens-idle-btn">Move Away &rarr; 100% Clean Paper</button>
+          </div>
+
+          <div class="seg-bar" id="lens-picker" role="group" aria-label="Choose glass lens">
+            <button type="button" class="btn ea-active" data-lens="0">Clear</button>
+            <button type="button" class="btn ea-active active" data-lens="1">Prism</button>
+            <button type="button" class="btn ea-active" data-lens="2">Waterdrop</button>
+            <button type="button" class="btn ea-active" data-lens="3">Leica</button>
+            <button type="button" class="btn ea-active" data-lens="4">Crystal Bar</button>
+            <button type="button" class="btn ea-active" data-lens="5">Halo</button>
+          </div>
+
+          <div class="demo-split">
+            <canvas id="demo-b-canvas" class="sim-canvas lens-cursor" width="560" height="310" aria-label="Interactive smart magnifier broadsheet"></canvas>
+            <div class="demo-sidebar">
+              <div class="status-note" id="lens-readout">
+                <strong>Prism Lens (1.60x):</strong> Hover or tap any sentence on the broadsheet. Only the clause you touch lights up; surrounding legal boilerplate gently softens.
+              </div>
+              <div class="status-note">
+                <strong>Color Legend:</strong><br />
+                <span style="color:var(--ea);font-weight:700;">Blue</span> = Public Benefit Promise &middot;
+                <span style="color:var(--dual);font-weight:700;">Gold</span> = Tension / Contrast &middot;
+                <span style="color:var(--ipo);font-weight:700;">Terracotta</span> = Financial / Risk Pressure &middot;
+                <span style="color:var(--muted);font-weight:700;">Neutral</span> = Clean Paper
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DEMO C: WHY IT NEVER LAGS AT 60 FPS -->
+        <article class="demo-card">
+          <div class="demo-head">
+            <div>
+              <div class="demo-badge mono">Demo C &middot; Why It Never Lags at 60 FPS</div>
+              <h3>CPU Draws Once, GPU Slides Every Frame</h3>
+            </div>
+          </div>
+
+          <div class="seg-bar" role="group" aria-label="Simulate scroll vs page switch">
+            <button type="button" class="btn teal-active active" id="perf-scroll-btn">1. Scroll Up/Down — Fast GPU Only</button>
+            <button type="button" class="btn accent-active" id="perf-switch-btn">2. Switch Page — CPU Draws Once</button>
+          </div>
+
+          <div class="perf-grid" id="perf-grid">
+            <div class="perf-block asleep" id="pb-1">
+              <span class="perf-state mono" id="ps-1">Asleep (0 ms)</span>
+              <div class="perf-title">1. PDF Renderer</div>
+              <div class="perf-desc">Reads dense SEC PDF text and draws sharp sheet images on CPU.</div>
+            </div>
+            <div class="perf-block asleep" id="pb-2">
+              <span class="perf-state mono" id="ps-2">Holding Pages</span>
+              <div class="perf-title">2. Page Memory Cache</div>
+              <div class="perf-desc">Stores current &amp; next sheets plus the <code>scanpath_lut</code> map.</div>
+            </div>
+            <div class="perf-block active-gpu" id="pb-3">
+              <span class="perf-state mono" id="ps-3">60 FPS Active</span>
+              <div class="perf-title">3. GPU Lens &amp; Slide</div>
+              <div class="perf-desc">Slides <code>pdf_viewport_glsl</code> and runs <code>foveal_composite</code>.</div>
+            </div>
+            <div class="perf-block active-gpu" id="pb-4">
+              <span class="perf-state mono" id="ps-4">60 FPS Output</span>
+              <div class="perf-title">4. Clean Window</div>
+              <div class="perf-desc">Delivers calm, tear-free 60 FPS frames to <code>/perform</code>.</div>
+            </div>
+          </div>
+
+          <div class="perf-summary" id="perf-summary">
+            <strong>While you scroll up and down:</strong> The slow CPU PDF reader stays completely asleep (0 ms). Only the graphics card moves the already-cached pages and glass lens at 60 FPS.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: THE 11 HIGHLIGHTED PAGES & GESTURE CHEAT SHEET -->
+    <section id="sec-pages">
+      <div class="eyebrow mono">11 Pages &middot; 3 Big Questions</div>
+      <h2 class="serif">The 11 Highlighted Pages — 3 Big Questions</h2>
+      <p class="sub-desc">
+        Instead of reading 439 dense pages, the instrument curates 11 pivotal SEC pages grouped around three core questions.
+      </p>
+
+      <div class="seg-bar" id="question-filters" role="group" aria-label="Filter pages by question">
+        <button type="button" class="btn active" data-q="all">All 11 Pages</button>
+        <button type="button" class="btn ea-active" data-q="power">Who Holds Power? (4)</button>
+        <button type="button" class="btn" data-q="money">Money vs Safety? (3)</button>
+        <button type="button" class="btn accent-active" data-q="risk">Big AI Risks? (4)</button>
+      </div>
+
+      <div class="pages-grid" id="pages-grid"></div>
+
+      <div class="gesture-wrap">
+        <h3 class="serif">Visual Controls Cheat Sheet</h3>
+        <div class="gesture-grid">
+          <div class="gesture-card">
+            <span class="gesture-icon mono">Trackpad / Touch</span>
+            <strong>Two-finger swipe</strong>
+            <span>Glides smoothly up &amp; down across pages and the 22px parchment seam.</span>
+          </div>
+          <div class="gesture-card">
+            <span class="gesture-icon mono">Pointer / Finger</span>
+            <strong>Hover</strong>
+            <span>Aims the 1.60x optical glass lens, highlights that clause, and softens the rest.</span>
+          </div>
+          <div class="gesture-card">
+            <span class="gesture-icon mono">Keyboard Shortcut</span>
+            <strong>F hotkey</strong>
+            <span>Toggles between the 11 curated Folio pages and all 439 filing pages.</span>
+          </div>
+          <div class="gesture-card">
+            <span class="gesture-icon mono">Keyboard Shortcut</span>
+            <strong>M hotkey</strong>
+            <span>Cycles reading modes: Pointer, Auto-Scroll, Scanpath Replay, or Gaze Camera.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ACCESS ANYWHERE -->
+    <section id="sec-access">
+      <div class="eyebrow mono">4 Access &middot; Portable, Offline &amp; Repo Sync</div>
+      <h2 class="serif">Access Anywhere (Phone, Tablet, Offline &amp; Private Repo)</h2>
+      <p class="sub-desc">
+        Carry this Visual Guide seamlessly on iPhone, iPad, Android, or a disconnected laptop with zero public exposure.
+      </p>
+
+      <div class="access-grid">
+        <article class="access-card">
+          <span class="access-tag t-mesh mono">Card 1 &middot; Live Mesh</span>
+          <h3>Phone &amp; Tablet (Tailscale Mesh)</h3>
+          <p>
+            Browse live over your private WireGuard tailnet with zero public internet exposure.
+          </p>
+          <ol class="access-steps">
+            <li>Connect Tailscale on iPhone, iPad, or Android.</li>
+            <li>Open your Mac&rsquo;s tailnet URL in Safari or Chrome.</li>
+            <li>Tap <strong>Share &rarr; Add to Home Screen</strong> for a full-screen app icon.</li>
+          </ol>
+          <div class="access-note">
+            Served strictly from loopback via <code>just manifest-remote</code> and Tailscale Serve.
+          </div>
+        </article>
+
+        <article class="access-card">
+          <span class="access-tag t-offline mono">Card 2 &middot; Standalone File</span>
+          <h3>100% Offline HTML File</h3>
+          <p>
+            Export this entire interactive guide as one self-contained HTML file with zero external CDN dependencies. Works on any device even if your Mac is asleep.
+          </p>
+          <div class="access-actions">
+            <button type="button" class="btn accent-active active js-download-html">Download Offline HTML</button>
+            <span class="download-toast mono" id="download-toast" aria-live="polite"></span>
+          </div>
+          <div class="access-note">
+            Or send directly to another device via AirDrop or <code>tailscale file cp</code>.
+          </div>
+        </article>
+
+        <article class="access-card">
+          <span class="access-tag t-repo mono">Card 3 &middot; Git Backup</span>
+          <h3>Private GitHub Repo Sync</h3>
+          <p>
+            Pushed to <code>noesis-atelier/td-studio</code> (branch <code>feat/ea-s1-gaze-ticker</code>) for versioned backup and multi-machine sync.
+          </p>
+          <p>
+            Because GitHub displays HTML files as raw source code on private Free repos, Tailscale Serve plus the single-file Download gives instant rendered portable access.
+          </p>
+          <div class="access-note">
+            Zero external fonts, scripts, or images &mdash; every demo works offline inside one file.
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-card">
+      <div>
+        <strong style="font-size:14px;">Want the deep shader &amp; TouchDesigner math?</strong>
+        <div style="font-size:12.5px;color:var(--muted);">Explore the full operator graph, GLSL kernels, and verification gates.</div>
+      </div>
+      <div class="footer-links">
+        <a href="technical.html">Full Tech Spec (technical.html)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 1. Paper / Dark Theme Switcher */
+      const metaTheme = document.getElementById('meta-theme-color');
+      const themeBtns = document.querySelectorAll('.theme-btn');
+      function applySkin(skin) {
+        const isDark = skin === 'dark';
+        document.body.classList.toggle('dark', isDark);
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#070b12' : '#f5f1e8');
+        themeBtns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-skin') === skin);
+        });
+        if (typeof drawDemoA === 'function') drawDemoA();
+        if (typeof drawDemoB === 'function') drawDemoB();
+      }
+      themeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applySkin(btn.getAttribute('data-skin') || 'paper');
+        });
+      });
+
+      /* 2. Topbar Nav Active State */
+      const navLinks = document.querySelectorAll('.nav-pills .nav-link[href^="#"]');
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          navLinks.forEach(function (n) { n.classList.remove('active'); });
+          link.classList.add('active');
+        });
+      });
+
+      /* 3. Hero Before / After Toggle */
+      const btnBefore = document.getElementById('btn-before');
+      const btnAfter = document.getElementById('btn-after');
+      const viewBefore = document.getElementById('hero-view-before');
+      const viewAfter = document.getElementById('hero-view-after');
+      function setHeroMode(mode) {
+        const showBefore = mode === 'before';
+        btnBefore.classList.toggle('active', showBefore);
+        btnAfter.classList.toggle('active', !showBefore);
+        viewBefore.style.display = showBefore ? '' : 'none';
+        viewAfter.style.display = showBefore ? 'none' : '';
+      }
+      btnBefore.addEventListener('click', function () { setHeroMode('before'); });
+      btnAfter.addEventListener('click', function () { setHeroMode('after'); });
+
+      /* 4. Section 1: 5 TouchDesigner Stages Explainer */
+      const STAGES = [
+        {
+          slug: 'stage-1',
+          badge: 'Stage 1 of 5 \u00b7 Page Reader',
+          color: 'var(--ea)',
+          tint: 'var(--ea-tint)',
+          title: 'Reads PDF Pages Once, Then Slides Them on the GPU',
+          plain: 'Turns dense SEC pages into sharp cached sheets once when you pick a page, then slides Page 1, the 22px parchment gap, and Page 2 smoothly on the graphics card.',
+          nodes: [
+            { nodeId: 'pdf_script', note: 'caches pages once on CPU' },
+            { nodeId: 'pdf_viewport_glsl', note: 'slides smoothly at 60 FPS' },
+            { nodeId: 'scanpath_lut', note: 'highlight & line map' }
+          ],
+          analogy: 'Like printing two poster boards once and gliding a wooden picture frame across them instead of re-printing the poster 60 times every second.'
+        },
+        {
+          slug: 'stage-2',
+          badge: 'Stage 2 of 5 \u00b7 Where You Look',
+          color: 'var(--teal)',
+          tint: 'var(--teal-tint)',
+          title: 'Follows Your Pointer or Gaze on a Steady 60 FPS Beat',
+          plain: 'Listens to where your trackpad, finger, or webcam gaze is pointing and checks which sentence lies directly underneath.',
+          nodes: [
+            { nodeId: 'gaze_script', note: 'tracks pointer/gaze & active line' },
+            { nodeId: 'clock_lfo', note: '60 FPS steady heartbeat' }
+          ],
+          analogy: 'Like a quiet reading lamp that glides smoothly to whichever paragraph your fingertip points at.'
+        },
+        {
+          slug: 'stage-3',
+          badge: 'Stage 3 of 5 \u00b7 Light Sparkles',
+          color: 'var(--dual)',
+          tint: 'var(--dual-tint)',
+          title: 'Wakes 2,048 Tiny Focus Motes Around Key Clauses',
+          plain: 'Generates 2,048 lightweight GPU particles that shimmer softly only when you hover over an EA promise, governance conflict, or financial risk — and turn completely off on plain text.',
+          nodes: [
+            { nodeId: 'grid', note: '2,048 base particle points' },
+            { nodeId: 'pop_solver', note: 'GPU physics & calm shimmer' }
+          ],
+          analogy: 'Like tiny dust motes catching sunlight only over the sentence you are actively studying, vanishing when you look away.'
+        },
+        {
+          slug: 'stage-4',
+          badge: 'Stage 4 of 5 \u00b7 Magic Glass Lens',
+          color: 'var(--accent)',
+          tint: 'var(--accent-tint)',
+          title: 'Magnifies 1.60x, Protects Ink & Softens the Periphery',
+          plain: 'Draws your chosen optical lens at 1.60x magnification, adds an ink-safe color wash behind only the active clause, and blurs surrounding legal boilerplate.',
+          nodes: [
+            { nodeId: 'foveal_composite', note: '1.60x lens + periphery blur + ink-safe highlights' }
+          ],
+          analogy: 'Like placing a crystal paperweight magnifier onto warm archival paper so the clause jumps into crisp focus while everything else gently relaxes.'
+        },
+        {
+          slug: 'stage-5',
+          badge: 'Stage 5 of 5 \u00b7 Clean Window',
+          color: 'var(--ink)',
+          tint: 'var(--well)',
+          title: 'Captures Trackpad & Hotkeys Inside a Clean Reading Window',
+          plain: 'Handles two-finger scrolling, page-jump buttons, and hotkeys (F and M), then presents the finished reading sheet cleanly without node-editor clutter.',
+          nodes: [
+            { nodeId: 'td_panel_exec', note: 'trackpad & mousewheel input' },
+            { nodeId: 'td_key_in', note: 'keyboard shortcuts (F, M)' },
+            { nodeId: '/perform', note: 'clean distraction-free window' }
+          ],
+          analogy: 'Like dimming the backstage projector booth so the audience sees only the illuminated book on stage.'
+        }
+      ];
+
+      const stageTabs = document.querySelectorAll('.stage-tab');
+      const stageNodes = document.querySelectorAll('.stage-svg-node');
+      const expBadge = document.getElementById('exp-badge');
+      const expTitle = document.getElementById('exp-title');
+      const expPlain = document.getElementById('exp-plain');
+      const expNodes = document.getElementById('exp-nodes');
+      const expAnalogy = document.getElementById('exp-analogy');
+
+      function selectStage(idx) {
+        const st = STAGES[idx] || STAGES[0];
+        stageTabs.forEach(function (t, i) { t.classList.toggle('active', i === idx); });
+        STAGES.forEach(function (item, i) {
+          const rect = document.getElementById('sbox-' + i);
+          if (!rect) return;
+          rect.setAttribute('fill', i === idx ? item.tint : 'var(--paper-2)');
+          rect.setAttribute('stroke-width', i === idx ? '2.8' : '1.6');
+        });
+        expBadge.textContent = st.badge;
+        expBadge.style.color = st.color;
+        expTitle.textContent = st.title;
+        expPlain.textContent = st.plain;
+        expAnalogy.textContent = st.analogy;
+        expNodes.innerHTML = '';
+        st.nodes.forEach(function (nd) {
+          const row = document.createElement('div');
+          row.className = 'node-item';
+          const codeEl = document.createElement('code');
+          codeEl.textContent = nd.nodeId;
+          row.appendChild(codeEl);
+          row.appendChild(document.createTextNode(' \u2014 ' + nd.note));
+          expNodes.appendChild(row);
+        });
+      }
+      stageTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          selectStage(Number(tab.getAttribute('data-stage')) || 0);
+        });
+      });
+      stageNodes.forEach(function (node) {
+        node.addEventListener('click', function () {
+          selectStage(Number(node.getAttribute('data-stage')) || 0);
+        });
+        node.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            selectStage(Number(node.getAttribute('data-stage')) || 0);
+          }
+        });
+      });
+      selectStage(0);
+
+      /* Helper to read CSS vars dynamically */
+      function cssVar(name) {
+        return getComputedStyle(document.body).getPropertyValue(name).trim() || '#141c2b';
+      }
+
+      /* 5. Demo A: Smooth Page Seam Canvas */
+      const canvasA = document.getElementById('demo-a-canvas');
+      const ctxA = canvasA.getContext('2d');
+      const seamSlider = document.getElementById('seam-slider');
+      const seamPct = document.getElementById('seam-pct');
+      const seamOldBtn = document.getElementById('seam-old-btn');
+      const seamNewBtn = document.getElementById('seam-new-btn');
+      const seamNote = document.getElementById('seam-note');
+      let seamMode = 'new';
+      let seamProgress = 0.38;
+      let draggingA = false;
+      let lastYA = 0;
+
+      function drawDemoA() {
+        const w = canvasA.width;
+        const h = canvasA.height;
+        const bg = cssVar('--canvas-bg');
+        const paper = cssVar('--paper-2');
+        const ink = cssVar('--ink');
+        const muted = cssVar('--muted');
+        const accent = cssVar('--accent');
+        const teal = cssVar('--teal');
+        const well = cssVar('--well');
+        const rule = cssVar('--rule-strong');
+
+        ctxA.clearRect(0, 0, w, h);
+        ctxA.fillStyle = bg;
+        ctxA.fillRect(0, 0, w, h);
+
+        /* Sheet ribbon coordinates */
+        const sheetX = 95;
+        const sheetW = w - 190;
+        const sheetH = 195;
+        const gapPx = 22;
+        const frameTop = 46;
+        const frameH = 208;
+
+        ctxA.save();
+        ctxA.beginPath();
+        ctxA.roundRect(sheetX - 10, frameTop, sheetW + 20, frameH, 10);
+        ctxA.clip();
+
+        let offset = 0;
+        if (seamMode === 'old') {
+          offset = seamProgress < 0.5 ? 0 : -(sheetH + gapPx);
+        } else {
+          offset = -seamProgress * (sheetH + gapPx);
+        }
+
+        function drawSheet(yTop, title, sub, tagColor) {
+          ctxA.fillStyle = paper;
+          ctxA.strokeStyle = rule;
+          ctxA.lineWidth = 1.5;
+          ctxA.beginPath();
+          ctxA.roundRect(sheetX, yTop, sheetW, sheetH, 8);
+          ctxA.fill();
+          ctxA.stroke();
+
+          ctxA.fillStyle = tagColor;
+          ctxA.font = '700 12px Menlo, Consolas, monospace';
+          ctxA.fillText(title, sheetX + 18, yTop + 28);
+
+          ctxA.fillStyle = ink;
+          ctxA.font = '700 15px Georgia, serif';
+          ctxA.fillText(sub, sheetX + 18, yTop + 52);
+
+          ctxA.fillStyle = muted;
+          for (let i = 0; i < 6; i++) {
+            const lw = sheetW - 56 - ((i * 29) % 70);
+            ctxA.globalAlpha = 0.28;
+            ctxA.fillRect(sheetX + 18, yTop + 70 + i * 18, lw, 7);
+          }
+          ctxA.globalAlpha = 1;
+        }
+
+        const p1Y = frameTop + 6 + offset;
+        const gapY = p1Y + sheetH;
+        const p2Y = gapY + gapPx;
+
+        drawSheet(p1Y, 'PAGE 1 OF FOLIO (SHEET 0)', 'Anthropic, PBC — SEC Form S-1/A Cover', cssVar('--ea'));
+
+        /* 22px Warm Parchment Gap */
+        ctxA.fillStyle = well;
+        ctxA.fillRect(sheetX + 6, gapY, sheetW - 12, gapPx);
+        ctxA.fillStyle = muted;
+        ctxA.font = '700 10.5px Menlo, Consolas, monospace';
+        ctxA.textAlign = 'center';
+        ctxA.fillText('22px warm parchment gap', sheetX + sheetW / 2, gapY + 15);
+        ctxA.textAlign = 'left';
+
+        drawSheet(p2Y, 'PAGE 2 OF FOLIO (SHEET 1)', '825M Class A IPO vs 50.1% Founder Control', cssVar('--dual'));
+
+        ctxA.restore();
+
+        /* Fixed Reading Window Frame Overlay */
+        ctxA.strokeStyle = seamMode === 'new' ? teal : accent;
+        ctxA.lineWidth = 3;
+        ctxA.beginPath();
+        ctxA.roundRect(sheetX - 10, frameTop, sheetW + 20, frameH, 10);
+        ctxA.stroke();
+
+        ctxA.fillStyle = seamMode === 'new' ? teal : accent;
+        ctxA.beginPath();
+        ctxA.roundRect(sheetX + 8, frameTop - 13, 210, 24, 12);
+        ctxA.fill();
+        ctxA.fillStyle = '#ffffff';
+        ctxA.font = '700 11px Menlo, Consolas, monospace';
+        ctxA.fillText(seamMode === 'new' ? 'SMOOTH GPU WINDOW (60 FPS)' : 'OLD JUMPY PAGE FLIP', sheetX + 20, frameTop + 3);
+      }
+
+      function updateSeam(pct) {
+        seamProgress = Math.max(0, Math.min(1, pct / 100));
+        seamSlider.value = String(Math.round(seamProgress * 100));
+        seamPct.textContent = Math.round(seamProgress * 100) + '%';
+        drawDemoA();
+      }
+
+      seamSlider.addEventListener('input', function () {
+        updateSeam(Number(seamSlider.value));
+      });
+      seamOldBtn.addEventListener('click', function () {
+        seamMode = 'old';
+        seamOldBtn.classList.add('active');
+        seamNewBtn.classList.remove('active');
+        seamNote.innerHTML = '<strong>Old Jumpy Flip:</strong> Dragging past 50% snaps suddenly from Page 1 to Page 2 with a jarring cut.';
+        drawDemoA();
+      });
+      seamNewBtn.addEventListener('click', function () {
+        seamMode = 'new';
+        seamNewBtn.classList.add('active');
+        seamOldBtn.classList.remove('active');
+        seamNote.innerHTML = '<strong>New Smooth Ribbon:</strong> Page 1, a <strong>22px warm parchment gap</strong>, and Page 2 glide together behind the reading frame with zero jump.';
+        drawDemoA();
+      });
+
+      canvasA.addEventListener('pointerdown', function (ev) {
+        draggingA = true;
+        lastYA = ev.clientY;
+        canvasA.setPointerCapture(ev.pointerId);
+      });
+      canvasA.addEventListener('pointermove', function (ev) {
+        if (!draggingA) return;
+        const dy = ev.clientY - lastYA;
+        lastYA = ev.clientY;
+        updateSeam((seamProgress * 100) - dy * 0.55);
+      });
+      canvasA.addEventListener('pointerup', function () { draggingA = false; });
+      canvasA.addEventListener('pointercancel', function () { draggingA = false; });
+      canvasA.addEventListener('wheel', function (ev) {
+        ev.preventDefault();
+        updateSeam((seamProgress * 100) + ev.deltaY * 0.16);
+      }, { passive: false });
+      drawDemoA();
+
+      /* 6. Demo B: Smart Magnifier & Softened Background */
+      const canvasB = document.getElementById('demo-b-canvas');
+      const ctxB = canvasB.getContext('2d');
+      const lensPicker = document.getElementById('lens-picker');
+      const lensIdleBtn = document.getElementById('lens-idle-btn');
+      const lensReadout = document.getElementById('lens-readout');
+
+      const LENSES = [
+        { slug: 'cauchy_clean', label: 'Clear', desc: 'Clean optical loupe with subtle edge focus.' },
+        { slug: 'duality_prism', label: 'Prism', desc: 'Split cerulean & warm gold rim highlighting dualities.' },
+        { slug: 'museum_waterdrop', label: 'Waterdrop', desc: 'Soft glass dome curvature with gentle edge falloff.' },
+        { slug: 'leica_apo_loupe', label: 'Leica', desc: 'Sharp precision camera-grade rim with crisp contrast.' },
+        { slug: 'anamorphic_crystal_bar', label: 'Crystal Bar', desc: 'Wide reading bar built to scan a full SEC line.' },
+        { slug: 'prismatic_caustic_halo', label: 'Halo', desc: 'Warm luminous halo ring around the zoomed clause.' }
+      ];
+
+      const DEMO_LINES = [
+        {
+          y: 74, h: 46, tag: 'EA',
+          text: '5% Class N Fund (846.8M shares) + 80% Founder Pledge',
+          sub: 'Public Benefit Commitment \u2014 Page 27'
+        },
+        {
+          y: 130, h: 46, tag: 'DUAL',
+          text: 'LTBT elects board majority, yet Founder LLC holds 50.1% Class F',
+          sub: 'Governance Duality \u2014 Page 28'
+        },
+        {
+          y: 186, h: 46, tag: 'IPO',
+          text: '$900.9B non-cancelable compute obligations ($70.7B in 12 months)',
+          sub: 'Commercial Scale Pressure \u2014 Page 21'
+        },
+        {
+          y: 242, h: 46, tag: 'NEUTRAL',
+          text: 'Standard SEC filing address, exhibits index, and signature block.',
+          sub: 'Neutral Prose \u2014 Zero Tint'
+        }
+      ];
+
+      let activeLensIdx = 1;
+      let pointerActive = true;
+      let ptrX = 215;
+      let ptrY = 98;
+
+      function lineThemeColors(tag) {
+        if (tag === 'EA') return { tint: cssVar('--ea-tint'), stroke: cssVar('--ea'), label: 'EA Promise (Blue)' };
+        if (tag === 'DUAL') return { tint: cssVar('--dual-tint'), stroke: cssVar('--dual'), label: 'Governance Tension (Gold)' };
+        if (tag === 'IPO') return { tint: cssVar('--ipo-tint'), stroke: cssVar('--ipo'), label: 'Scale Pressure (Terracotta)' };
+        return { tint: 'transparent', stroke: 'transparent', label: 'Neutral Prose (Zero Tint)' };
+      }
+
+      function paintBroadsheet(ctx, activeLineIdx, blurred, magnifyMode) {
+        const w = canvasB.width;
+        const h = canvasB.height;
+        const paper = cssVar('--paper-2');
+        const ink = cssVar('--ink');
+        const muted = cssVar('--muted');
+        const rule = cssVar('--rule');
+
+        ctx.fillStyle = paper;
+        ctx.fillRect(0, 0, w, h);
+
+        /* Broadsheet Header */
+        ctx.fillStyle = muted;
+        ctx.font = '700 11px Menlo, Consolas, monospace';
+        ctx.fillText('ANTHROPIC, PBC \u00b7 SEC FORM S-1/A BROADSHEET PREVIEW', 26, 36);
+        ctx.strokeStyle = rule;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(26, 48);
+        ctx.lineTo(w - 26, 48);
+        ctx.stroke();
+
+        DEMO_LINES.forEach(function (ln, idx) {
+          const isHot = idx === activeLineIdx && pointerActive;
+          const th = lineThemeColors(ln.tag);
+
+          if (isHot && ln.tag !== 'NEUTRAL') {
+            ctx.fillStyle = th.tint;
+            ctx.strokeStyle = th.stroke;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.roundRect(22, ln.y - 6, w - 44, ln.h, 8);
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          ctx.save();
+          if (blurred && !isHot) {
+            ctx.globalAlpha = 0.34;
+          }
+          ctx.fillStyle = ink;
+          ctx.font = '600 13.5px Georgia, serif';
+          ctx.fillText(ln.text, 32, ln.y + 15);
+
+          ctx.fillStyle = (isHot && ln.tag !== 'NEUTRAL') ? th.stroke : muted;
+          ctx.font = '600 11px Menlo, Consolas, monospace';
+          ctx.fillText(ln.sub, 32, ln.y + 33);
+          ctx.restore();
+        });
+      }
+
+      function drawDemoB() {
+        const w = canvasB.width;
+        const h = canvasB.height;
+        ctxB.clearRect(0, 0, w, h);
+
+        let hoveredIdx = -1;
+        if (pointerActive) {
+          DEMO_LINES.forEach(function (ln, idx) {
+            if (ptrY >= ln.y - 8 && ptrY <= ln.y + ln.h) hoveredIdx = idx;
+          });
+        }
+
+        const isHot = pointerActive && hoveredIdx !== -1;
+        paintBroadsheet(ctxB, hoveredIdx, isHot && DEMO_LINES[hoveredIdx].tag !== 'NEUTRAL', false);
+
+        if (!pointerActive) {
+          ctxB.fillStyle = cssVar('--teal');
+          ctxB.font = '700 11px Menlo, Consolas, monospace';
+          ctxB.fillText('IDLE: 100% CLEAN ARCHIVAL PAPER (ZERO TINT / ZERO BLUR)', 26, h - 14);
+          return;
+        }
+
+        /* Draw 1.60x Optical Glass Lens */
+        const lens = LENSES[activeLensIdx];
+        const isBar = activeLensIdx === 4;
+        const rx = isBar ? 145 : 74;
+        const ry = isBar ? 42 : 74;
+
+        ctxB.save();
+        ctxB.beginPath();
+        if (isBar) {
+          ctxB.roundRect(ptrX - rx, ptrY - ry, rx * 2, ry * 2, 18);
+        } else {
+          ctxB.ellipse(ptrX, ptrY, rx, ry, 0, 0, Math.PI * 2);
+        }
+        ctxB.clip();
+
+        /* Solid glass backing prevents double-text bleed around rim */
+        ctxB.fillStyle = cssVar('--paper-2');
+        ctxB.fillRect(0, 0, w, h);
+
+        /* 1.60x Zoom transform centered at pointer */
+        ctxB.translate(ptrX, ptrY);
+        ctxB.scale(1.60, 1.60);
+        ctxB.translate(-ptrX, -ptrY);
+        paintBroadsheet(ctxB, hoveredIdx, false, true);
+        ctxB.restore();
+
+        /* Lens Optical Rim Styling */
+        ctxB.save();
+        ctxB.beginPath();
+        if (isBar) {
+          ctxB.roundRect(ptrX - rx, ptrY - ry, rx * 2, ry * 2, 18);
+        } else {
+          ctxB.ellipse(ptrX, ptrY, rx, ry, 0, 0, Math.PI * 2);
+        }
+
+        if (activeLensIdx === 1) {
+          ctxB.strokeStyle = cssVar('--ea');
+          ctxB.lineWidth = 3.5;
+          ctxB.stroke();
+          ctxB.strokeStyle = cssVar('--dual');
+          ctxB.lineWidth = 1.5;
+          ctxB.stroke();
+        } else if (activeLensIdx === 5) {
+          ctxB.shadowColor = cssVar('--accent');
+          ctxB.shadowBlur = 14;
+          ctxB.strokeStyle = cssVar('--accent');
+          ctxB.lineWidth = 3;
+          ctxB.stroke();
+        } else if (activeLensIdx === 3) {
+          ctxB.strokeStyle = cssVar('--ink');
+          ctxB.lineWidth = 3.5;
+          ctxB.stroke();
+        } else {
+          ctxB.strokeStyle = cssVar('--accent');
+          ctxB.lineWidth = 2.5;
+          ctxB.stroke();
+        }
+        ctxB.restore();
+
+        /* Sparkles only when hovering non-neutral clause */
+        if (isHot && DEMO_LINES[hoveredIdx].tag !== 'NEUTRAL') {
+          const sparkColor = lineThemeColors(DEMO_LINES[hoveredIdx].tag).stroke;
+          ctxB.fillStyle = sparkColor;
+          [[-42, -26], [48, -22], [-36, 28], [52, 24], [8, -42]].forEach(function (pt) {
+            ctxB.beginPath();
+            ctxB.arc(ptrX + pt[0], ptrY + pt[1], 2.5, 0, Math.PI * 2);
+            ctxB.fill();
+          });
+        }
+
+        /* Readout text update */
+        const activeTag = isHot ? lineThemeColors(DEMO_LINES[hoveredIdx].tag).label : 'Between lines (Clean Paper)';
+        lensReadout.innerHTML = '<strong>' + lens.label + ' Lens (1.60x):</strong> ' + lens.desc + '<br /><span style="color:var(--ink);">Target: ' + activeTag + '</span>';
+      }
+
+      function setPointerFromEvent(ev) {
+        const rect = canvasB.getBoundingClientRect();
+        const scaleX = canvasB.width / rect.width;
+        const scaleY = canvasB.height / rect.height;
+        ptrX = Math.max(40, Math.min(canvasB.width - 40, (ev.clientX - rect.left) * scaleX));
+        ptrY = Math.max(40, Math.min(canvasB.height - 30, (ev.clientY - rect.top) * scaleY));
+        pointerActive = true;
+        lensIdleBtn.classList.remove('active');
+        drawDemoB();
+      }
+
+      canvasB.addEventListener('pointerdown', function (ev) {
+        canvasB.setPointerCapture(ev.pointerId);
+        setPointerFromEvent(ev);
+      });
+      canvasB.addEventListener('pointermove', function (ev) {
+        if (ev.pointerType === 'mouse' || ev.buttons > 0) {
+          setPointerFromEvent(ev);
+        }
+      });
+
+      lensPicker.querySelectorAll('button[data-lens]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeLensIdx = Number(btn.getAttribute('data-lens')) || 0;
+          pointerActive = true;
+          lensIdleBtn.classList.remove('active');
+          lensPicker.querySelectorAll('button[data-lens]').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          drawDemoB();
+        });
+      });
+
+      lensIdleBtn.addEventListener('click', function () {
+        pointerActive = false;
+        lensIdleBtn.classList.add('active');
+        lensReadout.innerHTML = '<strong>Off-Page / Idle:</strong> All highlights, blur, and sparkles drop to zero — leaving 100% clean archival paper.';
+        drawDemoB();
+      });
+      drawDemoB();
+
+      /* 7. Demo C: 60 FPS GPU vs CPU Architecture */
+      const perfScrollBtn = document.getElementById('perf-scroll-btn');
+      const perfSwitchBtn = document.getElementById('perf-switch-btn');
+      const perfSummary = document.getElementById('perf-summary');
+      const blocks = [
+        document.getElementById('pb-1'),
+        document.getElementById('pb-2'),
+        document.getElementById('pb-3'),
+        document.getElementById('pb-4')
+      ];
+      const states = [
+        document.getElementById('ps-1'),
+        document.getElementById('ps-2'),
+        document.getElementById('ps-3'),
+        document.getElementById('ps-4')
+      ];
+
+      function setPerfMode(mode) {
+        const isScroll = mode === 'scroll';
+        perfScrollBtn.classList.toggle('active', isScroll);
+        perfSwitchBtn.classList.toggle('active', !isScroll);
+
+        blocks.forEach(function (b) {
+          b.className = 'perf-block';
+        });
+
+        if (isScroll) {
+          blocks[0].classList.add('asleep');
+          blocks[1].classList.add('asleep');
+          blocks[2].classList.add('active-gpu');
+          blocks[3].classList.add('active-gpu');
+          states[0].textContent = 'Asleep (0 ms)';
+          states[1].textContent = 'Cached Ready';
+          states[2].textContent = '60 FPS Active';
+          states[3].textContent = '60 FPS Output';
+          perfSummary.innerHTML = '<strong>While you scroll up and down:</strong> The slow CPU PDF reader stays completely asleep (0 ms). Only the graphics card moves the already-cached pages and glass lens at 60 FPS.';
+        } else {
+          blocks[0].classList.add('active-cpu');
+          blocks[1].classList.add('active-cpu');
+          blocks[2].classList.add('active-gpu');
+          blocks[3].classList.add('active-gpu');
+          states[0].textContent = 'Draws 1 Page Once';
+          states[1].textContent = 'Updates 128x5 Map';
+          states[2].textContent = 'Slides Smoothly';
+          states[3].textContent = 'No Frame Drop';
+          perfSummary.innerHTML = '<strong>Only when switching to a brand-new page:</strong> The CPU renders that page once into memory and updates the highlight map — then goes right back to sleep while the GPU keeps sliding at 60 FPS.';
+        }
+      }
+      perfScrollBtn.addEventListener('click', function () { setPerfMode('scroll'); });
+      perfSwitchBtn.addEventListener('click', function () { setPerfMode('switch'); });
+      setPerfMode('scroll');
+
+      /* 8. Section 3: 11 Curated Pages Grouped by 3 Big Questions */
+      const FOLIO_PAGES = [
+        { page: 1, group: 'power', qLabel: 'Who Holds Power?', cls: 'q-power', title: 'SEC Front Cover (Anthropic, PBC)', copy: 'Official Nov 17, 2026 SEC Form S-1/A cover introducing Anthropic as a Delaware Public Benefit Corporation.' },
+        { page: 2, group: 'power', qLabel: 'Who Holds Power?', cls: 'q-power', title: 'PBC Charter vs $70\u2013$78 IPO & 825M Class A', copy: 'Places the Public Benefit mission and Long-Term Benefit Trust beside an 825M-share Nasdaq offering and 50.1% Founder LLC Class F voting control.' },
+        { page: 27, group: 'power', qLabel: 'Who Holds Power?', cls: 'q-power', title: '5% Class N Public Benefit Fund & 80% Pledge', copy: 'Commits 5% (846.8M Class N shares), potential +2% per 50% share-price milestone, 80% founder pledges, and employee matching.' },
+        { page: 28, group: 'power', qLabel: 'Who Holds Power?', cls: 'q-power', title: 'Disinterested Trustees vs 50.1% Founder Vote', copy: 'Five Long-Term Benefit Trust trustees elect a board majority via Class T stock, yet hold zero day-to-day authority while Founder LLC holds 50.1% Class F.' },
+        { page: 21, group: 'money', qLabel: 'Money vs Safety?', cls: 'q-money', title: '$900.9B Non-Cancelable Compute Obligations', copy: 'Locks in $900.9B of compute contracts ($451.6B before 2030, $70.7B in 12 months), creating intense revenue pressure against safety pauses.' },
+        { page: 48, group: 'money', qLabel: 'Money vs Safety?', cls: 'q-money', title: 'Responsible Scaling Policy Halts & Delays', copy: 'Discloses internal audit-visibility limits and 2026 pre-release cyber eval suspensions, warning safety delays can cost market share.' },
+        { page: 178, group: 'money', qLabel: 'Money vs Safety?', cls: 'q-money', title: '$94.3B Note Remeasurement vs Donation Matching', copy: 'Places a $94.3B convertible-note fair-value charge reconciling GAAP net loss to $5.59B Adjusted Net Income right above Class N donation matching.' },
+        { page: 46, group: 'risk', qLabel: 'Big AI Risks?', cls: 'q-risk', title: 'Shutdown Resistance, Deception & Catastrophic Risk', copy: 'Acknowledges emergent capabilities, shutdown resistance, deceptive acts, catastrophic risks, and automated AI R&D outpacing evaluation.' },
+        { page: 50, group: 'risk', qLabel: 'Big AI Risks?', cls: 'q-risk', title: 'Precautionary Safety & Legacy Deprecation Friction', copy: 'Notes that precautionary safety, interpretability, and alignment checks can delay model deprecations and constrain near-term revenue.' },
+        { page: 129, group: 'risk', qLabel: 'Big AI Risks?', cls: 'q-risk', title: 'Gating Mythos & Delaware PBC Stockholder Tension', copy: 'Details gating Mythos via Project Glasswing and skipping image/video models, warning PBC duties can resolve conflicts against short-term stock gains.' },
+        { page: 255, group: 'risk', qLabel: 'Big AI Risks?', cls: 'q-risk', title: 'Mechanistic Interpretability & Agentic Safeguards', copy: 'Explains why grown neural networks resist standard debugging, detailing alignment evaluations, interpretability research, and agentic safeguards.' }
+      ];
+
+      const pagesGrid = document.getElementById('pages-grid');
+      const qFilterBtns = document.querySelectorAll('#question-filters button[data-q]');
+
+      function renderPages(filterGroup) {
+        pagesGrid.innerHTML = '';
+        FOLIO_PAGES.filter(function (item) {
+          return filterGroup === 'all' || item.group === filterGroup;
+        }).forEach(function (item) {
+          const card = document.createElement('article');
+          card.className = 'page-card';
+          card.innerHTML =
+            '<div class="page-top">' +
+              '<span class="page-num mono tnum">Page ' + item.page + '</span>' +
+              '<span class="q-pill ' + item.cls + '">' + item.qLabel + '</span>' +
+            '</div>' +
+            '<h4 class="page-title">' + item.title + '</h4>' +
+            '<p class="page-copy">' + item.copy + '</p>';
+          pagesGrid.appendChild(card);
+        });
+      }
+      qFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const q = btn.getAttribute('data-q') || 'all';
+          qFilterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          renderPages(q);
+        });
+      });
+      renderPages('all');
+
+      /* 9. Pure Client-Side Offline HTML Export (Zero Network Fetches) */
+      const downloadToast = document.getElementById('download-toast');
+      function exportOfflineHtml() {
+        const htmlPayload = '<!doctype html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlPayload], { type: 'text/html;charset=utf-8' });
+        const blobUrl = URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.href = blobUrl;
+        anchor.download = 'ea-s1-visual-guide.html';
+        document.body.appendChild(anchor);
+        anchor.click();
+        document.body.removeChild(anchor);
+        setTimeout(function () {
+          URL.revokeObjectURL(blobUrl);
+        }, 1000);
+        if (downloadToast) {
+          downloadToast.textContent = 'Saved ea-s1-visual-guide.html';
+        }
+      }
+      const topDownloadBtn = document.getElementById('btn-download-html');
+      if (topDownloadBtn) {
+        topDownloadBtn.addEventListener('click', exportOfflineHtml);
+      }
+      document.querySelectorAll('.js-download-html').forEach(function (btn) {
+        btn.addEventListener('click', exportOfflineHtml);
+      });
+    })();
+  </script>
+</body>
+</html>
